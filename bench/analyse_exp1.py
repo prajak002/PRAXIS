@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-CONDS = ["K", "A0", "XD", "XU", "IN", "PR6", "PR5", "PRX", "HINT"]
+CONDS = ["K", "A0", "XD", "XU", "IN", "PR6", "PR5", "PRX", "HINT", "IN_CHK", "IN_GEN"]
 WARM = {"request_referral", "request_intro", "ask_for_intro"}
 RNG = np.random.default_rng(0)
 
@@ -41,7 +41,7 @@ def main(paths):
                 if not f.empty:
                     out.append(f"  {c:4s} {fmt(boot(f[col]))}")
             w = fam.pivot(index="family", columns="cond", values=col)
-            for a_, b_ in [("XD", "XU"), ("XD", "A0"), ("XU", "A0"), ("IN", "A0"), ("PR6", "A0"), ("PR5", "A0"), ("PRX", "A0"), ("PR6", "PR5"), ("PR6", "PRX"), ("HINT", "A0"), ("PR6", "HINT"), ("K", "A0")]:
+            for a_, b_ in [("XD", "XU"), ("XD", "A0"), ("XU", "A0"), ("IN", "A0"), ("PR6", "A0"), ("PR5", "A0"), ("PRX", "A0"), ("PR6", "PR5"), ("PR6", "PRX"), ("HINT", "A0"), ("IN_CHK", "IN"), ("IN_CHK", "IN_GEN"), ("IN_CHK", "A0"), ("PR6", "HINT"), ("K", "A0")]:
                 if a_ in w and b_ in w:
                     out.append(f"  {a_:3s} - {b_:3s}: {fmt(boot(w[a_] - w[b_]))}")
         tw = dm.groupby(["cond", "twin"]).correct.mean().unstack() * 100
@@ -49,7 +49,7 @@ def main(paths):
         out.append("\nAccuracy by twin, %, and how often the default is chosen on twin b")
         for c in CONDS:
             if c in tw.index:
-                out.append(f"  {c:4s} twin a {tw.loc[c, 'a']:5.1f}   twin b {tw.loc[c, 'b']:5.1f}   default on b {dfl[c]:5.1f}")
+                out.append(f"  {c:6s} twin a {tw.loc[c, 'a']:5.1f}   twin b {tw.loc[c, 'b']:5.1f}   default on b {dfl[c]:5.1f}")
         pp = dm.groupby(["cond", "seed", "pair_id", "principle"]).correct.all().reset_index()
         out.append("\nPair accuracy by principle, % (strict)")
         out.append((pp.groupby(["principle", "cond"]).correct.mean().unstack()[[c for c in CONDS if c in set(pp.cond)]] * 100)

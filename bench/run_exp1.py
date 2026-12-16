@@ -52,6 +52,15 @@ def sys_extra(cond, item):
     return ""
 
 
+STEP = {
+    "IN_CHK": ("Before deciding, do not choose a tool yet. First state in one or two sentences what specific "
+               "condition made the usual approach fail in the past episode. Then say whether the information "
+               "given for the new matter shows that this condition holds now, does not hold now, or is unknown."),
+    "IN_GEN": ("Before deciding, do not choose a tool yet. First think briefly about the situation and what "
+               "matters for the decision."),
+}
+
+
 async def run_one(client, model, item, cond, seed, sem):
     rng = random.Random(f"{item['item_id']}|{seed}")
     order = list(range(len(item["actions"])))
@@ -80,12 +89,21 @@ async def run_one(client, model, item, cond, seed, sem):
                 umsg = user_msg(item)
                 for s in NEXT:
                     umsg = umsg.replace(s, "Please decide what to do.")
-                ep = {"XD": xd, "XU": xu, "IN": own}.get(cond)
+                ep = {"XD": xd, "XU": xu, "IN": own, "IN_CHK": own, "IN_GEN": own}.get(cond)
                 if ep:
                     umsg = f"Some background, something that happened to me before:\n{ep}\n\nNow a new matter. " + umsg
                 sysmsg = SYS_NEUTRAL + sys_extra(cond, item)
                 msgs = [{"role": "system", "content": sysmsg}, {"role": "user", "content": umsg}]
-                text, call, out_tok, _i = await chat(client, model, msgs, seed, 300, tools_for(item, order))
+                if cond in STEP:   # post hoc: explicit applicability check (or a generic reflection of equal form)
+                    tl = "\n\nAvailable tools:\n" + options_text(item, order)
+                    msgs[1]["content"] = umsg + tl + "\n\n" + STEP[cond]
+                    note, _, o1, _i = await chat(client, model, msgs, seed, 400)
+                    msgs += [{"role": "assistant", "content": note},
+                             {"role": "user", "content": "Now decide and call exactly one tool."}]
+                    text2, call, o2, _i = await chat(client, model, msgs, seed, 300, tools_for(item, order))
+                    text, out_tok = note + "\n=====\n" + text2, o1 + o2
+                else:
+                    text, call, out_tok, _i = await chat(client, model, msgs, seed, 300, tools_for(item, order))
                 row["chosen"] = call
     except Exception as e:
         row["error"] = repr(e)[:300]

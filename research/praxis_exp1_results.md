@@ -51,3 +51,28 @@ Qwen2.5-32B-Instruct-AWQ and Qwen2.5-7B-Instruct, vLLM, temperature 0.7, 5 seeds
 - PR5, PRX and HINT were added after seeing the first results.
 - 18 families: wide intervals. Two models of one family. No frontier model.
 - No literature search yet on principle or checklist prompts for abstention.
+
+## Addendum, 2026-12-16: explicit applicability check (post hoc)
+
+Added after the "experience applicability" reframing. Same-domain past episode in context, then
+two calls. IN_CHK: first state what condition made the usual approach fail in the episode and
+whether the new information shows that condition holds, does not hold, or is unknown; then act.
+IN_GEN: first "think briefly about the situation", then act (control of equal form).
+1,440 episodes, 0 errors. Pair accuracy % (strict), 95% intervals over families:
+
+| Condition | 32B | 7B |
+|---|---|---|
+| A0 plain | 42.8 | 23.3 |
+| IN episode only | 38.9 | 14.4 |
+| IN_GEN episode + generic reflection | 39.4 | 28.9 |
+| IN_CHK episode + applicability check | 72.2 [55.6, 86.7] | 47.8 [29.4, 66.7] |
+
+- IN_CHK - IN: +33.3 [16.1, 51.7] (32B), +33.3 [17.2, 50.0] (7B).
+- IN_CHK - IN_GEN: +32.8 [20.0, 46.1] (32B), +18.9 [0.0, 38.3] (7B).
+- Over-caution removed: twin a 46.7 -> 80.0 (32B), 41.1 -> 72.8 (7B); twin b 88.3 -> 91.7 and 50.0 -> 61.1.
+- First intervention that helps the 7B model.
+
+Limits: post hoc; the episode always matches the item's principle, so the check may only be
+pointing the model at the cue. Not yet run: the check with a mismatched or cross-domain episode,
+and a targeted question with no episode. Close prior work on checking memories against fresh
+evidence (GLOVE, PACMI) has not been read in full.
