@@ -135,3 +135,19 @@ Found by web search after Experiment 0. Search summaries only, not read in full.
   over-calling and a knowing-doing gap in tool use.
 
 Consequence: the wording / do-nothing result of Experiment 0 is a replication, not a contribution.
+
+## Addendum 2, 2026-12-16: "experience applicability" framing (CONTEXT)
+
+Checked by web search; search summaries only, not read in full.
+
+- When Does Agent Memory Transfer? (NeurIPS 2026): a lexically closer memory naming the wrong action
+  harms; similarity scores and an LLM judge do not predict harm.
+- The Compliance Trap / MemTrapBench (arXiv 2607.10608): agents follow task-wrong experience.
+- STALE (arXiv 2605.06527): do agents notice a memory is no longer valid without explicit contradiction.
+- Memory Transfer Learning (arXiv 2604.14004), experience-following (arXiv 2505.16067),
+  GLOVE (arXiv 2601.19249), PACMI (arXiv 2610.05732), DejaVuBench (arXiv 2612.10884).
+
+Consequence: "agents misapply past experience to similar-looking situations" is an active, crowded
+2026 topic with benchmarks. Our own Experiment 1 IN condition shows the same effect (twin-a accuracy
+73.9 -> 46.7 on 32B after one same-domain episode). Reuse/adapt/verify/reject over stored experience
+overlaps with validity-state methods (PACMI, GLOVE) and with the EpiRepair audit.
