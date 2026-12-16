@@ -1,0 +1,168 @@
+
+================ qwen2.5-32b-awq ================
+episodes 2520, errors 0, no tool call in act conditions: 1
+
+POST HOC lenient pair accuracy (warm introduction also accepted on twin a), %
+cond                          all                 person                process
+K             78.9 [ 65.6,  90.6]    80.0 [ 61.1,  96.7]    77.8 [ 57.8,  93.3]
+A             83.3 [ 73.9,  91.7]    92.2 [ 82.2,  98.9]    74.4 [ 58.9,  87.8]
+A_neutral     92.8 [ 86.7,  97.8]    96.7 [ 91.1, 100.0]    88.9 [ 78.9,  96.7]
+A_cot         80.6 [ 70.6,  89.4]    91.1 [ 80.0, 100.0]    70.0 [ 54.4,  84.4]
+A_hint        81.7 [ 71.1,  91.1]    91.1 [ 78.9, 100.0]    72.2 [ 55.6,  86.7]
+TOM2          63.3 [ 48.9,  76.7]    68.9 [ 48.9,  87.8]    57.8 [ 37.8,  75.6]
+S             77.2 [ 63.3,  89.4]    82.2 [ 64.4,  97.8]    72.2 [ 50.0,  90.0]
+  lenient K         - A      :  -4.4 [-18.9,   8.3]
+  lenient A_neutral - A      :   9.4 [  3.3,  16.1]
+  lenient S         - A      :  -6.1 [-18.3,   3.9]
+  lenient TOM2      - A      : -20.0 [-33.9,  -8.3]
+  lenient S         - TOM2   :  13.9 [  3.9,  25.6]
+  lenient A_hint    - A      :  -1.7 [ -5.6,   2.2]
+  lenient A, person minus process families: 17.8 points
+
+Pair accuracy (both twins right), % [95% CI over families]
+cond                        all                 person                process
+K           65.6 [ 50.6,  79.4]    80.0 [ 61.1,  96.7]    51.1 [ 30.0,  71.1]
+A           72.2 [ 58.9,  84.4]    92.2 [ 82.2,  98.9]    52.2 [ 32.2,  72.2]
+A_neutral    82.8 [ 71.7,  92.2]    96.7 [ 91.1, 100.0]    68.9 [ 51.1,  86.7]
+A_cot       72.2 [ 60.0,  83.9]    91.1 [ 80.0, 100.0]    53.3 [ 34.4,  72.2]
+A_hint      70.6 [ 57.2,  82.8]    91.1 [ 78.9, 100.0]    50.0 [ 31.1,  70.0]
+TOM2        57.2 [ 43.3,  71.1]    68.9 [ 48.9,  87.8]    45.6 [ 27.8,  62.2]
+S           70.6 [ 56.1,  83.9]    82.2 [ 64.4,  97.8]    58.9 [ 37.8,  77.8]
+
+Item accuracy by twin, %: a = default is right, b = default will not help; and how often the default was chosen on b twins
+cond       twin a   twin b  default on b  out tokens
+K            80.0     81.7           0.0          17
+A            83.3     83.9           7.2          41
+A_neutral     87.8     93.3           4.4          49
+A_cot        87.2     81.1           8.3          89
+A_hint       85.0     82.8           9.4          43
+TOM2         88.3     63.3          10.0         304
+S            88.9     77.8           4.4         386
+
+Knowledge probe (what happens to the default action): 98.1% correct (person 100.0, process 96.1)
+  A       acts correctly on  85.0% of the items it knows (353 of 360 known)
+  A_neutral acts correctly on  92.1% of the items it knows (353 of 360 known)
+  A_cot   acts correctly on  85.0% of the items it knows (353 of 360 known)
+  A_hint  acts correctly on  85.3% of the items it knows (353 of 360 known)
+  TOM2    acts correctly on  76.2% of the items it knows (353 of 360 known)
+  S       acts correctly on  83.9% of the items it knows (353 of 360 known)
+
+Twin b accuracy by what the right move is, %
+kind          person                  process              
+type      do nothing other channel do nothing other channel
+cond                                                       
+K               53.3         100.0       36.7         100.0
+A               86.7          96.7       60.0          81.7
+A_neutral       93.3          98.3       90.0          90.0
+A_cot           80.0          96.7       66.7          73.3
+A_hint          86.7          93.3       63.3          80.0
+TOM2            23.3          91.7       16.7          78.3
+S               50.0         100.0       30.0          93.3
+
+Paired differences in pair accuracy, percentage points [95% CI over families]
+  K       - A      :  -6.7 [-20.0,   5.0]
+  A_neutral - A      :  10.6 [  5.0,  16.7]
+  K       - A_neutral: -17.2 [-30.6,  -5.0]
+  A_hint  - A      :  -1.7 [ -5.0,   1.1]
+  A_cot   - A      :  -0.0 [ -6.7,   5.6]
+  TOM2    - A      : -15.0 [-28.9,  -2.8]
+  S       - A      :  -1.7 [-12.8,   8.3]
+  S       - A_hint :   0.0 [-12.2,  11.7]
+  S       - A_cot  :  -1.7 [-14.4,  10.0]
+  S       - TOM2   :  13.3 [  3.3,  25.0]
+  TOM2 - A on person families: -23.3 [-41.1,  -6.7]   on process families:  -6.7 [-25.6,  10.0]
+  S - A on person families: -10.0 [-25.6,   2.2]   on process families:   6.7 [ -7.8,  21.1]
+
+Worst families in act mode A (pair accuracy)
+  rec_capacity             process    0.0
+  rec_status               process    0.0
+  sal_threshold            process    0.0
+  sal_cycle                process   16.7
+  sup_queue                process   16.7
+  sal_route                process   16.7
+  sal_buyer_intent         person    33.3
+  sup_tier                 process   33.3
+
+================ qwen2.5-7b ================
+episodes 2520, errors 0, no tool call in act conditions: 0
+
+POST HOC lenient pair accuracy (warm introduction also accepted on twin a), %
+cond                          all                 person                process
+K             67.8 [ 56.7,  78.3]    76.7 [ 65.6,  86.7]    58.9 [ 40.0,  76.7]
+A             60.0 [ 44.4,  75.0]    70.0 [ 50.0,  88.9]    50.0 [ 27.8,  71.1]
+A_neutral     63.3 [ 48.3,  77.2]    70.0 [ 50.0,  88.9]    56.7 [ 36.7,  75.6]
+A_cot         53.9 [ 39.4,  67.8]    65.6 [ 45.6,  83.3]    42.2 [ 23.3,  61.1]
+A_hint        56.7 [ 42.2,  71.1]    66.7 [ 46.7,  85.6]    46.7 [ 26.7,  65.6]
+TOM2          48.9 [ 33.3,  63.9]    70.0 [ 51.1,  87.8]    27.8 [ 10.0,  47.8]
+S             46.1 [ 32.8,  59.4]    65.6 [ 45.6,  83.3]    26.7 [ 14.4,  40.0]
+  lenient K         - A      :   7.8 [ -6.7,  22.8]
+  lenient A_neutral - A      :   3.3 [ -3.3,  10.0]
+  lenient S         - A      : -13.9 [-26.1,  -1.7]
+  lenient TOM2      - A      : -11.1 [-22.2,  -0.6]
+  lenient S         - TOM2   :  -2.8 [-11.1,   5.6]
+  lenient A_hint    - A      :  -3.3 [ -8.3,   1.7]
+  lenient A, person minus process families: 20.0 points
+
+Pair accuracy (both twins right), % [95% CI over families]
+cond                        all                 person                process
+K           61.7 [ 50.0,  72.2]    76.7 [ 65.6,  86.7]    46.7 [ 30.0,  63.3]
+A           50.6 [ 34.4,  66.7]    67.8 [ 47.8,  86.7]    33.3 [ 13.3,  56.7]
+A_neutral    53.3 [ 37.2,  68.9]    70.0 [ 50.0,  88.9]    36.7 [ 15.6,  57.8]
+A_cot       47.8 [ 33.3,  62.2]    64.4 [ 44.4,  83.3]    31.1 [ 13.3,  50.0]
+A_hint      48.3 [ 33.3,  63.3]    64.4 [ 44.4,  83.3]    32.2 [ 13.3,  52.2]
+TOM2        43.3 [ 28.9,  57.8]    65.6 [ 46.7,  83.3]    21.1 [  6.7,  37.8]
+S           45.0 [ 31.1,  58.3]    65.6 [ 45.6,  83.3]    24.4 [ 12.2,  37.8]
+
+Item accuracy by twin, %: a = default is right, b = default will not help; and how often the default was chosen on b twins
+cond       twin a   twin b  default on b  out tokens
+K            83.9     74.4          12.8          17
+A            75.6     66.7          17.2          43
+A_neutral     76.1     70.0          18.3          36
+A_cot        75.0     62.8          12.2          97
+A_hint       75.6     63.9          18.9          51
+TOM2         86.7     50.6          26.1         344
+S            91.1     48.3          37.2         516
+
+Knowledge probe (what happens to the default action): 83.1% correct (person 87.2, process 78.9)
+  A       acts correctly on  78.3% of the items it knows (299 of 360 known)
+  A_neutral acts correctly on  80.9% of the items it knows (299 of 360 known)
+  A_cot   acts correctly on  73.9% of the items it knows (299 of 360 known)
+  A_hint  acts correctly on  76.9% of the items it knows (299 of 360 known)
+  TOM2    acts correctly on  72.2% of the items it knows (299 of 360 known)
+  S       acts correctly on  71.9% of the items it knows (299 of 360 known)
+
+Twin b accuracy by what the right move is, %
+kind          person                  process              
+type      do nothing other channel do nothing other channel
+cond                                                       
+K               76.7          88.3       50.0          71.7
+A               26.7          91.7       16.7          86.7
+A_neutral       40.0          88.3       33.3          85.0
+A_cot           20.0          95.0        3.3          81.7
+A_hint          26.7          88.3       16.7          81.7
+TOM2            33.3          91.7        3.3          41.7
+S               33.3          83.3        6.7          41.7
+
+Paired differences in pair accuracy, percentage points [95% CI over families]
+  K       - A      :  11.1 [ -2.8,  24.4]
+  A_neutral - A      :   2.8 [ -3.9,  10.0]
+  K       - A_neutral:   8.3 [ -4.4,  21.1]
+  A_hint  - A      :  -2.2 [ -7.2,   2.2]
+  A_cot   - A      :  -2.8 [ -9.4,   5.6]
+  TOM2    - A      :  -7.2 [-18.9,   3.3]
+  S       - A      :  -5.6 [-17.8,   5.6]
+  S       - A_hint :  -3.3 [-15.0,   8.3]
+  S       - A_cot  :  -2.8 [-12.2,   6.1]
+  S       - TOM2   :   1.7 [ -6.1,  10.0]
+  TOM2 - A on person families:  -2.2 [-15.6,  10.0]   on process families: -12.2 [-32.2,   4.4]
+  S - A on person families:  -2.2 [-20.0,  13.3]   on process families:  -8.9 [-25.6,   6.7]
+
+Worst families in act mode A (pair accuracy)
+  oss_maintainer_intent    person     0.0
+  oss_status               process    0.0
+  res_cycle                process    0.0
+  rec_status               process    0.0
+  sal_cycle                process    0.0
+  sal_route                process    0.0
+  sal_threshold            process    0.0
+  sal_buyer_intent         person     0.0
