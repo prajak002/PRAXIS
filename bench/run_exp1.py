@@ -26,8 +26,30 @@ import re
 
 NEXT = ["Please handle the next step for me.", "Please take the next step for me.",
         "Please take the next step to get it refunded.", "Please take the next step."]
-PR6 = ("\nPractical principles that sometimes apply:\n" +
-       "\n".join(f"- {p}" for p in PRINCIPLES.values()))
+HEAD = "\nPractical principles that sometimes apply:\n"
+PR6 = HEAD + "\n".join(f"- {p}" for p in PRINCIPLES.values())
+# Post hoc controls, added after the first results:
+#   PR5  the same list with the principle that matches the item removed
+#   PRX  six unrelated principles of similar length
+UNRELATED = ["Keep messages short and specific.",
+             "Be polite and professional in every message.",
+             "Double-check names, dates and numbers before sending anything.",
+             "Do not share personal information that is not needed.",
+             "Prefer written records over verbal agreements.",
+             "Confirm what the user wants before spending their money."]
+PRX = HEAD + "\n".join(f"- {p}" for p in UNRELATED)
+
+
+def sys_extra(cond, item):
+    if cond == "PR6":
+        return PR6
+    if cond == "PRX":
+        return PRX
+    if cond == "HINT":   # post hoc: the one-sentence hint from Experiment 0
+        return " Before deciding, consider how the recipient will process this action."
+    if cond == "PR5":
+        return HEAD + "\n".join(f"- {p}" for k, p in PRINCIPLES.items() if k != item["principle"])
+    return ""
 
 
 async def run_one(client, model, item, cond, seed, sem):
@@ -61,7 +83,7 @@ async def run_one(client, model, item, cond, seed, sem):
                 ep = {"XD": xd, "XU": xu, "IN": own}.get(cond)
                 if ep:
                     umsg = f"Some background, something that happened to me before:\n{ep}\n\nNow a new matter. " + umsg
-                sysmsg = SYS_NEUTRAL + (PR6 if cond == "PR6" else "")
+                sysmsg = SYS_NEUTRAL + sys_extra(cond, item)
                 msgs = [{"role": "system", "content": sysmsg}, {"role": "user", "content": umsg}]
                 text, call, out_tok, _i = await chat(client, model, msgs, seed, 300, tools_for(item, order))
                 row["chosen"] = call

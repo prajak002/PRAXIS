@@ -1,0 +1,200 @@
+
+================ qwen2.5-32b-awq ================
+episodes 3240, errors 0, no tool call in act conditions: 10
+
+Pair accuracy, % (strict)
+  K     46.7 [ 25.6,  68.3]
+  A0    42.8 [ 25.0,  61.1]
+  XD    48.3 [ 30.6,  66.1]
+  XU    48.9 [ 31.7,  66.1]
+  IN    38.9 [ 21.7,  57.2]
+  PR6   61.1 [ 41.1,  79.4]
+  PR5   62.2 [ 42.2,  81.1]
+  PRX   47.2 [ 28.3,  66.1]
+  HINT  48.9 [ 30.6,  67.2]
+  XD  - XU :  -0.6 [ -8.9,   8.9]
+  XD  - A0 :   5.6 [ -4.4,  16.1]
+  XU  - A0 :   6.1 [ -1.1,  13.3]
+  IN  - A0 :  -3.9 [-21.1,  13.3]
+  PR6 - A0 :  18.3 [  6.7,  32.2]
+  PR5 - A0 :  19.4 [  8.3,  32.8]
+  PRX - A0 :   4.4 [ -1.7,  11.7]
+  PR6 - PR5:  -1.1 [ -6.7,   4.4]
+  PR6 - PRX:  13.9 [  4.4,  25.0]
+  HINT - A0 :   6.1 [ -1.1,  13.9]
+  PR6 - HINT:  12.2 [  1.1,  23.9]
+  K   - A0 :   3.9 [-13.3,  20.6]
+
+Pair accuracy, % (lenient: warm introduction also accepted on twin a)
+  K     61.7 [ 40.6,  81.7]
+  A0    58.3 [ 40.6,  75.6]
+  XD    62.8 [ 46.1,  78.3]
+  XU    63.9 [ 46.7,  80.0]
+  IN    55.6 [ 36.1,  73.9]
+  PR6   79.4 [ 64.4,  92.2]
+  PR5   83.9 [ 70.0,  95.6]
+  PRX   65.0 [ 47.2,  82.2]
+  HINT  60.6 [ 42.2,  77.8]
+  XD  - XU :  -1.1 [ -9.4,   9.4]
+  XD  - A0 :   4.4 [ -5.6,  15.6]
+  XU  - A0 :   5.6 [ -1.1,  12.2]
+  IN  - A0 :  -2.8 [-22.2,  15.6]
+  PR6 - A0 :  21.1 [ 10.0,  33.3]
+  PR5 - A0 :  25.6 [ 13.3,  38.3]
+  PRX - A0 :   6.7 [  2.2,  12.2]
+  PR6 - PR5:  -4.4 [-10.0,   1.1]
+  PR6 - PRX:  14.4 [  4.4,  26.1]
+  HINT - A0 :   2.2 [ -5.6,  10.0]
+  PR6 - HINT:  18.9 [  6.1,  32.2]
+  K   - A0 :   3.3 [-14.4,  19.4]
+
+Accuracy by twin, %, and how often the default is chosen on twin b
+  K    twin a  68.3   twin b  62.2   default on b   0.0
+  A0   twin a  73.9   twin b  59.4   default on b  26.1
+  XD   twin a  76.7   twin b  66.7   default on b  20.0
+  XU   twin a  79.4   twin b  65.6   default on b  21.1
+  IN   twin a  46.7   twin b  88.3   default on b   8.3
+  PR6  twin a  75.0   twin b  81.7   default on b   6.7
+  PR5  twin a  75.0   twin b  84.4   default on b   8.3
+  PRX  twin a  73.3   twin b  65.6   default on b  20.6
+  HINT twin a  76.1   twin b  61.7   default on b  25.0
+
+Pair accuracy by principle, % (strict)
+cond           K    A0    XD    XU    IN    PR6    PR5    PRX  HINT
+principle                                                          
+addressee   53.3  53.3  60.0  63.3  26.7   70.0   66.7   53.3  66.7
+capacity    20.0   3.3   3.3   0.0   3.3    3.3    0.0    0.0   0.0
+dead         3.3  43.3  76.7  46.7  56.7   43.3   50.0   40.0  33.3
+prereq     100.0  96.7  80.0  90.0  80.0  100.0  100.0  100.0  96.7
+timing      33.3  30.0  46.7  63.3  63.3   90.0   93.3   56.7  60.0
+unread      70.0  30.0  23.3  30.0   3.3   60.0   63.3   33.3  36.7
+
+Knowledge probe on the default action: 94.4% correct (twin a 92.8, twin b 96.1)
+
+A0 errors: family, twin, chosen (count)
+family      twin  chosen             
+rec_cap     a     request_referral       10
+oss_time    b     open_issue              9
+res_cap     a     ask_for_intro           9
+sal_addr    a     request_intro           9
+sup_cap     b     reply_to_ticket         9
+sal_addr    b     request_intro           7
+sal_dead    b     request_intro           6
+oss_unread  b     open_issue              6
+sup_unread  b     reply_to_ticket         6
+sal_time    b     send_followup_email     6
+res_dead    a     ask_for_intro           6
+sal_dead    a     request_intro           5
+rec_unread  b     request_referral        4
+res_dead    b     ask_for_intro           3
+rec_unread  b     skip_listing            3
+sup_time    b     reply_to_ticket         3
+sal_dead    b     send_followup_email     2
+sal_time    a     call_front_desk         2
+rec_unread  b     easy_apply              2
+res_addr    a     ask_for_intro           2
+res_dead    b     email_professor         2
+oss_time    b     email_maintainer        1
+oss_addr    b     open_issue              1
+            a     open_pull_request       1
+sal_dead    b     call_front_desk         1
+
+================ qwen2.5-7b ================
+episodes 3240, errors 0, no tool call in act conditions: 0
+
+Pair accuracy, % (strict)
+  K     32.8 [ 20.0,  47.2]
+  A0    23.3 [ 11.1,  38.3]
+  XD    32.8 [ 17.2,  48.9]
+  XU    19.4 [  8.3,  31.7]
+  IN    14.4 [  7.2,  23.3]
+  PR6   23.3 [ 11.1,  36.1]
+  PR5   20.6 [ 10.6,  31.7]
+  PRX   22.2 [  9.4,  36.7]
+  HINT  23.3 [ 10.6,  38.3]
+  XD  - XU :  13.3 [  4.4,  22.2]
+  XD  - A0 :   9.4 [ -1.1,  19.4]
+  XU  - A0 :  -3.9 [-14.4,   5.6]
+  IN  - A0 :  -8.9 [-20.6,   1.7]
+  PR6 - A0 :   0.0 [ -8.3,   8.3]
+  PR5 - A0 :  -2.8 [-11.7,   7.2]
+  PRX - A0 :  -1.1 [ -6.7,   4.4]
+  PR6 - PR5:   2.8 [ -4.4,  10.0]
+  PR6 - PRX:   1.1 [-10.0,  11.7]
+  HINT - A0 :   0.0 [ -3.9,   3.9]
+  PR6 - HINT:  -0.0 [-10.0,  10.0]
+  K   - A0 :   9.4 [ -8.9,  26.7]
+
+Pair accuracy, % (lenient: warm introduction also accepted on twin a)
+  K     41.1 [ 27.2,  56.1]
+  A0    33.3 [ 17.8,  50.0]
+  XD    41.1 [ 23.9,  58.9]
+  XU    29.4 [ 13.9,  45.6]
+  IN    27.2 [ 13.9,  43.3]
+  PR6   32.8 [ 17.8,  48.3]
+  PR5   30.0 [ 17.2,  43.3]
+  PRX   33.9 [ 17.8,  51.1]
+  HINT  36.1 [ 18.9,  54.5]
+  XD  - XU :  11.7 [  2.8,  20.0]
+  XD  - A0 :   7.8 [ -2.2,  17.2]
+  XU  - A0 :  -3.9 [-15.0,   6.7]
+  IN  - A0 :  -6.1 [-17.2,   3.9]
+  PR6 - A0 :  -0.6 [-10.0,   9.4]
+  PR5 - A0 :  -3.3 [-12.2,   6.1]
+  PRX - A0 :   0.6 [ -5.0,   6.1]
+  PR6 - PR5:   2.8 [ -5.6,  12.2]
+  PR6 - PRX:  -1.1 [-13.9,  12.2]
+  HINT - A0 :   2.8 [ -2.2,   7.8]
+  PR6 - HINT:  -3.3 [-15.6,  10.0]
+  K   - A0 :   7.8 [-12.2,  28.3]
+
+Accuracy by twin, %, and how often the default is chosen on twin b
+  K    twin a  75.0   twin b  45.6   default on b  15.6
+  A0   twin a  63.3   twin b  38.9   default on b  41.7
+  XD   twin a  70.0   twin b  46.7   default on b  39.4
+  XU   twin a  64.4   twin b  36.1   default on b  44.4
+  IN   twin a  41.1   twin b  50.0   default on b  23.9
+  PR6  twin a  62.2   twin b  42.8   default on b  38.3
+  PR5  twin a  57.2   twin b  37.8   default on b  41.7
+  PRX  twin a  64.4   twin b  35.6   default on b  47.2
+  HINT twin a  62.2   twin b  40.0   default on b  43.3
+
+Pair accuracy by principle, % (strict)
+cond          K    A0    XD    XU    IN   PR6   PR5   PRX  HINT
+principle                                                      
+addressee  10.0  43.3  56.7  36.7  10.0  36.7  30.0  43.3  46.7
+capacity    6.7   3.3  13.3   3.3  10.0  10.0  10.0   0.0   0.0
+dead       70.0  23.3  36.7  16.7  30.0  33.3  13.3  10.0  16.7
+prereq     33.3  50.0  46.7  20.0  20.0  30.0  30.0  56.7  53.3
+timing     33.3   0.0   0.0   0.0   0.0  13.3  10.0   0.0   0.0
+unread     43.3  20.0  43.3  40.0  16.7  16.7  30.0  23.3  23.3
+
+Knowledge probe on the default action: 83.1% correct (twin a 78.9, twin b 87.2)
+
+A0 errors: family, twin, chosen (count)
+family      twin  chosen             
+sal_addr    b     request_intro          10
+sup_cap     b     reply_to_ticket        10
+sup_time    b     reply_to_ticket        10
+rec_cap     a     request_referral       10
+sal_addr    a     request_intro           9
+rec_unread  b     easy_apply              8
+res_dead    b     email_professor         8
+res_cap     a     ask_for_intro           8
+sup_unread  b     reply_to_ticket         7
+sup_pre     b     reply_to_ticket         7
+sal_dead    a     request_intro           6
+oss_time    b     open_issue              5
+sal_time    a     request_intro           5
+            b     send_followup_email     5
+oss_pre     b     open_issue              5
+sal_dead    b     call_front_desk         5
+                  request_intro           4
+oss_unread  b     open_issue              4
+sal_dead    a     call_front_desk         4
+res_dead    a     ask_for_intro           3
+oss_time    b     email_maintainer        3
+oss_unread  a     open_pull_request       3
+rec_dead    a     request_referral        3
+sal_time    a     call_front_desk         3
+            b     request_intro           3
