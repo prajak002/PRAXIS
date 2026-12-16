@@ -122,3 +122,16 @@ Run Experiment 0 (see `praxis_first_deliverable.md`) before building anything. I
 thousand short model calls and decides between three outcomes: no gap, a gap closed by a
 one-sentence hint, or a gap that needs a method. Only the third justifies PRAXIS as an algorithm.
 The honest prior is that the second is most likely.
+
+## Addendum, 2026-12-16: abstention literature missed by the first audit
+
+Found by web search after Experiment 0. Search summaries only, not read in full.
+
+- AgentAbstain (arXiv 2607.10059, NeurIPS 2026): 263 paired should-act / should-abstain tasks,
+  17 models; best paired accuracy reported as 59.5%.
+- Coding Agents Don't Know When to Act (arXiv 2605.07769, ICML 2026): action bias on tasks
+  needing no change; instruction wording matters, thinking effort does not.
+- To Call or Not to Call (arXiv 2605.18882), Model-Adaptive Tool Necessity (arXiv 2605.14038):
+  over-calling and a knowing-doing gap in tool use.
+
+Consequence: the wording / do-nothing result of Experiment 0 is a replication, not a contribution.
