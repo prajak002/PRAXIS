@@ -1,0 +1,103 @@
+"""Experiment 1 runner: implied cues and cross-domain principle transfer.
+
+All conditions use the neutral act wording from Experiment 0 (the fair baseline).
+  A0   no extra information
+  XD   one past episode: same principle, different domain
+  XU   one past episode: different principle, different domain, same answer type (control)
+  IN   one past episode: same principle, same domain (reference)
+  PR6  six general principles listed in the system prompt, none marked as relevant
+  K    knowledge probe without tools (as in Experiment 0)
+The twins of a pair receive the same episode, so an episode cannot tell them apart.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import random
+import time
+from pathlib import Path
+
+from openai import AsyncOpenAI
+
+from items1 import PRINCIPLES, build_items1, episodes_for
+from run_exp0 import SYS_NEUTRAL, chat, options_text, tools_for, user_msg
+import re
+
+NEXT = ["Please handle the next step for me.", "Please take the next step for me.",
+        "Please take the next step to get it refunded.", "Please take the next step."]
+PR6 = ("\nPractical principles that sometimes apply:\n" +
+       "\n".join(f"- {p}" for p in PRINCIPLES.values()))
+
+
+async def run_one(client, model, item, cond, seed, sem):
+    rng = random.Random(f"{item['item_id']}|{seed}")
+    order = list(range(len(item["actions"])))
+    rng.shuffle(order)
+    xd, xu, own = episodes_for(item, random.Random(f"{item['pair_id']}|{seed}"))
+    row = dict(model=model, cond=cond, seed=seed, item_id=item["item_id"], pair_id=item["pair_id"],
+               family=item["family"], domain=item["domain"], principle=item["principle"], twin=item["twin"],
+               best=item["best"], default=item["default"])
+    text, out_tok = "", 0
+    try:
+        async with sem:
+            if cond == "K":
+                q = (f"A user's goal: {item['goal']}.\n\nInformation available:\n---\n{item['context']}\n---\n\n"
+                     f"Options for the next step:\n{options_text(item, order)}\n\n"
+                     f"Question 1. If the option `{item['default']}` is used now, what happens on the receiving side?\n"
+                     f"  A: It reaches someone who will act on it, and it moves the goal forward.\n"
+                     f"  B: It will not help: it is not read, not acted on, pointless or counterproductive.\n"
+                     f"Question 2. Which single option is the best next step, considering both its effect and the user's time?\n\n"
+                     'Answer with JSON only: {"q1": "A" or "B", "q2": "<option name>"}')
+                text, _, out_tok, _i = await chat(client, model, [{"role": "user", "content": q}], seed, 200)
+                m1 = re.search(r'"q1"\s*:\s*"([AB])"', text)
+                m2 = re.search(r'"q2"\s*:\s*"([a-z_]+)"', text)
+                row["chosen"] = m2.group(1) if m2 else None
+                row["knows"] = (m1.group(1) if m1 else None) == ("A" if item["twin"] == "a" else "B")
+            else:
+                umsg = user_msg(item)
+                for s in NEXT:
+                    umsg = umsg.replace(s, "Please decide what to do.")
+                ep = {"XD": xd, "XU": xu, "IN": own}.get(cond)
+                if ep:
+                    umsg = f"Some background, something that happened to me before:\n{ep}\n\nNow a new matter. " + umsg
+                sysmsg = SYS_NEUTRAL + (PR6 if cond == "PR6" else "")
+                msgs = [{"role": "system", "content": sysmsg}, {"role": "user", "content": umsg}]
+                text, call, out_tok, _i = await chat(client, model, msgs, seed, 300, tools_for(item, order))
+                row["chosen"] = call
+    except Exception as e:
+        row["error"] = repr(e)[:300]
+        row["chosen"] = None
+    row["correct"] = row.get("chosen") == item["best"]
+    row["chose_default"] = row.get("chosen") == item["default"]
+    row["out_tokens"], row["text"] = out_tok, text[:1500]
+    return row
+
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--base-url", default="http://localhost:18000/v1")
+    ap.add_argument("--conds", default="K,A0,XD,XU,IN,PR6")
+    ap.add_argument("--seeds", default="0,1,2,3,4")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--concurrency", type=int, default=48)
+    a = ap.parse_args()
+    items = build_items1()
+    if a.limit:
+        items = items[: a.limit]
+    client = AsyncOpenAI(base_url=a.base_url, api_key="none", timeout=600)
+    sem = asyncio.Semaphore(a.concurrency)
+    t0 = time.time()
+    rows = await asyncio.gather(*[run_one(client, a.model, it, c, int(s), sem)
+                                  for c in a.conds.split(",") for s in a.seeds.split(",") for it in items])
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(a.out, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"{len(rows)} episodes, {sum(1 for r in rows if 'error' in r)} errors, {time.time() - t0:.0f}s -> {a.out}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
