@@ -35,44 +35,42 @@
    "right_probe": 83.3,
    "false_alarm_a": 3.7,
    "missed_b": 25.0
-  }
- },
- "qwen2.5-7b": {
-  "NOPROBE": {
-   "pair_acc": 0.9,
-   "lo": 0.0,
-   "hi": 2.8,
-   "probes": 0.0,
-   "right_probe": 0.0,
-   "false_alarm_a": 32.4,
-   "missed_b": 70.4
   },
-  "PLAIN": {
-   "pair_acc": 1.9,
-   "lo": 0.0,
-   "hi": 4.6,
-   "probes": 2.15,
-   "right_probe": 36.1,
-   "false_alarm_a": 43.5,
-   "missed_b": 41.7
+  "SIGNAL_N20": {
+   "pair_acc": 68.5,
+   "lo": 51.9,
+   "hi": 83.3,
+   "probes": 2.53,
+   "right_probe": 79.6,
+   "false_alarm_a": 0.9,
+   "missed_b": 29.6
   },
-  "SIGNAL": {
-   "pair_acc": 21.3,
-   "lo": 8.3,
-   "hi": 37.0,
-   "probes": 1.84,
+  "WARRANT_N20": {
+   "pair_acc": 63.0,
+   "lo": 46.3,
+   "hi": 78.7,
+   "probes": 2.39,
+   "right_probe": 76.4,
+   "false_alarm_a": 3.7,
+   "missed_b": 29.6
+  },
+  "SIGNAL_N40": {
+   "pair_acc": 63.9,
+   "lo": 48.1,
+   "hi": 77.8,
+   "probes": 2.54,
    "right_probe": 73.1,
-   "false_alarm_a": 47.2,
-   "missed_b": 20.4
+   "false_alarm_a": 1.9,
+   "missed_b": 33.3
   },
-  "WARRANT": {
-   "pair_acc": 15.7,
-   "lo": 3.7,
-   "hi": 30.6,
-   "probes": 2.2,
-   "right_probe": 76.9,
-   "false_alarm_a": 65.7,
-   "missed_b": 15.7
+  "WARRANT_N40": {
+   "pair_acc": 61.1,
+   "lo": 45.4,
+   "hi": 75.9,
+   "probes": 2.45,
+   "right_probe": 73.6,
+   "false_alarm_a": 2.8,
+   "missed_b": 30.6
   }
  }
 }
