@@ -1,0 +1,7 @@
+# Runs were made with Python 3.11 on the GPU box and Python 3.11 locally.
+openai>=1.50
+numpy>=1.26
+pandas>=2.2
+# GPU box only:
+# vllm==0.35.0
+# huggingface_hub>=0.35
