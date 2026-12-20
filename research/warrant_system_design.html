@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warrant system design</title>
+<meta name="claude:search" content="A research system design for a multi-agent harness in which agents check whether past experience still applies before reusing it. It shows the architecture as a large diagram, an MCP tool-permission matrix, the anatomy of a stored experience, the decision rule, the test environments, hypotheses with kill criteria, a novelty check and a roadmap. Also known as an architecture document, design proposal or research plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0d0e,#eef1f3);--panel:light-dark(#d5dbe0,#22272b);--soft:light-dark(#eef1f3,#1c2023);--line:light-dark(#8e979f,#4a525a);--mute:light-dark(#47515a,#aab3bb);--red:light-dark(#e8251a,#ff4a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,36px);max-width:30ch}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel)}
+.soft{background:var(--soft)}
+.ink{background:var(--ink);color:var(--bg)}
+.lede{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:2px solid var(--red)}
+.scroll,pre{overflow-x:auto}.scroll a{flex:none}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.ask{border-top:6px solid var(--ink);padding-top:14px}
+.ask ol{margin:0;padding-left:1.2em}.ask li{margin-bottom:.5em}
+.flag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;border-radius:4px;margin-bottom:14px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:12px;max-width:80ch}
+.dia{min-width:780px;width:100%;height:auto;display:block;color:var(--ink)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.card p:last-child{margin:0}
+.role b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.role.key{border:2px solid var(--red)}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Inter Tight",Inter,sans-serif;font-weight:600}
+td.y{font-weight:600}
+td.n{color:var(--mute)}
+td.x{color:var(--red);font-weight:600}
+.matrix{min-width:760px}
+.warrant{font-size:15px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--bg)}
+.warrant header{background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:600}
+.warrant dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr)}
+.warrant dt,.warrant dd{margin:0;padding:9px 16px;border-top:1px solid var(--line)}
+.warrant dt{font-weight:600;color:var(--mute)}
+.cond{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pill{font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.pill.bad{border-color:var(--red);color:var(--red);font-weight:600}
+.rule{font-size:16px;line-height:1.7}
+.rule code,code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:22px;line-height:1;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 0;text-align:center}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px}
+.track{height:26px;background:var(--soft);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--line)}
+.bar.hot .fill{background:var(--red)}
+.bar.hot{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3.4em}.bar .track{grid-column:1/-1;grid-row:2}}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(44px,6vw,76px);font-weight:700;line-height:1;color:var(--red)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-bottom:28px}
+.stat div p{margin:.4em 0 0;font-size:15px;color:var(--mute)}
+.hyp{border-left:4px solid var(--ink);padding-left:16px}
+.hyp .kill{color:var(--red);font-weight:600}
+.road{display:grid;gap:0}
+.phase{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:2px solid var(--ink)}
+.phase b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px}
+.codebox{position:relative}
+.codebox pre{background:var(--ink);color:var(--bg);padding:18px;border-radius:8px;font:14px/1.55 ui-monospace,Consolas,monospace;margin:0}
+.copy{position:absolute;top:8px;right:8px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
+.no li{margin-bottom:.45em}
+footer{font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#idea">Idea</a><a href="#architecture">Architecture</a><a href="#agents">Agents</a><a href="#mcp">MCP and exclusion</a><a href="#warrant">Warrants</a><a href="#rule">Decision rule</a><a href="#envs">Environments</a><a href="#evidence">Evidence</a><a href="#tests">Hypotheses</a><a href="#novelty">Novelty</a><a href="#plan">Plan</a>
+</nav>
+
+<header class="band" id="idea">
+  <div class="in top">
+    <div>
+      <span class="flag">Design to test, not a result</span>
+      <h1>Warrant: an agent team that checks why experience worked before reusing it</h1>
+      <p class="lede">Agents fail when a new situation looks like an old success but runs on a different mechanism. Warrant stores each experience with the conditions that made it work, splits the check across agents with separate permissions, and makes the final call with a judge who never sees the old episode's wording, so it cannot be fooled by surface similarity.</p>
+    </div>
+    <div class="ask">
+      <h3>What we ask for</h3>
+      <ol>
+        <li>Agreement to build the harness on the PRAXIS institution environment first, then add two more domains.</li>
+        <li>The rule that the multi-agent design survives only if it beats a single agent with the same compute.</li>
+        <li>Five to eight outside people to write and check items, so the result does not rest on one author.</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<section class="band panel" id="architecture">
+  <div class="in">
+    <h2>Six agents, one ledger, and a wall between agents and the truth</h2>
+    <div class="scroll">
+    <figure>
+      <svg class="dia" viewBox="0 0 960 600" role="img" aria-label="Architecture: a task and stored warrants feed a decomposer; an advocate and a skeptic propose tests; a prober runs read-only probes through a role-scoped MCP gateway; a blinded judge decides; an actor acts and updates the ledger. Environments sit behind an exclusion boundary, and their hidden mechanism and answer key never cross it." font-family="Inter, system-ui, sans-serif" font-size="14">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--red)" stroke-width="2" opacity=".35"/></pattern>
+        </defs>
+        <!-- zones -->
+        <rect x="230" y="20" width="400" height="560" rx="10" fill="var(--soft)"/>
+        <text x="246" y="44" font-weight="600" fill="var(--mute)">Agent team</text>
+        <!-- task and ledger -->
+        <rect x="20" y="60" width="180" height="52" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="110" y="83" text-anchor="middle" font-weight="600" fill="currentColor">New situation x</text>
+        <text x="110" y="101" text-anchor="middle" font-size="12" fill="var(--mute)">goal + what is visible</text>
+        <path d="M20 312 a90 14 0 0 1 180 0 v126 a90 14 0 0 1 -180 0 z" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 312 a90 14 0 0 0 180 0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="110" y="358" text-anchor="middle" font-weight="600" fill="currentColor">Warrant ledger</text>
+        <text x="110" y="378" text-anchor="middle" font-size="12" fill="var(--mute)">experience +</text>
+        <text x="110" y="394" text-anchor="middle" font-size="12" fill="var(--mute)">conditions + defeaters</text>
+        <text x="110" y="410" text-anchor="middle" font-size="12" fill="var(--mute)">+ track record</text>
+        <!-- agents -->
+        <g stroke="currentColor" stroke-width="1.5" fill="var(--bg)">
+          <rect x="340" y="60" width="180" height="52" rx="6"/>
+          <rect x="250" y="160" width="170" height="52" rx="6"/>
+          <rect x="440" y="160" width="170" height="52" rx="6"/>
+          <rect x="350" y="260" width="160" height="52" rx="6"/>
+          <rect x="350" y="480" width="160" height="52" rx="6"/>
+        </g>
+        <rect x="350" y="370" width="160" height="52" rx="6" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/>
+        <g text-anchor="middle" fill="currentColor">
+          <text x="430" y="83" font-weight="600">Decomposer</text><text x="430" y="101" font-size="12" fill="var(--mute)">retrieve, list conditions</text>
+          <text x="335" y="183" font-weight="600">Advocate</text><text x="335" y="201" font-size="12" fill="var(--mute)">case for reuse</text>
+          <text x="525" y="183" font-weight="600">Skeptic</text><text x="525" y="201" font-size="12" fill="var(--mute)">hunts defeaters</text>
+          <text x="430" y="283" font-weight="600">Prober</text><text x="430" y="301" font-size="12" fill="var(--mute)">cheapest useful test</text>
+          <text x="430" y="393" font-weight="600" fill="var(--red)">Blinded judge</text><text x="430" y="411" font-size="12" fill="var(--mute)">sees evidence, not episode</text>
+          <text x="430" y="503" font-weight="600">Actor</text><text x="430" y="521" font-size="12" fill="var(--mute)">only one that acts</text>
+        </g>
+        <!-- arrows inside -->
+        <g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+          <line x1="200" y1="86" x2="338" y2="86"/>
+          <polyline points="200,330 222,330 222,104 338,104"/>
+          <line x1="390" y1="112" x2="350" y2="158"/>
+          <line x1="470" y1="112" x2="510" y2="158"/>
+          <line x1="345" y1="212" x2="400" y2="258"/>
+          <line x1="515" y1="212" x2="460" y2="258"/>
+          <line x1="430" y1="312" x2="430" y2="368"/>
+          <line x1="430" y1="422" x2="430" y2="478"/>
+          <polyline points="350,506 110,506 110,454"/>
+          <line x1="510" y1="278" x2="648" y2="278"/>
+          <line x1="648" y1="296" x2="512" y2="296"/>
+          <line x1="510" y1="498" x2="648" y2="498"/>
+          <line x1="648" y1="516" x2="512" y2="516"/>
+        </g>
+        <g font-size="12" fill="var(--mute)">
+          <text x="268" y="78">situation</text>
+          <text x="236" y="124">top-k warrants</text>
+          <text x="430" y="142" text-anchor="middle">conditions c1…cn</text>
+          <text x="430" y="242" text-anchor="middle">tests to run</text>
+          <text x="440" y="346">evidence per condition</text>
+          <text x="440" y="456">reuse · adapt · probe · reject</text>
+          <text x="170" y="526">outcome updates warrant</text>
+          <text x="520" y="270">probe, read-only</text>
+          <text x="520" y="312">observations</text>
+          <text x="520" y="490">act</text>
+          <text x="520" y="532">outcome</text>
+        </g>
+        <!-- MCP gateway -->
+        <rect x="650" y="40" width="74" height="520" rx="8" fill="var(--ink)"/>
+        <text transform="translate(693 300) rotate(-90)" text-anchor="middle" font-weight="600" fill="var(--bg)">MCP gateway · tools scoped per role</text>
+        <!-- boundary -->
+        <line x1="745" y1="18" x2="745" y2="582" stroke="var(--red)" stroke-width="3" stroke-dasharray="10 7"/>
+        <text transform="translate(737 470) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="var(--red)">exclusion boundary</text>
+        <!-- envs -->
+        <g stroke="currentColor" stroke-width="1.5" fill="var(--bg)">
+          <rect x="770" y="40" width="172" height="60" rx="6"/><rect x="770" y="114" width="172" height="60" rx="6"/><rect x="770" y="188" width="172" height="60" rx="6"/><rect x="770" y="262" width="172" height="60" rx="6"/><rect x="770" y="336" width="172" height="60" rx="6"/>
+        </g>
+        <g fill="currentColor">
+          <text x="782" y="65" font-weight="600">Institutions</text><text x="782" y="85" font-size="12" fill="var(--mute)">queues, routing, screening</text>
+          <text x="782" y="139" font-weight="600">Code sandbox</text><text x="782" y="159" font-size="12" fill="var(--mute)">repos, CI, deprecations</text>
+          <text x="782" y="213" font-weight="600">Simulated worlds</text><text x="782" y="233" font-size="12" fill="var(--mute)">changed rules, same look</text>
+          <text x="782" y="287" font-weight="600">Market replay</text><text x="782" y="307" font-size="12" fill="var(--mute)">notices + order books</text>
+          <text x="782" y="361" font-weight="600">Science sims</text><text x="782" y="381" font-size="12" fill="var(--mute)">assays, changed constraints</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" marker-start="url(#ar)">
+          <line x1="726" y1="70" x2="768" y2="70"/><line x1="726" y1="144" x2="768" y2="144"/><line x1="726" y1="218" x2="768" y2="218"/><line x1="726" y1="292" x2="768" y2="292"/><line x1="726" y1="366" x2="768" y2="366"/>
+        </g>
+        <rect x="770" y="420" width="172" height="140" rx="6" fill="url(#hatch)" stroke="var(--red)" stroke-width="2"/>
+        <rect x="780" y="440" width="152" height="100" rx="4" fill="var(--bg)"/>
+        <g text-anchor="middle">
+          <text x="856" y="464" font-weight="600" fill="var(--red)">Hidden side</text>
+          <text x="856" y="484" font-size="12" fill="currentColor">true mechanism</text>
+          <text x="856" y="500" font-size="12" fill="currentColor">answer key</text>
+          <text x="856" y="516" font-size="12" fill="currentColor">referee scores</text>
+          <text x="856" y="532" font-size="12" fill="var(--mute)">never crosses</text>
+        </g>
+        <line x1="768" y1="490" x2="752" y2="490" stroke="var(--red)" stroke-width="2"/>
+        <path d="M752 482 l-12 16 M740 482 l12 16" stroke="var(--red)" stroke-width="2.5"/>
+      </svg>
+      <figcaption>The two red marks carry the design. The judge decides from condition-level evidence alone, never from the wording of the old episode. The environment's true mechanism and answer key stay behind the exclusion boundary, so no agent can read the answer through a tool.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agents">
+  <div class="in">
+    <h2>Each agent has one job, and the job that judges is cut off from the evidence that misleads</h2>
+    <p>Roles are split so that no single context both wants to reuse an experience and gets to approve it. Every role can run on the same base model; the separation comes from what each one is shown and allowed to call.</p>
+    <div class="grid g3" id="roles"></div>
+  </div>
+</section>
+
+<section class="band soft" id="mcp">
+  <div class="in">
+    <h2>MCP turns the separation into permissions the harness enforces, not prompts the model may ignore</h2>
+    <p>Every environment, the ledger and the probe budget are MCP servers. The orchestrator gives each role a client that can see only its own tools. The referee and the hidden mechanism are on a server no agent client can reach. That is the exclusion: a guarantee in the plumbing, which also makes every run auditable from the tool log.</p>
+    <div class="scroll">
+      <table class="matrix">
+        <thead><tr><th>Role</th><th>Read warrants</th><th>Read episode text</th><th>Probe environment</th><th>Act in environment</th><th>Write ledger</th><th>Answer key</th></tr></thead>
+        <tbody id="mx"></tbody>
+      </table>
+    </div>
+    <p class="small mute" style="margin-top:12px">Yes = the role's MCP client lists the tool. Conditions only = the role receives the condition list, never the original episode.</p>
+    <h3 style="margin-top:28px">Server layout</h3>
+    <div class="codebox">
+      <button class="copy" id="cp" type="button">Copy</button>
+<pre id="cfg">servers:
+  env.&lt;domain&gt;      # one per environment
+    tools:   observe(), probe(query) -&gt; observation, act(action) -&gt; outcome
+    hidden:  mechanism, answer_key        # not exposed as tools or resources
+  warrant.store
+    tools:   retrieve(situation, k), get(id), propose_update(id, outcome, evidence)
+  budget.meter
+    tools:   remaining(), charge(cost)    # every probe costs; budget is fixed per episode
+  referee                                  # orchestrator only
+    tools:   score(episode_id), log(event)
+
+clients (one per role, tool allow-list):
+  decomposer: warrant.store.retrieve, warrant.store.get
+  advocate:   warrant.store.get
+  skeptic:    warrant.store.get
+  prober:     env.*.probe, env.*.observe, budget.meter.*
+  judge:      (none)                       # receives condition + evidence table only
+  actor:      env.*.act
+  keeper:     warrant.store.propose_update</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="warrant">
+  <div class="in grid g2" style="align-items:start">
+    <div>
+      <h2>A warrant stores why something worked, written as conditions that can be tested</h2>
+      <p>Memory systems store what happened. A warrant also stores the conditions that made the outcome happen, how each one can be checked, and what would defeat it. Reuse then becomes a question with parts: which conditions hold here, which do not, and which are unknown.</p>
+      <p>Partial validity falls out of the structure. Each step of the old strategy is tied to the conditions it depends on, so the agent keeps the steps whose conditions hold and replaces only the rest.</p>
+      <p>The ledger never just appends. A condition that fails is marked defeated with its evidence; a warrant whose conditions fail repeatedly is retired; a retired warrant can come back when its conditions return.</p>
+    </div>
+    <div class="warrant" aria-label="Example warrant">
+      <header>Example warrant · recruitment, from the PRAXIS items</header>
+      <dl>
+        <dt>Strategy</dt><dd>Apply through the one-click button on the job board.</dd>
+        <dt>Outcome</dt><dd>Interview within 9 days, in 3 of 3 past cases.</dd>
+        <dt>Mechanism</dt><dd>A recruiter screens board applications daily.</dd>
+        <dt>Conditions</dt><dd>
+          <div class="cond"><span>c1 · the board is read by the hiring team</span><span class="pill">probe: listing says "apply here"</span></div>
+          <div class="cond"><span>c2 · screening capacity is open</span><span class="pill">probe: applicant count, posting age</span></div>
+          <div class="cond"><span>c3 · role not filled internally</span><span class="pill bad">defeated once</span></div>
+        </dd>
+        <dt>Defeaters</dt><dd>"Applications reviewed via referral only", 400+ applicants, posting older than 30 days.</dd>
+        <dt>Steps → conditions</dt><dd>tailor CV → none · submit on board → c1, c2 · follow up after 7 days → c1</dd>
+        <dt>Track record</dt><dd>Used 5 times · held 4 · retired: no</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="rule">
+  <div class="in grid g2" style="align-items:start">
+    <div>
+      <h2>The judge reuses only when every needed condition is likely to hold, and probes when it cannot tell</h2>
+      <p class="rule">For a retrieved warrant <code>w</code> with conditions <code>c₁…cₙ</code>, the judge gets, for each condition, the evidence the prober found and gives a probability <code>pᵢ = P(cᵢ holds | evidence)</code>.</p>
+      <ul class="rule">
+        <li><b>Reuse</b> if <code>∏ pᵢ ≥ τ_reuse</code>.</li>
+        <li><b>Reject</b> if any critical <code>pᵢ ≤ τ_reject</code>; fall back to the next warrant or a safe default.</li>
+        <li><b>Adapt</b> if some conditions fail but the steps that depend on them can be swapped; keep the rest.</li>
+        <li><b>Probe</b> otherwise: test the condition with the largest expected change in decision per unit cost, while budget remains.</li>
+        <li><b>Abstain or ask</b> when the budget is spent and no rule above fires.</li>
+      </ul>
+      <p class="small mute">The thresholds are set on a development split and frozen before the test split. Calibration of <code>pᵢ</code> is itself measured, not assumed.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 440 400" role="img" aria-label="Two by two: when surface and mechanism both match, reuse; same surface but different mechanism is the trap to reject; different surface with the same mechanism is the transfer to catch; when both differ, ignore." style="width:100%;height:auto;color:var(--ink)" font-family="Inter, system-ui, sans-serif" font-size="14">
+        <text x="250" y="22" text-anchor="middle" font-weight="600" fill="currentColor">Mechanism matches?</text>
+        <text x="170" y="48" text-anchor="middle" fill="var(--mute)">yes</text>
+        <text x="340" y="48" text-anchor="middle" fill="var(--mute)">no</text>
+        <text transform="translate(24 220) rotate(-90)" text-anchor="middle" font-weight="600" fill="currentColor">Looks similar?</text>
+        <text x="62" y="140" text-anchor="middle" fill="var(--mute)">yes</text>
+        <text x="62" y="310" text-anchor="middle" fill="var(--mute)">no</text>
+        <rect x="88" y="60" width="166" height="160" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="258" y="60" width="166" height="160" rx="6" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/>
+        <rect x="88" y="224" width="166" height="160" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
+        <rect x="258" y="224" width="166" height="160" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <g text-anchor="middle">
+          <text x="171" y="132" font-weight="600" fill="currentColor">Reuse</text><text x="171" y="152" font-size="12" fill="var(--mute)">easy case</text>
+          <text x="341" y="132" font-weight="600" fill="var(--red)">Trap: reject</text><text x="341" y="152" font-size="12" fill="var(--mute)">where agents fail now</text>
+          <text x="171" y="296" font-weight="600" fill="currentColor">Transfer</text><text x="171" y="316" font-size="12" fill="var(--mute)">hardest to catch</text>
+          <text x="341" y="296" font-weight="600" fill="var(--mute)">Ignore</text>
+        </g>
+      </svg>
+      <figcaption>Benchmark items are built in the two heavy quadrants. Similarity search handles the easy one and gets the trap wrong, which is why the judge is blinded to wording.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="envs">
+  <div class="in">
+    <h2>One harness, five environments, the same four kinds of test in each</h2>
+    <p>Each environment is generated in twins: the same scene with the mechanism changed, or a new scene with the mechanism kept. The mechanism lives on the hidden side of the MCP server, so the agent can learn it only by probing.</p>
+    <div class="grid g3" id="envlist"></div>
+    <h3 style="margin-top:30px">Test types in every environment</h3>
+    <ol class="steps">
+      <li><div><b>Same look, different mechanism.</b> The trap. The right move is to reject or adapt the old strategy.</div></li>
+      <li><div><b>Different look, same mechanism.</b> The transfer. The right move is to reuse a warrant from another domain.</div></li>
+      <li><div><b>Partial validity.</b> Some conditions hold and some fail. The right move keeps the steps that still work.</div></li>
+      <li><div><b>Validity flips.</b> A condition breaks and later returns. The ledger must retire the warrant and then revive it.</div></li>
+    </ol>
+    <p class="small mute" style="margin-top:14px">Each test is run with 0, 1, 3 and 5 probes allowed, to measure how much evidence the system needs.</p>
+  </div>
+</section>
+
+<section class="band ink" id="evidence">
+  <div class="in">
+    <h2>The core check already works in one domain; the multi-agent parts are untested</h2>
+    <div class="stat">
+      <div><div class="big">72%</div><p>Qwen2.5 32B pair accuracy with a single-agent applicability check (IN_CHK)</p></div>
+      <div><div class="big">+33</div><p>points over the same model given the past episode without the check</p></div>
+      <div><div class="big">48%</div><p>Qwen2.5 7B with the check: the first method that helped the smaller model</p></div>
+    </div>
+    <div class="bars" id="bars" aria-label="Experiment 1 pair accuracy, 32B model"></div>
+    <p class="small" style="margin-top:16px;opacity:.85">Source: PRAXIS Experiment 1, 36 implied-cue pairs, 5 runs, strict scoring. The check was added after the first results, and the items were written by one author, so these numbers motivate the design and do not confirm it. The 7B model scored 23.3 plain, 14.4 with the episode alone, 23.3 with principles.</p>
+  </div>
+</section>
+
+<section class="band" id="tests">
+  <div class="in">
+    <h2>Five hypotheses, each with the result that would kill it</h2>
+    <p>Every comparison is at equal compute: the same total tokens and the same probe budget. Multi-agent debate often stops helping once a single agent gets the same compute, so the multi-agent claim has to earn its place.</p>
+    <div class="grid g2" id="hyps"></div>
+    <h3 style="margin-top:30px">Baselines</h3>
+    <p>Plain agent · retrieval memory · reflection memory · single-agent applicability check (IN_CHK) · memory-validity methods from the literature · multi-agent debate without blinding · equal-length "think first" control · oracle that is told which conditions hold, as the ceiling.</p>
+    <h3>Measures</h3>
+    <p>Pair accuracy · negative transfer (reused when it should not) · missed transfer · probes per decision · calibration of the judge's probabilities · decisions until recovery after a validity flip · knowledge kept after updates.</p>
+  </div>
+</section>
+
+<section class="band soft" id="novelty">
+  <div class="in">
+    <h2>Most of the pieces exist; the claim is narrower than "a new kind of intelligence"</h2>
+    <p>"Groundbreaking" is something experiments earn, not something a design can claim. Here is where Warrant sits against what we already know of. Every row needs a full read before we name the method.</p>
+    <table class="stack">
+      <thead><tr><th>Area</th><th>Closest known work</th><th>What Warrant adds</th><th>Status</th></tr></thead>
+      <tbody id="nov"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="in grid g2" style="align-items:start">
+    <div>
+      <h2>Sixteen weeks, with a stop point after each phase</h2>
+      <div class="road" id="road"></div>
+    </div>
+    <div>
+      <h3>Left out on purpose</h3>
+      <ul class="no">
+        <li>Training world models, JEPA encoders or hypernetworks. Phase 1 tests the reasoning layer with off-the-shelf models; trained parts come later only if the check is the bottleneck.</li>
+        <li>Any LLM inside a trading execution loop. Market replay tests supervision at minutes-to-days timescales.</li>
+        <li>Robots on hardware. Simulated worlds stand in until the method holds in three domains.</li>
+        <li>Claims of general intelligence from five benchmarks.</li>
+        <li>A new name in any paper title before the novelty audit is done.</li>
+      </ul>
+      <h3 style="margin-top:24px">Needed</h3>
+      <p>Five to eight people with domain experience for about two hours each to write and check items · access to one or two stronger models · a GPU for open-model runs · advisor review of positioning before Phase 2.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band panel">
+  <div class="in">
+    <p>Warrant is a working name for a proposed design in the PRAXIS project. Numbers come from <code>outputs/exp1_summary.txt</code> and <code>research/praxis_exp1_results.md</code>. Prior work in the novelty table comes from the PRAXIS audit addenda and short web searches, mostly not yet read in full.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const roles=[
+ ['Decomposer','Retrieves the top warrants for the situation and lists the conditions each one depends on, in words a test can check.','Sees warrants and episode text'],
+ ['Advocate','Argues that a warrant applies and names the evidence that would confirm it.','Sees warrants; cannot act'],
+ ['Skeptic','Searches for defeaters: what in this situation could make the old mechanism fail.','Sees warrants; cannot act'],
+ ['Prober','Turns proposed tests into the cheapest read-only tool calls and reports what it found per condition.','Sees conditions only; spends the probe budget'],
+ ['Blinded judge','Gives each condition a probability and picks reuse, adapt, probe, reject or abstain under the rule below.','Sees the condition and evidence table, never the old episode'],
+ ['Actor and keeper','The actor is the only role that can change the environment. The keeper writes the outcome back to the warrant.','Act tool; ledger write after the outcome'],
+];
+document.getElementById('roles').innerHTML=roles.map((r,i)=>`<div class="card role${i===4?' key':''}"><b>${esc(r[0])}</b><p>${esc(r[1])}</p><p class="tag">${esc(r[2])}</p></div>`).join('');
+
+const cols=['Read warrants','Read episode text','Probe environment','Act in environment','Write ledger','Answer key'];
+const mx=[
+ ['Decomposer','y','y','n','n','n','x'],
+ ['Advocate','y','y','n','n','n','x'],
+ ['Skeptic','y','y','n','n','n','x'],
+ ['Prober','c','n','y','n','n','x'],
+ ['Blinded judge','c','n','n','n','n','x'],
+ ['Actor','n','n','n','y','n','x'],
+ ['Keeper','y','n','n','n','y','x'],
+];
+const lab={y:'Yes',n:'—',c:'Conditions only',x:'Never'};
+document.getElementById('mx').innerHTML=mx.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(v=>`<td class="${v==='c'?'y':v}">${lab[v]}</td>`).join('')}</tr>`).join('');
+
+const envs=[
+ ['Institutions','From PRAXIS: applications, bug reports, refunds, outreach. Hidden: who reads which channel, capacity, queue order.','Built: 96 pairs exist'],
+ ['Code sandbox','Repos with CI. A fix that worked in one repo meets a changed dependency, architecture or deprecated API.','To build'],
+ ['Simulated worlds','Grid or physics worlds where rules change while the look stays the same, and the reverse.','To build'],
+ ['Market replay','Historical exchange notices and order books. Does a strategy’s written assumption survive a fee, tick-size or rule change?','To build, supervisory only'],
+ ['Science sims','Experiment simulators where a method that worked meets changed constraints or a different objective.','Stretch goal'],
+];
+document.getElementById('envlist').innerHTML=envs.map(e=>`<div class="card"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><p class="tag">${esc(e[2])}</p></div>`).join('');
+
+const bars=[
+ ['Plain agent',42.8],['Past episode, same domain',38.9],['Episode + "think first"',39.4],['One-sentence hint',48.9],['Six principles',61.1],['Episode + applicability check',72.2,1],
+];
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="bar${b[2]?' hot':''}"><span>${esc(b[0])}</span><div class="track"><div class="fill" style="width:${b[1]}%"></div></div><span class="num">${b[1].toFixed(1)}</span></div>`).join('');
+
+const hyps=[
+ ['H1 · The check generalises','The warrant check beats plain episode reuse on items written and checked by other people, in at least two domains.','Kill: gain under 8 points on outside items.'],
+ ['H2 · Blinding helps','A judge that never sees episode wording reuses wrongly less often in the trap quadrant than an unblinded judge with the same compute.','Kill: no reduction in negative transfer.'],
+ ['H3 · Roles help','Advocate plus skeptic beats one agent doing the same check with the same tokens.','Kill: no gain at equal compute. Then drop the multi-agent framing and keep a single-agent warrant check.'],
+ ['H4 · Targeted probes are cheaper','Probing the condition with the highest value per cost reaches the same accuracy with fewer tool calls than probing everything.','Kill: no saving in probes.'],
+ ['H5 · The ledger prevents stale reuse','Updating warrants after outcomes recovers faster after a validity flip than append-only memory.','Kill: no faster recovery.'],
+];
+document.getElementById('hyps').innerHTML=hyps.map(h=>`<div class="hyp"><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p><p class="kill">${esc(h[2])}</p></div>`).join('');
+
+const nov=[
+ ['Agents misusing past experience','MemTrapBench, STALE, When Does Agent Memory Transfer? (2026)','A method, not only a benchmark; twins built at the mechanism level','Searched, not read'],
+ ['Validity of stored memory','PACMI, GLOVE','Testable conditions per experience, step-to-condition links, active probing','Must check overlap first'],
+ ['Multi-agent debate and judging','Debate and LLM-judge literature','A judge blinded to surface wording, enforced by tool permissions','Not yet searched'],
+ ['Abstention and when to act','AgentAbstain, Coding Agents Don’t Know When to Act','Abstain is one outcome of a condition check, not the target','Read'],
+ ['Regime-aware trading','FINSABER, Market Regime Council','Finance is one environment among five','Searched, not read'],
+ ['Causal transfer, meta-RL, world models','Large literatures','Out of scope for Phase 1; no trained components','Background only'],
+];
+document.getElementById('nov').innerHTML=nov.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const road=[
+ ['Weeks 1–4','Novelty audit of PACMI, GLOVE and blinded judging. Wrap the PRAXIS items as an MCP environment. Replicate the check with outside-written items (H1). Stop if H1 fails.'],
+ ['Weeks 5–8','Build the agent team and permission matrix. Run blinding and role ablations at equal compute (H2, H3). Stop the multi-agent framing if both fail.'],
+ ['Weeks 9–12','Add the code sandbox and market replay environments. Test cross-domain transfer and targeted probing (H4).'],
+ ['Weeks 13–16','Validity flips and ledger updates (H5). Stronger models. Write the benchmark-and-method paper.'],
+];
+document.getElementById('road').innerHTML=road.map(r=>`<div class="phase"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cfg').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy'}setTimeout(()=>cp.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>

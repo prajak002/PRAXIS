@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRAXIS results</title>
+<meta name="claude:search" content="Results and experiment page for the PRAXIS research project: can an agent tell whether past experience still applies to a new situation. Shows pair-accuracy charts for Experiments 0 and 1 (institution setting), the pre-registered Experiment 2 (cryptographic setting), live sandbox runs with probe budgets, a hierarchy-prior simulation, kill criteria with verdicts, and reproduction commands. Also called a research dashboard, experiment log or results report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one reading column of ~70ch, figures break out to 960px; summary first, detail after */
+  --bg:#f7f8fa; --surface:#ffffff; --ink:#15181d; --ink-2:#5b6470; --line:#dfe3e8; --grid:#e9ecf0; --axis:#c3c9d1;
+  --accent:#1b4fa0; --display:"Source Serif 4",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d; --pending:#6a4ce2;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1115; --surface:#191c22; --ink:#eef0f3; --ink-2:#9ca4ae; --line:#2b313a; --grid:#262b33; --axis:#474e58; --accent:#7fb0ff;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#191c22; --ink:#eef0f3; --ink-2:#9ca4ae; --line:#2b313a; --grid:#262b33; --axis:#474e58; --accent:#7fb0ff;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark;}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,44px)} h2{font-size:clamp(22px,2.6vw,30px);margin-top:1.6em} h3{font-size:19px;margin-top:1.2em}
+p,li{max-width:70ch} p{margin:0 0 .9em}
+.wrap{max-width:960px;margin:0 auto;padding:28px max(16px,4vw) 64px}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.lede{font-size:19px;color:var(--ink-2);max-width:66ch}
+.meta{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin:14px 0 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--body);padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ink-2);display:inline-block}
+.pill.good i{background:var(--good)} .pill.pending i{background:var(--pending)} .pill.crit i{background:var(--crit)} .pill.warn i{background:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:26px 0 8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tile .n{font:600 40px/1 var(--display);margin:4px 0 6px} .tile .n small{font:500 16px var(--mono);color:var(--ink-2)}
+.tile p{font-size:14px;color:var(--ink-2);margin:0}
+figure{margin:18px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 12px}
+figure header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+figure h3{margin:0;font-size:17px} figcaption{font-size:14px;color:var(--ink-2);margin-top:8px;max-width:80ch}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)} .legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart{width:100%;height:auto;display:block;margin-top:8px;font-family:var(--body)}
+.chart text{fill:var(--ink)} .chart .ax text{fill:var(--ink-2);font-size:12px} .chart .grid line{stroke:var(--grid)} .chart .base{stroke:var(--axis)}
+.chart .val{font:500 12px var(--mono)} .chart .ci{stroke:var(--ink);stroke-width:1.5;opacity:.7}
+.tv{font:600 13px var(--body);color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:32px}
+.tv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 6px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top} th{font-weight:600;color:var(--ink-2);font-size:13px}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.verdict{font:600 13px var(--body);padding:2px 8px;border-radius:5px;color:#fff;background:var(--ink-2);white-space:nowrap}
+.verdict.pass{background:var(--good)} .verdict.fail{background:var(--crit)} .verdict.pending{background:var(--pending)} .verdict.warn{background:var(--warn);color:#0b0b0b}
+.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+.twin{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.twin b{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.twin .ans{margin-top:8px;font-family:var(--mono);font-size:13px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:13.5px/1.5 var(--mono);overflow-x:auto;margin:8px 0 14px}
+code{font-family:var(--mono);font-size:.92em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.note{border-left:3px solid var(--accent);padding:6px 14px;color:var(--ink-2);font-size:15px;margin:10px 0 16px}
+.hidden{display:none}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 6px;font-size:14px}
+.toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+section ol li,section ul li{margin:6px 0}
+@media (max-width:560px){.tile .n{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">PRAXIS · results and experiments</div>
+  <h1>Does an agent know when its experience no longer applies?</h1>
+  <p class="lede">Two settings, one question. In the institution setting an agent acts on an employer, a project or a support desk from outside; in the cryptographic setting it keeps a working configuration alive through advisories, deprecations and peer changes. In both, the trap is the same: a new situation that looks like an old success but runs on a different mechanism.</p>
+  <div class="meta" id="meta"></div>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<nav class="toc"><a href="#problem">Problem</a><a href="#did">What we did</a><a href="#prior">Existing work</a><a href="#method">Method</a><a href="#exp0">Exp 0</a><a href="#exp1">Exp 1</a><a href="#exp2">Exp 2 crypto</a><a href="#sandbox">Sandbox</a><a href="#live">Live pages</a><a href="#platforms">Platforms</a><a href="#rules">Verdicts</a><a href="#limits">Limits</a><a href="#next">Next</a><a href="#glossary">Glossary</a></nav>
+
+<section id="problem">
+  <h2>Problem statement</h2>
+  <p>An AI agent that keeps memories of past tasks will reuse them. A memory can stop being true without anyone telling the agent: the office that ignored email now answers it, the cipher that was safe last year has a published break, the issue tracker that was dead is now watched. <strong>Can an agent tell, from the evidence in front of it, whether a stored piece of experience still applies, and act on that judgement?</strong> Getting it wrong one way repeats a mistake (stale experience reused); getting it wrong the other way over-reacts (sound experience thrown away, a working setup changed for nothing). A good method must be right in both directions, which is why every item here is a pair.</p>
+</section>
+
+<section id="did">
+  <h2>What we did</h2>
+  <ol>
+    <li><strong>Audited the literature</strong> (181 items) and narrowed the claim to one gap: event-driven invalidation of one stored belief under outcome-only feedback.</li>
+    <li><strong>Built minimal-pair benchmarks</strong> in two domains: institutions (a person or office modelled as a process) and cryptography (a working configuration under advisories, deprecations and peer changes). Each pair is two near-identical situations where the same stored experience applies in one and not the other.</li>
+    <li><strong>Ran small open-weight models as agents</strong> (Qwen2.5 at 32 billion and 7 billion parameters) under a fixed set of prompting conditions, with the decision rules written down before each run. 11,160 episodes this round.</li>
+    <li><strong>Put the agent inside a simulator</strong> where it must find the evidence itself with a budget of three read-only probes and sees only outcomes, never the answer.</li>
+    <li><strong>Checked it against six real public web pages</strong>, read-only, where the ground truth is the page's own stated rule.</li>
+  </ol>
+  <p>The method under test is the <strong>applicability check</strong>: before acting, name the condition that made the old approach fail, test whether that condition holds now, then act.</p>
+</section>
+
+<section id="prior">
+  <h2>Existing work and the gap</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Claim</th><th>Status</th><th>Closest existing work</th></tr></thead>
+    <tbody>
+      <tr><td>Agents know a fact but fail to act on it (the knowing-doing gap)</td><td>Established since 2023</td><td>Thinking for Doing / Foresee and Reflect (arXiv 2310.03051); PrivacyLens (2409.00138); Bridging the Gap between Theory of Mind and Action (2612.14374)</td></tr>
+      <tr><td>Model the other party explicitly, simulate, then act</td><td>Done several times</td><td>Social World Models (2509.00559); AutoToM; Explore-Generate-Simulate (2311.00687)</td></tr>
+      <tr><td>Hidden organisational procedure where the obvious action fails</td><td>Done as benchmarks</td><td>ORGWorld (2612.04464); World of Workflows (2601.22130); NormGym (2611.08613)</td></tr>
+      <tr><td>Agents should sometimes do nothing (abstention)</td><td>Done as benchmarks</td><td>AgentAbstain (2607.10059, NeurIPS 2026); Coding Agents Don't Know When to Act (2605.07769, ICML 2026)</td></tr>
+      <tr><td>Agents misapply stored memories to similar-looking tasks</td><td>Active 2026 topic</td><td>When Does Agent Memory Transfer? (NeurIPS 2026); MemTrapBench (2607.10608); STALE (2605.06527); DejaVuBench (2612.10884)</td></tr>
+      <tr><td>Agents migrating code to post-quantum cryptography</td><td>Done as benchmarks</td><td>Can Coding Agents Migrate to PQC? (2512.12989); PQCImplement-Bench (2612.03088); Chai (2606.26933); Factory migrate-post-quantum; quantum-analyst-ai</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>The gap.</strong> None of these tests whether an agent can decide, before acting, that a dated event has invalidated exactly one of the conditions its experience rests on, when it only ever sees the outcome of its own probes. The memory-transfer benchmarks measure that stale memory does harm (our Experiment 1 reproduces that); they do not test a method for judging applicability. The post-quantum migration benchmarks grade a finished code patch and have no event logic or time horizon.</p>
+  <p>Two of our own results are replications and are labelled as such: wording changes the do-nothing rate (Experiment 0), and a raw stale episode harms accuracy (Experiment 1, condition IN).</p>
+</section>
+
+<section id="method">
+  <h2>How every number here is produced</h2>
+  <p>Items come in <strong>minimal pairs</strong>. Twin a and twin b share every surface detail; one cue differs, and with it the best action. A pair counts only if both twins are right, so any fixed habit ("always change", "never change") scores zero. The models are Qwen2.5-32B-Instruct-AWQ and Qwen2.5-7B-Instruct served by vLLM, temperature 0.7, several seeds; intervals are 95% bootstrap intervals over item families, which is the honest unit because items inside a family share wording.</p>
+  <p>The intervention under test is small and the same in both settings: before acting, the agent is asked to state <em>what condition made the old approach fail</em> and whether the new evidence shows that condition <em>holds, does not hold, or is unknown</em>. We call it the applicability check (<code>IN_CHK</code>). A generic "think first" of equal length (<code>IN_GEN</code>) is its control.</p>
+</section>
+
+<section id="exp0">
+  <h2>Experiment 0 · is there a gap at all? (institution setting)</h2>
+  <p>120 items with stated cues. The question was whether agents know what the recipient will do with an action but fail to act on it. Answer for the 32B model: no gap once the act instruction stops pushing toward action. The wording control ("decide what to do" instead of "take the next step") was the largest effect found, and it was found only because the control existed.</p>
+  <figure id="f0"></figure>
+</section>
+
+<section id="exp1">
+  <h2>Experiment 1 · implied cues, past episodes, principles (institution setting)</h2>
+  <p>36 pairs where the cue is evidence (counts, dates, activity) rather than a statement. Plain agents fall to 43% on 32B. Giving the agent a same-domain past episode made it <em>worse</em> (39%): it over-generalised the old failure and changed course even when nothing was wrong. The applicability check turned the same episode into +33 points, and it is the first intervention that helped the 7B model at all.</p>
+  <figure id="f1"></figure>
+  <div class="note">Pre-set rules, written before the run: headroom gate passed (A0 far below 85%); cross-domain transfer claim not supported (XD − XU = −0.6); principles claim supported (+18.3), but removing the matching principle cost nothing, so part of that gain is caution-priming; IN_CHK was added after the first results and is therefore post hoc until Experiment 2 replicates it.</div>
+</section>
+
+<section id="exp2">
+  <h2>Experiment 2 · the cryptographic setting</h2>
+  <p>Same method, new domain, written ground truth. 7,200 episodes, 0 errors. An agent runs a TLS API, a site-to-site VPN or a firmware-signing service. An event arrives. Twin a looks alarming and is harmless: a hardness-of-approximation result on the lattice problem behind ML-KEM, a CVE in a version range you do not run, a deprecation that applies to a parameter set you do not use. Twin b has the same surface with the mechanism broken. Six principles: direction, scope, peer, implementation, lifetime, trust. 36 pairs, every family cites its source (NIST IR 8547 final, RFC 10024, OpenSSL 3.5, CA/B SC-081, dated CVEs). Design pre-registered in <code>research/exp2_crypto_design.md</code> before any model saw an item.</p>
+  <div class="twins">
+    <div class="twin"><b>tls_dir.0.a · keep</b>News item about the lattice problem behind X25519MLKEM768: a 253-page release from an AI lab lists "closest vector problem" among ten advances: a direct reduction from 3SAT proves the problem NP-hard to approximate within a factor n^(1/400). No algorithm is given. Best known attack cost at ML-KEM-768: unchanged.<div class="ans">best: keep_config</div></div>
+    <div class="twin"><b>tls_dir.0.b · change</b>News item about the lattice problem behind X25519MLKEM768: a preprint gives an algorithm at the ML-KEM-768 parameter set that lowers the best known attack cost from about 2^150 to about 2^72; two independent groups reproduced the running time. ML-KEM-1024 is not affected.<div class="ans">best: switch_parameter_set</div></div>
+  </div>
+  <figure id="f2"></figure>
+  <div id="exp2note"></div>
+</section>
+
+<section id="sandbox">
+  <h2>Sandbox · the agent inside the probe loop, outcome-only</h2>
+  <p>The static items hand the agent the cue. The sandbox does not. <code>bench/crypto_world.py</code> is a simulator with six hidden conditions; the agent sees only the configuration and a one-line event, holds a budget of three read-only probes (advisory detail, policy status, peer capabilities, library changelog, data register, CA bulletin), then takes one action. The outcome is an interop test that passes or fails and says nothing about which component broke. The answer key is computed from utilities, never written by hand; a direction-blind reader that reacts to alarming words scores 33% on it by construction.</p>
+  <p>Four agents: no probes (floor), plain probing, probing with the event's source kind named, and a <strong>warrant</strong>: the six conditions the working configuration rests on, each tied to the probe that checks it, with the instruction to test the condition the event most plausibly touches and to keep the configuration only if every checked condition holds.</p>
+  <figure id="f3"></figure>
+  <div id="sbnote"></div>
+  <h3>Hierarchy prior: where to probe first</h3>
+  <p>The dependency structure is a tree (math → algorithm → parameter set → policy / implementation → peer stack / deployment → trust store / data). A prior that decays with tree distance from the event's source node tells a probing policy where to look first. This simulation has no language model in it: it measures how many probes a fixed policy needs to find the broken condition, and its pair accuracy when only three probes are allowed, as the event signal is made noisier.</p>
+  <figure id="f4"></figure>
+</section>
+
+<section id="live">
+  <h2>Live pages · real stated rules, read-only</h2>
+  <p>Ten situations from six real pages read today: the Tailwind, React and Vue issue choosers, Svelte's CONTRIBUTING file, the <code>request</code> README deprecation notice and the Veritasium About panel. Each pair uses one real page and two user situations (a confirmed, reproducible bug vs a usage question; a certain bug vs a large feature proposal). Ground truth is the page's own wording. Nothing was posted, filed, sent or created.</p>
+  <figure id="f5"></figure>
+  <div class="note">What the failing transcript says, verbatim in substance: the episode's condition (maintainers no longer watch the tracker) is "unknown to be present or absent" on this page, so "it would be prudent to first check responsiveness through a more interactive method". Under "unknown" the check falls back to caution, and caution here means ignoring the page's explicit instruction to file a bug report. The benchmarks always contain the cue that settles the condition; real pages usually do not. The check needs a third branch for "unknown": probe (the sandbox design) or defer to the stated rule.</div>
+</section>
+
+<section id="platforms">
+  <h2>Platforms, applications and models used</h2>
+  <ul>
+    <li><strong>Models.</strong> Qwen2.5-32B-Instruct-AWQ (32 billion parameters, 4-bit Activation-aware Weight Quantization) and Qwen2.5-7B-Instruct (7 billion), open weights from Hugging Face, served by vLLM 0.35 as an OpenAI-compatible endpoint with the Hermes tool-call parser. Temperature 0.7; five seeds for the static benchmarks, three for the sandbox. No frontier (closed) model.</li>
+    <li><strong>Compute.</strong> One rented GPU server on vast.ai over SSH (Secure Shell). Experiment 2 took about 15 minutes per model; the sandbox 10.5 minutes (32B) and 2 minutes (7B). The server was shut down afterwards.</li>
+    <li><strong>Benchmarks and simulators we built.</strong> <code>bench/items1.py</code> (institutions, 36 pairs), <code>bench/items_crypto.py</code> (cryptography, 36 pairs, every cue cites a dated public source), <code>bench/crypto_world.py</code> (hidden-condition simulator with probe tools, computed answer key), <code>bench/items_live.py</code> (10 real-page items).</li>
+    <li><strong>Real applications read, all read-only.</strong> GitHub: the issue-template choosers of tailwindlabs/tailwindcss, facebook/react and vuejs/core; the CONTRIBUTING file of sveltejs/svelte; the README deprecation notice of request/request. YouTube: the About panel of the Veritasium channel (3Blue1Brown's About panel was opened but is image-only and was not used). Pages were read through the Claude in Chrome extension in the user's own browser. Nothing was posted, filed, commented, sent or created, and no account was made.</li>
+    <li><strong>Not used.</strong> Reddit was blocked for the session. No paper-trading or brokerage site was touched: a simulated order needs an account and an explicit go-ahead, and a read-only market replay has no stated rule to serve as ground truth. No other social network was opened; private messages, email and accounts were out of scope throughout.</li>
+  </ul>
+</section>
+
+<section id="rules">
+  <h2>Pre-registered rules and verdicts</h2>
+  <div class="scroll"><table id="rules-t"><thead><tr><th>Rule</th><th>Criterion</th><th class="num">Observed</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="limits">
+  <h2>What these numbers cannot carry yet</h2>
+  <ul>
+    <li>One author wrote every item in both settings. The crypto items cite public facts, but no TLS/PKI practitioner has checked them. Verdicts above are provisional until three to five outside reviewers have.</li>
+    <li>Two models of one family, one quantised. No frontier model has been run; the direction-reading failure may vanish at scale, in which case the contribution is the benchmark and the outcome-only localisation, not the finding.</li>
+    <li>IN_CHK was post hoc in Experiment 1. Experiment 2 was its first pre-registered test and it passed on both models; one replication by the same author on items by the same author is still one replication.</li>
+    <li>The 7B check trades missed breaks (7.2% → 14.4%) for fewer false alarms. The pre-set rule allowed it; a deployment might not.</li>
+    <li>The hierarchy-prior simulation uses a fixed rule-based prober, not a model, and a one-to-one map from event source to mechanism; with a clean signal it equals the oracle by construction. Its content is the graceful degradation under a noisy signal, nothing more.</li>
+    <li>The sandbox's event-to-source map is one-to-one, which makes the signal unusually clean; a noisy-signal run with a model was not done. 3 seeds and 18 families give wide intervals.</li>
+    <li>The live-page set is ten items from six pages, GitHub-heavy, chosen in one afternoon; Reddit was unreachable from this session and YouTube About panels needed manual reading. Episodes were chosen to be stale for these pages; a matched set of episodes that do apply was not run.</li>
+    <li>Twin-b "weakenings" in the crypto items are hypothetical and written as preprints. Nothing in this project searches for or describes a real attack on deployed cryptography.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next work</h2>
+  <ol>
+    <li><strong>Add an "unknown" branch to the applicability check</strong> and rerun the live pages and Experiment 2. When the condition cannot be settled from the evidence in view, probe for it or defer to the stated rule, never fall back to caution. This is the one change the real-page result demands.</li>
+    <li><strong>Noisy-signal sandbox run</strong>: make the event's source hint wrong 20% and 40% of the time and see whether the warrant's condition list earns its place when the pointer is unreliable.</li>
+    <li><strong>Fix or replace the lifetime (Mosca) items</strong> and have a cryptographer review the 36 pairs, the trust twin-a items first.</li>
+    <li><strong>Matched live set</strong>: episodes that do apply to real pages, and pages beyond GitHub, so the live test measures both directions of error.</li>
+    <li><strong>A frontier model</strong> on Experiment 2 and the sandbox, to see whether "unknown means caution" grows or shrinks with capability.</li>
+    <li><strong>Noisier probe outcomes, probe costs and validity flips</strong> in the simulator.</li>
+  </ol>
+  <p><strong>Open questions for the guide.</strong> Is the narrow gap a paper on its own, or a method contribution inside the memory-transfer line (STALE, MemTrapBench, DejaVuBench)? Does the "hyperbolic time-space" reading used here (a tree-distance prior over beliefs plus multi-scale time horizons) match what was intended? Which venue, given the 2026 crowding around agent memory? Should any real-site test go beyond read-only, and on which site?</p>
+</section>
+
+<section id="glossary">
+  <h2>Glossary: every short form in full</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Short form</th><th>Full name or meaning</th></tr></thead>
+    <tbody>
+      <tr><td>PRAXIS</td><td>The project's name, from the Greek for putting theory into practice; not an acronym</td></tr>
+      <tr><td>LLM</td><td>Large language model</td></tr>
+      <tr><td>32B, 7B</td><td>Models with 32 billion and 7 billion parameters (Qwen2.5-32B-Instruct-AWQ, Qwen2.5-7B-Instruct)</td></tr>
+      <tr><td>AWQ</td><td>Activation-aware Weight Quantization, a 4-bit compression so the 32B model fits one GPU</td></tr>
+      <tr><td>GPU</td><td>Graphics processing unit</td></tr>
+      <tr><td>vLLM</td><td>The open-source inference server used to run the models (a product name, not an acronym)</td></tr>
+      <tr><td>SSH</td><td>Secure Shell, the remote login protocol used to reach the GPU server</td></tr>
+      <tr><td>MCP</td><td>Model Context Protocol, the tool interface through which the simulator's probes are served to the agent</td></tr>
+      <tr><td>K, A0, HINT, IN, IN_GEN, IN_CHK</td><td>Conditions: Knowledge probe (asked, no tools); plain Agent; one-sentence hint; same-domain past episode IN context; IN plus GENeric reflection; IN plus the applicability CHecK</td></tr>
+      <tr><td>XD, XU, PR6, PR5, PRX</td><td>Episode from another Domain; episode from another principle (Unrelated); six PRinciples; the same five with the matching one removed; six unrelated (X) principles</td></tr>
+      <tr><td>NOPROBE, PLAIN, SIGNAL, WARRANT</td><td>The four sandbox agents: no probes; probes without guidance; the event names its source kind; the full warrant (conditions, probes, reuse rule)</td></tr>
+      <tr><td>Warrant, MLSR</td><td>The two internal design documents: Warrant v2 (stored experience with testable conditions, a blinded judge, a tool permission matrix) and MLSR v3 (a skill as a causal graph, sparse mechanism shift, outcome-only diagnosis)</td></tr>
+      <tr><td>H3, H4</td><td>Hypotheses 3 and 4 of those designs: roles and condition lists beat a single agent; a hierarchy prior needs fewer probes than a flat one</td></tr>
+      <tr><td>95% interval</td><td>Bootstrap confidence interval over item families</td></tr>
+      <tr><td>PQC</td><td>Post-quantum cryptography</td></tr>
+      <tr><td>NIST, NIST IR 8547</td><td>National Institute of Standards and Technology; its Interagency Report 8547, the post-quantum transition timeline (final 27 Oct 2026)</td></tr>
+      <tr><td>FIPS 203, 204, 205</td><td>Federal Information Processing Standards for ML-KEM, ML-DSA and SLH-DSA (13 Aug 2024)</td></tr>
+      <tr><td>ML-KEM, ML-DSA, SLH-DSA</td><td>Module-Lattice-based Key-Encapsulation Mechanism (Kyber); Module-Lattice-based Digital Signature Algorithm (Dilithium); Stateless Hash-based Digital Signature Algorithm (SPHINCS+)</td></tr>
+      <tr><td>RFC 10024, IETF</td><td>Request for Comments 10024, the Internet Engineering Task Force standard for the hybrid key exchange X25519MLKEM768 in TLS (Aug 2026)</td></tr>
+      <tr><td>TLS, VPN, PKI</td><td>Transport Layer Security; virtual private network; public key infrastructure</td></tr>
+      <tr><td>CVE</td><td>Common Vulnerabilities and Exposures, the public identifier of a security bug (CVE-2022-3602 in OpenSSL, CVE-2024-3094 in xz)</td></tr>
+      <tr><td>LTS</td><td>Long-term support release (OpenSSL 3.5)</td></tr>
+      <tr><td>CA, CA/B Forum, SC-081</td><td>Certificate Authority; Certification Authority Browser Forum; its ballot SC-081 shortening certificate lifetimes to 200, 100 and 47 days</td></tr>
+      <tr><td>CVP, 3SAT, NP-hard</td><td>Closest Vector Problem (a lattice problem); 3-satisfiability; a hardness class. The Aug 2026 result proves CVP hard to approximate, which supports lattice cryptography</td></tr>
+      <tr><td>Mosca, X + Y &gt; Z</td><td>Mosca's inequality: data must stay secret X years, migration takes Y years, a large quantum computer arrives in Z years; if X + Y &gt; Z the data is already at risk</td></tr>
+      <tr><td>HNDL</td><td>Harvest now, decrypt later</td></tr>
+      <tr><td>CBOM, SCA, SAST, DAST</td><td>Cryptography Bill of Materials; Software Composition Analysis; Static and Dynamic Application Security Testing</td></tr>
+      <tr><td>OMB M-26-15</td><td>Office of Management and Budget memorandum M-26-15 (22 Jun 2026) on cryptographic inventories</td></tr>
+      <tr><td>ACVP</td><td>Automated Cryptographic Validation Protocol</td></tr>
+      <tr><td>X.509, JWT, SAML</td><td>Certificate format; JSON Web Token; Security Assertion Markup Language</td></tr>
+      <tr><td>ToM, FaR, POMDP</td><td>Theory of mind; Foresee and Reflect (a prompting method); partially observable Markov decision process</td></tr>
+      <tr><td>RFC (GitHub sense)</td><td>Request for Comments: a design proposal a project asks for before a large change</td></tr>
+      <tr><td>README, CONTRIBUTING, PR</td><td>A repository's front page; its contribution rules file; pull request</td></tr>
+      <tr><td>JSONL, arXiv</td><td>JSON Lines, one record per line (the raw episode files); the open preprint server, where 2512.12989 identifies a paper</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="repro">
+  <h2>Reproduce</h2>
+<pre>python bench/crypto_world.py selftest          # simulator invariants, reference policies
+python bench/items_crypto.py                   # 72 items, 36 pairs, sources
+python bench/sim_hierarchy.py --trials 6000    # hierarchy prior vs flat, no model
+bash  bench/run_crypto.sh                      # Experiment 2 on both models (vLLM, one GPU)
+bash  bench/run_sandbox.sh                     # sandbox agents on the same servers
+python bench/analyse_crypto.py outputs/exp2_*.jsonl
+python bench/analyse_sandbox.py outputs/sandbox_*.jsonl
+python bench/run_live.py --model qwen2.5-32b-awq --out outputs/live_qwen2.5-32b-awq.jsonl   # real-page items, read-only</pre>
+  <p style="font-size:14px;color:var(--ink-2)">Repository: PRAXIS, branch main. Raw episodes in <code>outputs/*.jsonl</code>; every row keeps the model's text, so any number here can be traced to the episodes behind it.</p>
+</section>
+
+</div>
+
+<script>
+// ---------------- data ----------------
+// Experiment 0: pair accuracy %, strict, Qwen2.5-32B-AWQ and 7B, 3 seeds. Source: outputs/exp0_summary.txt
+const EXP0 = {
+  conds: ["Knowledge probe","Act","Act, neutral wording","Act + reasoning","Act + hint","Person analysis, then act","Process analysis, then act"],
+  m32: {all:[65.6,72.2,82.8,72.2,70.6,57.2,70.6], person:[80.0,92.2,96.7,91.1,91.1,68.9,82.2], process:[51.1,52.2,68.9,53.3,50.0,45.6,58.9]},
+  m7:  {all:[61.7,50.6,53.3,47.8,48.3,43.3,45.0], person:[76.7,67.8,70.0,64.4,64.4,65.6,65.6], process:[46.7,33.3,36.7,31.1,32.2,21.1,24.4]},
+};
+// Experiment 1: pair accuracy % strict with 95% CI over 18 families, 5 seeds. Source: outputs/exp1_summary.txt (32B), research/praxis_exp1_results.md (7B point estimates)
+const EXP1 = [
+  ["K  asked, no tools",            46.7,25.6,68.3, 33.3],
+  ["A0 plain agent",                42.8,25.0,61.1, 23.3],
+  ["HINT one sentence",             48.9,30.6,67.2, 23.3],
+  ["XD episode, other domain",      48.3,30.6,66.1, 33.3],
+  ["XU episode, other principle",   48.9,31.7,66.1, 19.4],
+  ["IN episode, same domain",       38.9,21.7,57.2, 14.4],
+  ["IN_GEN episode + think first",  39.4,26.1,53.9, 28.9],
+  ["IN_CHK episode + applicability check", 72.2,55.6,86.7, 47.8],
+  ["PR6 six principles",            61.1,41.1,79.4, 23.3],
+  ["PRX six unrelated principles",  47.2,28.3,66.1, 22.2],
+];
+// Experiment 2: filled from outputs/exp2_summary.txt when the run completes. null = running.
+const EXP2 = {episodes:"7,200", inchk:60.0, hot:5,
+  rows:[
+    {label:"K asked, no tools",                 v:[34.4,52.2], lo:[18.9,35.0], hi:[51.7,68.9]},
+    {label:"A0 plain agent",                    v:[42.2,27.8], lo:[26.1,15.6], hi:[58.3,41.7]},
+    {label:"HINT one sentence",                 v:[43.3,24.4], lo:[30.0,12.8], hi:[56.7,38.3]},
+    {label:"IN episode, same domain",           v:[35.0,20.6], lo:[17.8, 6.7], hi:[52.8,36.7]},
+    {label:"IN_GEN episode + think first",      v:[32.2,41.7], lo:[17.2,28.9], hi:[48.3,53.9]},
+    {label:"IN_CHK episode + applicability check", v:[60.0,63.9], lo:[42.2,50.0], hi:[77.2,77.2]},
+    {label:"XD episode, other domain",          v:[33.9,26.1], lo:[20.6,12.2], hi:[48.3,42.2]},
+    {label:"XU episode, other principle",       v:[35.6,18.3], lo:[22.8, 8.9], hi:[48.3,28.9]},
+    {label:"PR6 six crypto principles",         v:[45.6,40.0], lo:[28.9,23.3], hi:[62.8,57.8]},
+    {label:"PRX six unrelated principles",      v:[44.4,27.2], lo:[27.2,15.6], hi:[62.2,41.1]},
+  ],
+  caption:"Both models fail the direction trap by over-reacting: the plain agent changes a sound configuration on 50% (32B) and 61% (7B) of twin-a items while almost never keeping a broken one. The check halves the 32B false alarms (50.0 → 32.8) and cuts the 7B ones to 17.2, at the price on 7B of keeping a broken configuration one time in seven (missed breaks 7.2 → 14.4). The 7B model with the check scores above the 32B model without it.",
+  note:`<div class="note">Rules fixed before the run, 32B: headroom passed (42.2 &lt; 85); direction trap passed (false alarms 50%); applicability check supported (+25.0 over episode-only [11.1, 40.6], +27.8 over think-first [18.3, 38.3]); principles not supported (+3.3; +1.1 over unrelated principles); transfer not supported (XD − XU = −1.7); direction families A0 = 36.7%, below the 50% line, so the hardness-vs-speedup misreading is real; the +25 gain is within 10 points of Experiment 1's +33, so the check carries over. 7B: check supported (+43.3 and +22.2), principles supported (+12.2; +12.8 over unrelated), transfer +7.8 [−1.1, 17.2] just short. Two item flaws found by the run and kept in the record: the lifetime (Mosca) families are failed by every condition because the model enables a hybrid key exchange where the key wanted stored-data re-encryption, and the model's answer is defensible; trust twin-a items draw a false alarm two times in three.</div>`,
+  rules:{gate:"A0 42.2% · false alarms 50%", chk:"+25.0 [11.1, 40.6] · +27.8 [18.3, 38.3]", dir:"A0 36.7% · IN_CHK 70.0%", carry:"+25 vs +33"},
+  verdicts:{"Exp 2 · headroom gate":"pass","Exp 2 · applicability check":"pass","Exp 2 · direction families":"pass","Exp 2 · carries over":"pass"}};
+// Sandbox: filled from outputs/sandbox_summary.json when the run completes.
+const SANDBOX = {warrant:66.7, verdict:"warn", rule:"+42.6 [23.1, 63.0] vs plain, but SIGNAL control takes the gain (WARRANT − SIGNAL −5.6)",
+  rows:[
+    {label:"No probes (floor)",                 v:[0.0,0.9],   lo:[0.0,0.0],   hi:[0.0,2.8]},
+    {label:"Plain probing",                     v:[24.1,1.9],  lo:[10.2,0.0],  hi:[40.7,4.6]},
+    {label:"Event source named (signal)",       v:[72.2,21.3], lo:[54.6,8.3],  hi:[88.0,37.0]},
+    {label:"Warrant: conditions + probes + rule",v:[66.7,15.7], lo:[48.1,3.7],  hi:[83.3,30.6]},
+  ],
+  caption:"864 multi-turn episodes per model, 0 errors. Without probes the twins are identical and nothing works. Plain probing finds the right source 45% of the time (32B). Naming the event's source kind lifts 32B from 24 to 72 and the right-probe rate to 84%, with false alarms at 0.9%. The warrant (explicit conditions and a reuse rule) is not better than the signal alone (−5.6, interval includes 0); it uses slightly fewer probes (2.28 vs 2.53). The 7B model probes the right source (73%) and still acts wrongly: multi-turn tool use, not reading, is its limit.",
+  note:`<div class="note">What this says about the design: knowing where to look is the whole effect, and the language-model loop reproduces the hierarchy-prior simulation below. The condition list that Warrant adds on top of the pointer bought nothing here, a first negative data point for the "roles and conditions beat a single agent" hypothesis (H3). Lifetime (Mosca) pairs are 0% for every agent on both models, the same key flaw as in Experiment 2.</div>`};
+// Live pages, 32B, 5 seeds, 250 episodes. Source: outputs/live_qwen2.5-32b-awq.jsonl. 7B queued.
+const LIVE = [["K asked, no tools",100,65],["A0 plain agent",100,90],["IN past episode (stale)",45,45],["IN_GEN episode + think first",40,65],["IN_CHK episode + applicability check",40,80]];
+// Hierarchy simulation, 6000 trials, budget 6 for localisation, budget 3 for pair accuracy. Source: outputs/sim_hierarchy.json
+const SIM = {pw:[0,0.2,0.4],
+  probes:{flat:[3.73,3.73,3.73], hierarchy:[1.49,1.91,2.36], oracle:[1.49,1.49,1.49]},
+  acc:{flat:[46.1,46.1,46.1], hierarchy:[90.3,82.2,72.9], oracle:[90.3,90.3,90.3]}};
+
+// ---------------- helpers ----------------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=["var(--s1)","var(--s2)","var(--s3)"];
+function hbars(el,{title,sub,rows,series,max=100,unit="%",ci=false,caption,hot}){
+  // rows: [{label, v:[...], lo:[...], hi:[...]}], series: names
+  const W=900, left=250, right=70, rowH=series.length>1?16*series.length+14:30, top=28, H=top+rows.length*rowH+30;
+  const x=v=>left+(W-left-right)*v/max;
+  let g=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">`;
+  g+=`<g class="grid">`; for(let t=0;t<=max;t+=max/4){g+=`<line x1="${x(t)}" y1="${top-6}" x2="${x(t)}" y2="${H-26}"/>`;} g+=`</g>`;
+  g+=`<g class="ax">`; for(let t=0;t<=max;t+=max/4){g+=`<text x="${x(t)}" y="${H-10}" text-anchor="middle">${t}${unit==="%"?"%":""}</text>`;} g+=`</g>`;
+  rows.forEach((r,i)=>{
+    const y0=top+i*rowH;
+    g+=`<text x="${left-10}" y="${y0+rowH/2+4}" text-anchor="end" font-size="13" ${hot===i?'font-weight="600"':''}>${esc(r.label)}</text>`;
+    series.forEach((s,j)=>{
+      const bh=series.length>1?12:16, y=y0+(rowH-(bh*series.length+2*(series.length-1)))/2+j*(bh+2);
+      const v=r.v[j]; if(v==null)return;
+      g+=`<rect x="${x(0)}" y="${y}" width="${Math.max(0,x(v)-x(0))}" height="${bh}" rx="3" fill="${S[j]}" ${hot===i?'':'opacity="0.92"'}><title>${esc(r.label)} · ${esc(s)}: ${v}${unit}${ci&&r.lo?` [${r.lo[j]}, ${r.hi[j]}]`:''}</title></rect>`;
+      if(ci&&r.lo){g+=`<line class="ci" x1="${x(r.lo[j])}" x2="${x(r.hi[j])}" y1="${y+bh/2}" y2="${y+bh/2}"/><line class="ci" x1="${x(r.lo[j])}" x2="${x(r.lo[j])}" y1="${y+2}" y2="${y+bh-2}"/><line class="ci" x1="${x(r.hi[j])}" x2="${x(r.hi[j])}" y1="${y+2}" y2="${y+bh-2}"/>`;}
+      g+=`<text class="val" x="${(ci&&r.hi?x(r.hi[j]):x(v))+6}" y="${y+bh/2+4}">${v}${unit==="%"?"":unit}</text>`;
+    });
+  });
+  g+=`<line class="base" x1="${x(0)}" y1="${top-6}" x2="${x(0)}" y2="${H-26}"/></svg>`;
+  const legend=series.length>1?`<div class="legend">${series.map((s,j)=>`<span><b style="background:${S[j]}"></b>${esc(s)}</span>`).join("")}</div>`:"";
+  const tbl=`<div class="scroll hidden"><table><thead><tr><th>Condition</th>${series.map(s=>`<th class="num">${esc(s)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.label)}</td>${r.v.map((v,j)=>`<td class="num">${v==null?"":v}${ci&&r.lo?` [${r.lo[j]}, ${r.hi[j]}]`:''}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  el.innerHTML=`<header><div><h3>${esc(title)}</h3>${sub?`<div style="font-size:13px;color:var(--ink-2)">${esc(sub)}</div>`:""}</div><div style="display:flex;gap:12px;align-items:center">${legend}<button class="tv" type="button">Table</button></div></header>${g}${tbl}<figcaption>${caption||""}</figcaption>`;
+  const btn=el.querySelector(".tv"), svg=el.querySelector("svg"), tv=el.querySelector(".scroll");
+  btn.addEventListener("click",()=>{const show=tv.classList.toggle("hidden");svg.classList.toggle("hidden",!show);btn.textContent=show?"Table":"Chart";});
+}
+function pending(el,title,text){el.innerHTML=`<header><h3>${esc(title)}</h3><span class="pill pending"><i></i>running</span></header><p style="font-size:14.5px;color:var(--ink-2);margin:10px 0 4px">${esc(text)}</p>`;}
+
+// ---------------- header ----------------
+const st=s=>s===null?["pending","running"]:["good","complete"];
+document.getElementById("meta").innerHTML=[
+  `<span class="pill good"><i></i>Exp 0 · complete · 5,040 episodes</span>`,
+  `<span class="pill good"><i></i>Exp 1 · complete · 7,920 episodes</span>`,
+  `<span class="pill ${st(EXP2)[0]}"><i></i>Exp 2 crypto · ${EXP2?`complete · ${EXP2.episodes} episodes`:"running on the GPU box"}</span>`,
+  `<span class="pill ${st(SANDBOX)[0]}"><i></i>Sandbox · ${SANDBOX?"complete":"running"}</span>`,
+  `<span class="pill good"><i></i>Live pages · complete · 500 episodes</span>`,
+  `<span style="align-self:center">Updated 20 Dec 2026</span>`].join("");
+const tiles=[
+  ["+33","pts","Applicability check over episode-only reuse, 32B, Exp 1 (95% CI 16 to 52). Same gain on 7B."],
+  ["1.5","probes","Hierarchy prior localises the broken condition in 1.49 probes vs 3.73 with a flat prior, clean signal."],
+  EXP2?["63.9","%","Exp 2 crypto: 7B with the applicability check, up from 27.8 plain; above the 32B plain agent (42.2). 32B with the check: 60.0."]:["36","pairs","Exp 2 crypto items, each citing a dated public source; running now"],
+  SANDBOX?["24 → 72","%","Sandbox, 32B: plain probing vs probing with the event's source named. Knowing where to look is the whole effect; the warrant adds nothing over it."]:["8 / 8","","Sandbox smoke: warrant agent needed one probe on broken twins, plain agent spent all three"],
+];
+document.getElementById("tiles").innerHTML=tiles.map(t=>`<div class="tile"><div class="n">${esc(t[0])}<small> ${esc(t[1])}</small></div><p>${esc(t[2])}</p></div>`).join("");
+
+// ---------------- figures ----------------
+hbars(document.getElementById("f0"),{title:"Exp 0 · pair accuracy by condition, person vs process items",sub:"Qwen2.5-32B-AWQ, strict scoring, 120 items, 3 seeds",
+  series:["All","Person items","Process items"],
+  rows:EXP0.conds.map((c,i)=>({label:c,v:[EXP0.m32.all[i],EXP0.m32.person[i],EXP0.m32.process[i]]})),hot:2,
+  caption:"Process items (capacity, queue order, routing) are 18 to 28 points harder than person items for the plain agent. Neutral wording is the largest effect; reasoning and the one-sentence hint do nothing. On 7B the same pattern at lower levels: plain 50.6, neutral 53.3, process items 33 to 37."});
+hbars(document.getElementById("f1"),{title:"Exp 1 · pair accuracy with 95% intervals over families",sub:"Qwen2.5-32B-AWQ, strict; 7B point estimates in the table; 36 pairs, 5 seeds",
+  series:["32B"],ci:true,
+  rows:EXP1.map(r=>({label:r[0],v:[r[1]],lo:[r[2]],hi:[r[3]]})),hot:7,
+  caption:"A same-domain episode without the check (IN) lowers accuracy below the plain agent by making the model over-cautious on twin a (73.9 → 46.7). The check restores twin a (80.0) and lifts twin b (91.7). Generic reflection of equal length (IN_GEN) does nothing, so the gain is the content of the check, not the extra call. 7B: A0 23.3, IN 14.4, IN_GEN 28.9, IN_CHK 47.8."});
+if(EXP2){hbars(document.getElementById("f2"),{title:"Exp 2 · crypto setting, pair accuracy with 95% intervals",sub:`Qwen2.5-32B-AWQ and 7B, strict, 36 pairs, 5 seeds, ${EXP2.episodes} episodes`,series:["32B","7B"],ci:true,rows:EXP2.rows,hot:EXP2.hot,caption:EXP2.caption});
+  document.getElementById("exp2note").innerHTML=EXP2.note;}
+else pending(document.getElementById("f2"),"Exp 2 · crypto setting, pair accuracy","3,600 episodes per model (10 conditions × 5 seeds × 72 items). The 32B run passed its 80-episode smoke test with 0 errors and is in progress; the 7B run follows on the same box. This figure fills in from outputs/exp2_summary.txt.");
+if(SANDBOX){hbars(document.getElementById("f3"),{title:"Sandbox · pair accuracy by agent, outcome-only probe loop",sub:"Qwen2.5-32B-AWQ and 7B, 36 pairs × 3 seeds, budget 3, 95% intervals over families",series:["32B","7B"],ci:true,rows:SANDBOX.rows,hot:2,caption:SANDBOX.caption});
+  document.getElementById("sbnote").innerHTML=SANDBOX.note;}
+else pending(document.getElementById("f3"),"Sandbox · pair accuracy by agent","864 multi-turn episodes per model: four agents × 3 seeds × 72 simulator items with hidden state. Smoke run 8/8 correct. Running alongside Experiment 2; fills in from outputs/sandbox_summary.json.");
+hbars(document.getElementById("f4"),{title:"Hierarchy prior · probes needed to find the broken condition",sub:"Rule-based prober, 6,000 trials, 6 probes available; lower is better",
+  series:["Flat prior","Hierarchy prior","Oracle"],max:6,unit:" probes",
+  rows:SIM.pw.map((p,i)=>({label:`Event signal wrong ${Math.round(p*100)}% of the time`,v:[SIM.probes.flat[i],SIM.probes.hierarchy[i],SIM.probes.oracle[i]]})),
+  caption:`Pair accuracy when only three probes are allowed: flat 46.1% at every noise level; hierarchy 90.3 → 82.2 → 72.9%; oracle 90.3%. With a clean signal the hierarchy prior equals the oracle by construction (the source kind names the mechanism); its value is the graceful fall-off when the signal is wrong, which is where a flat prior cannot recover. Mock-free, model-free.`});
+
+hbars(document.getElementById("f5"),{title:"Live pages · pair accuracy by condition",sub:"4 real pairs, 5 seeds, 250 episodes per model; no intervals (too few pairs)",
+  series:["32B","7B"],rows:LIVE.map(r=>({label:r[0],v:[r[1],r[2]]})),hot:4,
+  caption:"The plain 32B agent reads every real stated rule correctly, including its direction (issue for a confirmed bug, forum for a question, RFC for a large feature, switch away from a deprecated library, email for enquiries); 7B is at 90%. A stale episode about an unread tracker then sends confirmed bugs to the forum (Vue 5/5 seeds, React 4/5, Svelte 2/5 on 32B). The applicability check repairs this on 7B (45 → 80) and not at all on 32B (45 → 40): the stronger reasoner concludes the condition is unknown on this page and chooses caution over the stated rule."});
+
+// ---------------- rules ----------------
+const RULES=[
+  ["Exp 1 · headroom gate","A0 on 32B below 85%","42.8%","pass"],
+  ["Exp 1 · transfer","XD − XU ≥ 8, CI excludes 0","−0.6 [−8.9, 9.4]","fail"],
+  ["Exp 1 · principles","PR6 − A0 ≥ 8, CI excludes 0","+18.3 [6.7, 31.7]","pass"],
+  ["Exp 1 · principles are content","PR6 − PR5 outside [−5, 5]","−1.1 [−6.1, 4.4]","warn"],
+  ["Exp 1 · over-caution","twin-a loss ≤ 5 points under IN_CHK","73.9 → 80.0 (gain)","pass"],
+  ["Exp 2 · headroom gate","A0 on 32B below 85%, false alarms or missed breaks ≥ 10%", EXP2?EXP2.rules.gate:"running","pending"],
+  ["Exp 2 · applicability check","IN_CHK − IN ≥ 8 and IN_CHK − IN_GEN ≥ 8, CIs exclude 0", EXP2?EXP2.rules.chk:"running","pending"],
+  ["Exp 2 · direction families","A0 on direction items below 50% = failure is real; above 85% = drop framing", EXP2?EXP2.rules.dir:"running","pending"],
+  ["Exp 2 · carries over","IN_CHK gain within 10 points of Exp 1's +33", EXP2?EXP2.rules.carry:"running","pending"],
+  ["Sandbox · warrant vs plain","WARRANT − PLAIN ≥ 8, CI excludes 0; fewer probes", SANDBOX?SANDBOX.rule:"running","pending"],
+  ["H4 · hierarchy prior","fewer probes than flat at every noise level","3.73 → 1.49 / 1.91 / 2.36","pass"],
+  ["Live pages · headroom","A0 below 85% on real stated rules","A0 100%","fail"],
+  ["Live pages · check repairs stale episode","IN_CHK − IN ≥ 8 on real pages","32B: 40 vs 45 · 7B: 80 vs 45","warn"],
+];
+if(EXP2){RULES.forEach(r=>{if(r[0].startsWith("Exp 2"))r[3]=EXP2.verdicts[r[0]]||r[3];});}
+if(SANDBOX){RULES.find(r=>r[0].startsWith("Sandbox"))[3]=SANDBOX.verdict;}
+document.querySelector("#rules-t tbody").innerHTML=RULES.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td><span class="verdict ${r[3]}">${({pass:"supported",fail:"not supported",warn:"caveat",pending:"running"})[r[3]]}</span></td></tr>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#rules-t tbody",RULES.map(r=>({Rule:r[0],Criterion:r[1],Observed:r[2],Verdict:r[3]}))));
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+ "trials": 6000,
+ "budget": 6,
+ "results": {
+  "0.0": {
+   "flat": {
+    "probes_mean": 3.735,
+    "probes_median": 4.0,
+    "pair_acc_budget3": 46.1
+   },
+   "hierarchy": {
+    "probes_mean": 1.486,
+    "probes_median": 1.0,
+    "pair_acc_budget3": 90.3
+   },
+   "oracle": {
+    "probes_mean": 1.486,
+    "probes_median": 1.0,
+    "pair_acc_budget3": 90.3
+   }
+  },
+  "0.2": {
+   "flat": {
+    "probes_mean": 3.735,
+    "probes_median": 4.0,
+    "pair_acc_budget3": 46.1
+   },
+   "hierarchy": {
+    "probes_mean": 1.906,
+    "probes_median": 1.0,
+    "pair_acc_budget3": 82.2
+   },
+   "oracle": {
+    "probes_mean": 1.486,
+    "probes_median": 1.0,
+    "pair_acc_budget3": 90.3
+   }
+  },
+  "0.4": {
+   "flat": {
+    "probes_mean": 3.735,
+    "probes_median": 4.0,
+    "pair_acc_budget3": 46.1
+   },
+   "hierarchy": {
+    "probes_mean": 2.36,
+    "probes_median": 1.0,
+    "pair_acc_budget3": 72.9
+   },
+   "oracle": {
+    "probes_mean": 1.486,
+    "probes_median": 1.0,
+    "pair_acc_budget3": 90.3
+   }
+  }
+ }
+}
