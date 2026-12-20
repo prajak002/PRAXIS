@@ -112,7 +112,7 @@ def fig_exp2():
     dumbbell(ax, [names[c] for c in conds], s32, s7, {names["IN_CHK"], names["IN_CHK2"]},
              "")
     ax.scatter([], [], color=BLUE, label="Qwen2.5-32B"); ax.scatter([], [], color=ORANGE, label="Qwen2.5-7B")
-    ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.30), ncol=1, frameon=False, handletextpad=0.2, borderaxespad=0)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, frameon=False, handletextpad=0.2, borderaxespad=0, columnspacing=0.8)
     ax.set_title("")
     fig.tight_layout(pad=0.3); fig.savefig(ROOT / "paper" / "fig_exp2.pdf"); plt.close(fig)
 

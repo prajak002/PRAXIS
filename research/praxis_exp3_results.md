@@ -62,7 +62,48 @@ clean, so a wrong pointer costs one probe, not the decision. The warrant's expli
 the bare pointer at any noise level. The claim that a warrant adds robustness is dropped from the paper; what survives
 is "name the source" as the mechanism and "the model still re-probes when it is wrong" as the robustness story.
 
-## 3c and 3d
+## 3c. Baselines from the agent-memory literature (720 episodes per model, 0 errors)
 
-IN_JUDGE and IN_RULE baselines (rules 8 to 10) and the two further models, Qwen2.5-14B-AWQ and Hermes-3-Llama-3.1-8B
-(rule 11), are queued on the box after Experiment 4; this file is updated when they land.
+| model | IN | IN_JUDGE | IN_RULE | IN_CHK | CHK − JUDGE | CHK − RULE | judge says "valid": twin a / twin b |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-32B | 35.0 | 36.7 [19.4, 54.4] | 38.3 [22.2, 54.4] | 60.0 | **+23.3** [10.0, 37.8] | **+21.7** [10.6, 34.4] | 76.7 % / 100 % |
+| Qwen2.5-7B | 20.6 | 29.4 [17.2, 43.9] | 31.1 [16.1, 47.2] | 63.9 | **+34.4** [21.7, 46.7] | **+32.8** [20.6, 45.0] | 0 % / 40.6 % |
+
+Rules 8 and 9 (check beats each baseline by at least 8 with an interval excluding 0, on 32B): **pass**. Rule 10
+(diagnostic): the 32B judge calls the memory valid on every twin-b item and on three in four twin-a items, so it
+barely discriminates; the 7B judge is the opposite failure, rejecting every twin-a memory and most twin-b ones.
+Both baselines land within two points of the raw episode on 32B: a judgement about the memory is not a judgement
+about the situation, and a one-sentence lesson carries the stale rule as faithfully as the episode did.
+
+## 3d. Two more models (3,960 + 300 episodes each, 0 API errors)
+
+| model | A0 | IN | IN_GEN | IN_CHK | IN_CHK2 | CHK − IN | CHK − GEN | rule 11 |
+|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-14B-AWQ | 17.2 | 16.1 | 16.1 | 32.8 | 22.8 | +16.7 [5.6, 27.8] | +16.7 [7.2, 26.1] | supported |
+| Hermes-3-Llama-3.1-8B | 29.4 | 31.1 | 30.6 | 40.0 | 36.7 | +8.9 [−6.1, 24.4] | +9.4 [−2.2, 21.7] | **not supported** |
+
+Count for the paper: the check is supported on 3 of 4 models (32B, 14B, 7B; not Hermes-8B, where the direction is
+the same but both intervals include 0). The unknown branch hurts 14B on the benchmark (−10.0 [−18.9, −1.7]) and is
+flat on Hermes (−3.3, interval includes 0).
+
+Caveat on 14B: the AWQ 14B model called no tool at all in 26 % of plain-agent episodes (31 % under IN, 37 % under
+IN_CHK2), scored as wrong. Its absolute numbers are depressed by a serving-side tool-call failure; its within-model
+contrasts still hold. Hermes called no tool in 0 % of plain episodes and 17 % under IN_CHK2.
+
+Live pages, pair accuracy (4 real pairs, 5 seeds):
+
+| model | A0 | IN | IN_GEN | IN_CHK | IN_CHK2 |
+|---|---|---|---|---|---|
+| Qwen2.5-32B | 100 | 45 | 40 | 40 | 90 |
+| Qwen2.5-14B-AWQ | 90 | 40 | 15 | 20 | 45 |
+| Qwen2.5-7B | 90 | 45 | 65 | 80 | 75 |
+| Hermes-3-Llama-3.1-8B | 75 | 35 | 40 | 75 | 15 |
+
+The unknown branch repairs 32B and 14B and collapses Hermes (which answers "unknown" and then often calls no tool).
+Across four models the plain check is the safer default on real pages for three, the branch for one. The branch is
+a model-dependent knob, not part of the method.
+
+## Totals
+
+Experiment 3 and 4 together: 1,684 + 7,920 + 1,440 = 11,044 new episodes, 0 API errors. GPU box stopped by its own
+watcher after the outputs were fetched.

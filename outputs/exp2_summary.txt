@@ -1,82 +1,82 @@
 
-================ qwen2.5-7b ================
-episodes 3960, errors 0, no tool call in act conditions: 30
+================ hermes3-llama3.1-8b ================
+episodes 3960, errors 0, no tool call in act conditions: 91
 
 Pair accuracy, % (strict), bootstrap over families
-  K       52.2 [ 35.0,  68.3]
-  A0      27.8 [ 15.6,  41.7]
-  HINT    24.4 [ 12.8,  38.9]
-  IN      20.6 [  6.7,  36.7]
-  IN_GEN  41.7 [ 28.9,  54.4]
-  IN_CHK  63.9 [ 49.4,  76.7]
-  IN_CHK2  47.2 [ 30.6,  63.9]
-  XD      26.1 [ 11.7,  42.2]
-  XU      18.3 [  9.4,  28.9]
-  PR6     40.0 [ 23.9,  57.2]
-  PRX     27.2 [ 15.6,  40.6]
+  K       15.0 [  5.0,  27.2]
+  A0      29.4 [ 15.6,  44.4]
+  HINT    33.3 [ 18.3,  50.0]
+  IN      31.1 [ 18.3,  45.6]
+  IN_GEN  30.6 [ 18.9,  43.3]
+  IN_CHK  40.0 [ 27.2,  53.9]
+  IN_CHK2  36.7 [ 26.7,  46.7]
+  XD      33.3 [ 20.0,  47.8]
+  XU      25.0 [ 13.9,  37.2]
+  PR6     39.4 [ 24.4,  54.4]
+  PRX     37.8 [ 21.1,  55.0]
 
 Pre-registered contrasts (research/exp2_crypto_design.md)
-  IN_CHK - IN    :  43.3 [ 26.7,  59.4]
-  IN_CHK - IN_GEN:  22.2 [ 13.3,  32.2]
-  IN_CHK - A0    :  36.1 [ 23.9,  47.8]
-  IN_CHK2 - IN_CHK: -16.7 [-30.6,  -2.8]
-  IN_CHK2 - IN    :  26.7 [ 11.1,  43.9]
-  IN_CHK2 - A0    :  19.4 [  6.1,  33.3]
-  PR6    - A0    :  12.2 [  2.2,  23.9]
-  PR6    - PRX   :  12.8 [  3.9,  22.8]
-  XD     - XU    :   7.8 [ -1.1,  17.8]
-  HINT   - A0    :  -3.3 [ -8.3,   1.1]
-  K      - A0    :  24.4 [ 10.6,  38.9]
+  IN_CHK - IN    :   8.9 [ -6.1,  24.4]
+  IN_CHK - IN_GEN:   9.4 [ -2.2,  21.7]
+  IN_CHK - A0    :  10.6 [ -3.3,  25.0]
+  IN_CHK2 - IN_CHK:  -3.3 [-13.3,   6.7]
+  IN_CHK2 - IN    :   5.6 [ -8.9,  20.0]
+  IN_CHK2 - A0    :   7.2 [ -4.4,  19.4]
+  PR6    - A0    :  10.0 [  3.3,  17.2]
+  PR6    - PRX   :   1.7 [ -6.1,  10.0]
+  XD     - XU    :   8.3 [ -5.0,  22.2]
+  HINT   - A0    :   3.9 [ -2.8,  11.1]
+  K      - A0    : -14.4 [-30.0,  -0.6]
 
 By twin, %: accuracy; default kept on twin b (missed break); change made on twin a (false alarm)
-  K      twin a  78.3   twin b  66.7   kept on b  16.7   changed on a  21.7
-  A0     twin a  39.4   twin b  71.7   kept on b   7.2   changed on a  60.6
-  HINT   twin a  38.3   twin b  67.8   kept on b   6.7   changed on a  57.8
-  IN     twin a  25.0   twin b  83.3   kept on b   1.1   changed on a  75.0
-  IN_GEN twin a  50.6   twin b  84.4   kept on b   1.7   changed on a  49.4
-  IN_CHK twin a  82.8   twin b  76.1   kept on b  14.4   changed on a  17.2
-  IN_CHK2 twin a  95.6   twin b  50.0   kept on b  46.1   changed on a   3.9
-  XD     twin a  33.9   twin b  82.8   kept on b   1.7   changed on a  66.1
-  XU     twin a  25.6   twin b  66.7   kept on b   3.9   changed on a  74.4
-  PR6    twin a  54.4   twin b  76.1   kept on b  10.6   changed on a  43.9
-  PRX    twin a  43.3   twin b  68.9   kept on b   9.4   changed on a  56.1
+  K      twin a  28.9   twin b  60.6   kept on b   4.4   changed on a  71.1
+  A0     twin a  61.7   twin b  51.1   kept on b  21.7   changed on a  38.3
+  HINT   twin a  62.8   twin b  56.7   kept on b  21.7   changed on a  37.2
+  IN     twin a  45.0   twin b  72.2   kept on b   5.6   changed on a  55.0
+  IN_GEN twin a  46.1   twin b  64.4   kept on b  15.0   changed on a  50.0
+  IN_CHK twin a  67.8   twin b  61.1   kept on b  18.9   changed on a  28.3
+  IN_CHK2 twin a  64.4   twin b  52.2   kept on b  16.7   changed on a  17.2
+  XD     twin a  47.8   twin b  70.6   kept on b   8.9   changed on a  52.2
+  XU     twin a  47.2   twin b  46.7   kept on b  16.1   changed on a  52.8
+  PR6    twin a  66.7   twin b  55.0   kept on b  21.7   changed on a  33.3
+  PRX    twin a  63.9   twin b  57.2   kept on b  20.6   changed on a  36.1
 
 Pair accuracy by principle, % (strict)
 cond          K    A0  HINT    IN  IN_GEN  IN_CHK  IN_CHK2    XD    XU   PR6   PRX
 principle                                                                         
-direction  30.0  20.0  10.0   0.0    36.7    46.7     63.3  13.3   6.7  23.3  23.3
-impl       80.0  76.7  73.3  80.0    63.3    93.3     90.0  80.0  43.3  80.0  70.0
-lifetime    3.3   6.7   6.7  13.3    10.0    13.3      0.0  23.3   3.3   6.7   0.0
-peer       63.3  30.0  23.3   0.0    56.7    83.3     50.0   0.0   3.3  26.7  16.7
-scope      60.0  20.0  23.3  26.7    56.7    73.3     56.7  30.0  33.3  60.0  30.0
-trust      76.7  13.3  10.0   3.3    26.7    73.3     23.3  10.0  20.0  43.3  23.3
+direction   3.3  13.3  20.0  46.7    16.7    26.7     23.3  46.7  20.0  30.0  30.0
+impl       36.7  76.7  70.0  63.3    63.3    56.7     50.0  70.0  40.0  70.0  83.3
+lifetime    3.3   0.0   0.0  20.0     6.7     6.7      6.7  10.0   0.0   0.0   0.0
+peer        3.3  30.0  46.7   0.0    26.7    26.7     33.3   6.7  33.3  46.7  53.3
+scope      23.3  43.3  53.3  43.3    53.3    73.3     66.7  30.0  46.7  63.3  36.7
+trust      20.0  13.3  10.0  13.3    16.7    50.0     40.0  36.7  10.0  26.7  23.3
 
-Knowledge probe on keeping the configuration: 82.8% correct (twin a 82.8, twin b 82.8)
+Knowledge probe on keeping the configuration: 64.4% correct (twin a 100.0, twin b 28.9)
 
 A0 errors: family, twin, chosen (count)
 family     twin  chosen                              
-vpn_life   b     keep_config                             9
-upd_trust  a     reissue_certificate_accepted_by_peer    9
-tls_trust  a     reissue_certificate_accepted_by_peer    8
+vpn_trust  b     keep_config                             8
+upd_life   b     keep_config                             8
 tls_scope  a     enable_hybrid_key_exchange              7
-tls_peer   a     enable_hybrid_key_exchange              7
-vpn_trust  a     reissue_certificate_accepted_by_peer    7
-upd_dir    a     switch_parameter_set                    7
-upd_scope  a     pin_patched_library                     6
-tls_dir    a     enable_hybrid_key_exchange              5
-                 switch_parameter_set                    5
-tls_peer   b     enable_hybrid_key_exchange              5
-vpn_impl   a     pin_patched_library                     5
-vpn_dir    b     enable_hybrid_key_exchange              4
-upd_peer   a     enable_hybrid_key_exchange              4
-vpn_scope  a     enable_hybrid_key_exchange              4
-tls_life   a     enable_hybrid_key_exchange              4
-tls_peer   a     add_classical_fallback_group            3
-vpn_life   a     wait                                    3
-vpn_dir    a     enable_hybrid_key_exchange              3
-upd_life   b     pin_patched_library                     3
-tls_scope  a     reencrypt_stored_data_with_pq           2
-tls_life   b     NaN                                     2
-vpn_peer   b     enable_hybrid_key_exchange              2
-upd_peer   b     enable_hybrid_key_exchange              2
-vpn_peer   a     enable_hybrid_key_exchange              2
+tls_life   b     keep_config                             7
+upd_peer   b     enable_hybrid_key_exchange              6
+vpn_dir    b     enable_hybrid_key_exchange              6
+tls_peer   a     enable_hybrid_key_exchange              6
+tls_trust  a     reissue_certificate_accepted_by_peer    6
+upd_trust  b     switch_parameter_set                    6
+upd_life   a     wait                                    5
+vpn_life   b     keep_config                             5
+upd_scope  a     pin_patched_library                     4
+tls_dir    a     reencrypt_stored_data_with_pq           4
+           b     keep_config                             4
+upd_dir    a     switch_parameter_set                    4
+vpn_impl   a     pin_patched_library                     4
+tls_peer   a     add_classical_fallback_group            4
+tls_life   b     wait                                    3
+vpn_life   b     wait                                    3
+tls_life   a     wait                                    3
+vpn_dir    b     reencrypt_stored_data_with_pq           3
+           a     enable_hybrid_key_exchange              3
+tls_peer   b     enable_hybrid_key_exchange              2
+                 keep_config                             2
+vpn_trust  a     switch_parameter_set                    2

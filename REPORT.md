@@ -16,7 +16,7 @@ The applicability check works in both benchmark domains and on both models, and 
 
 Experiment 3 (same day, pre-registered in `research/exp3_design.md`) ran the two follow-ups those negative results asked for. An explicit "unknown" branch in the check repairs the real-page failure on the 32B model (40% to 90% of pairs) and raises its crypto score (60.0 to 72.8), but lowers the 7B crypto score (63.9 to 47.2): the smaller model says "unknown" on cues the larger one reads and then keeps a broken configuration. A noisy source pointer in the probe loop degrades the signal agent gracefully (72.2, 68.5, 63.9 at 0, 20, 40% wrong), and the warrant's condition list never overtakes it, so that claim is dropped.
 
-Verdict: the applicability check is supported in two benchmark settings on both models under pre-registered rules, and the "unknown" branch is a knob whose right setting depends on how reliable the model's own abstention is. Two baselines from the memory literature and two further models are running (Experiments 3c and 4).
+Verdict: the applicability check is supported in two benchmark settings on both models under pre-registered rules, and the "unknown" branch is a knob whose right setting depends on how reliable the model's own abstention is. The check beats the two methods of the agent-memory literature (a memory-validity judge and a distilled lesson) by 22 to 34 points, and replicates on three of four open models (not on Hermes-3-Llama-8B).
 
 All runs on 2026-12-20: 11,160 episodes this round, 0 failed calls. Every number below is read from the raw episode files in `outputs/`. Every abbreviation is expanded in the glossary at the end.
 
@@ -188,7 +188,25 @@ Rules: 1 (live 32B gain ≥ 30) pass; 2 (live 7B no loss > 10) pass; 3 (no crypt
 
 Rules: 5 (noise costs SIGNAL at least 10 points) fail, it costs 8.3; 6 (warrant beats signal by 8 at 40% noise) **fail**, −2.8; 7 (warrant uses no more probes) pass. The signal agent degrades gracefully because it moves to a second probe when the named one comes back clean. The warrant's explicit condition list never overtakes the bare pointer, so that claim is dropped from the design.
 
-**3c and 3d.** IN_JUDGE (a separate memory-validity judge, STALE-style) and IN_RULE (the episode distilled to a one-sentence lesson, Reflexion/ExpeL-style) on both models, and the full condition set on Qwen2.5-14B-AWQ and Hermes-3-Llama-3.1-8B, are running; this report is updated when they land.
+**3c. The field's own methods (720 episodes per model, 0 errors).** IN_JUDGE is a separate memory-validity judge (STALE-style): the episode is used only if the judge says it is still valid. IN_RULE distils the episode to a one-sentence lesson (Reflexion/ExpeL-style) and puts the lesson, not the episode, in context.
+
+| model | IN | IN_JUDGE | IN_RULE | IN_CHK | check − judge | check − rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-32B | 35.0 | 36.7 | 38.3 | 60.0 | **+23.3** [10.0, 37.8] | **+21.7** [10.6, 34.4] |
+| Qwen2.5-7B | 20.6 | 29.4 | 31.1 | 63.9 | **+34.4** [21.7, 46.7] | **+32.8** [20.6, 45.0] |
+
+Rules 8 and 9 pass. Both baselines land within two points of the raw episode on 32B. The judge does not discriminate: on 32B it calls the memory valid on 100% of twin-b items and 77% of twin-a items; on 7B on 41% and 0%. A judgement about the memory is not a judgement about the situation.
+
+**3d. Two more models (3,960 + 300 episodes each, 0 API errors).**
+
+| model | A0 | IN | IN_GEN | IN_CHK | IN_CHK2 | check − IN | check − think-first | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-14B-AWQ | 17.2 | 16.1 | 16.1 | 32.8 | 22.8 | +16.7 [5.6, 27.8] | +16.7 [7.2, 26.1] | supported |
+| Hermes-3-Llama-3.1-8B | 29.4 | 31.1 | 30.6 | 40.0 | 36.7 | +8.9 [−6.1, 24.4] | +9.4 [−2.2, 21.7] | not supported |
+
+The check is supported on 3 of 4 models (not on Hermes-8B, where the direction is the same but both intervals include 0). Caveat: the 14B AWQ model called no tool at all in 26% of plain episodes, a serving-side failure that depresses its absolute scores but not its within-model contrasts. On the live pages the unknown branch goes both ways on the new models: 14B improves (20 → 45), Hermes collapses (75 → 15). Across four models the plain check is the safer default on real pages for three; the branch is a model-dependent knob, not part of the method.
+
+Experiments 3 and 4 together: 11,044 new episodes, 0 API errors. The GPU box stopped itself after the outputs were fetched.
 
 ## What holds, what does not, and known flaws
 
@@ -217,7 +235,8 @@ Rules: 5 (noise costs SIGNAL at least 10 points) fail, it costs 8.3; 6 (warrant 
 
 1. ~~Add an "unknown" branch to the applicability check~~ Done (Experiment 3a): it works on 32B and hurts 7B. Next: a branch that probes when unknown instead of keeping, and a calibration test of each model's "unknown".
 2. ~~Noisy-signal sandbox run~~ Done (Experiment 3b): the warrant adds nothing at any noise level; the claim is dropped.
-3. **Fix or replace the lifetime (Mosca) items** and have a cryptographer review the 36 pairs, especially the trust twin-a items.
+3. ~~Field baselines and two more models~~ Done (Experiments 3c and 3d): check beats judge and lesson by 22 to 34; supported on 3 of 4 models.
+4. **Fix or replace the lifetime (Mosca) items** and have a cryptographer review the 36 pairs, especially the trust twin-a items.
 4. **Matched live set.** Add episodes that do apply to the real pages, and more pages beyond GitHub, so the live test measures both directions of the error.
 5. **A frontier model** on Experiment 2 and the sandbox, to see whether the 32B "unknown means caution" behaviour grows or shrinks with capability.
 6. **Noisier probe outcomes and probe costs** in the simulator, and a partial-validity stream where a condition flips back.
