@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-CONDS = ["K", "A0", "HINT", "DIR", "IN", "IN_GEN", "IN_CHK", "XD", "XU", "PR6", "PR5", "PRX"]
+CONDS = ["K", "A0", "HINT", "DIR", "IN", "IN_GEN", "IN_CHK", "IN_CHK2", "IN_JUDGE", "IN_RULE", "XD", "XU", "PR6", "PR5", "PRX"]
 RNG = np.random.default_rng(0)
 
 
@@ -39,7 +39,9 @@ def main(paths, out="outputs/exp2_summary.txt"):
                 lines.append(f"  {c:6s} {fmt(boot(f.correct))}")
         w = fam.pivot(index="family", columns="cond", values="correct")
         lines.append("\nPre-registered contrasts (research/exp2_crypto_design.md)")
-        for a_, b_ in [("IN_CHK", "IN"), ("IN_CHK", "IN_GEN"), ("IN_CHK", "A0"), ("PR6", "A0"), ("PR6", "PRX"),
+        for a_, b_ in [("IN_CHK", "IN"), ("IN_CHK", "IN_GEN"), ("IN_CHK", "A0"), ("IN_CHK2", "IN_CHK"), ("IN_CHK2", "IN"),
+                       ("IN_CHK2", "A0"), ("IN_CHK", "IN_JUDGE"), ("IN_CHK", "IN_RULE"), ("IN_JUDGE", "IN"),
+                       ("IN_RULE", "IN"), ("PR6", "A0"), ("PR6", "PRX"),
                        ("PR6", "PR5"), ("XD", "XU"), ("HINT", "A0"), ("DIR", "A0"), ("K", "A0")]:
             if a_ in w and b_ in w:
                 lines.append(f"  {a_:6s} - {b_:6s}: {fmt(boot(w[a_] - w[b_]))}")
