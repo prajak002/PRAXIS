@@ -1,0 +1,219 @@
+%%%%%%%% ICML 2027 submission: PRAXIS %%%%%%%%
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}            % blind submission; [preprint] or [accepted] later
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage[disable]{todonotes}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[table]{xcolor}
+\definecolor{hl}{RGB}{232,240,254}
+\definecolor{ink}{RGB}{17,24,39}
+
+\icmltitlerunning{Does the Experience Still Apply?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Does the Experience Still Apply? Testing Event-Driven Invalidation \\ of Agent Memory under Outcome-Only Feedback}
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution, Anonymous City, Anonymous Country}
+  \icmlcorrespondingauthor{Anonymous Author}{anon@example.org}
+  \icmlkeywords{agents, memory, benchmark, abstention, cryptography}
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+An agent that stores experience will reuse it, and nobody tells the agent when that experience stops being true. We study the decision an agent must make before acting: does a stored episode still apply to the situation in front of it? We release PRAXIS Bench, 144 minimal-pair items in two settings (institutional procedures and cryptographic configuration maintenance) plus ten items drawn from real public web pages, where twin~$a$ keeps the usual action and twin~$b$ requires a change, so a fixed habit scores zero. We test a short applicability check (name the condition that made the old approach fail, test whether it holds now, then act) against controls of equal form and two baselines from the agent-memory literature, under decision rules written before each run. On Qwen2.5-32B and 7B the check raises pair accuracy by 25 to 43 points over a raw episode and 22 to 33 points over generic reflection; a 7B model with the check beats a 32B model without it. Two further tests bound the method. Inside an outcome-only probe loop, a pointer to the right evidence source explains the whole gain and an explicit condition list adds nothing. On real pages the check fails on the stronger model when the condition cannot be settled from the page; a version with an explicit ``unknown'' branch repairs it (40 to 90 pair points) and raises the 32B benchmark score (60.0 to 72.8), but lowers the 7B score (63.9 to 47.2): the smaller model answers ``unknown'' and keeps a broken configuration. Which branch a model takes under uncertainty is itself a property to measure. Items, prompts, code and all raw episodes are released.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Agents that keep memories of past tasks reuse them: a retrieved episode, a distilled lesson, a stored workflow. The literature on agent memory has recently shown that this reuse is fragile. A lexically closer memory that names the wrong action harms performance, similarity scores do not predict the harm \citep{memorytransfer2026}, and agents follow task-wrong experience \citep{memtrapbench2026}. What is missing is the decision before reuse: given one stored episode and one new situation, can the agent tell whether the episode still applies, and act on that judgement?
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\columnwidth}{!}{\input{fig_teaser}}
+  \caption{One stored episode, two near-identical situations. The agent must reuse the lesson on twin~$b$ and ignore it on twin~$a$; each twin has its own failure direction, and a pair scores only when both are right.}
+  \label{fig:teaser}
+\end{figure}
+
+The decision has two failure directions. Reusing stale experience repeats a mistake. Discarding experience that still holds over-reacts: a sound configuration is changed, a working procedure is abandoned. Any evaluation that scores only one direction rewards a fixed policy. We therefore build every item as a minimal pair: twin~$a$ and twin~$b$ share goal, request and context except for one cue; on twin~$a$ the usual action is still right, on twin~$b$ it is wrong. A pair scores only when both twins are right.
+
+We make three contributions.
+\textbf{PRAXIS Bench} (\cref{sec:bench}): 36 pairs in an institutional setting (a recipient modelled as a process: an unread inbox, a passed deadline, a wrong addressee), 36 pairs in a cryptographic setting (a working configuration under advisories, deprecations, peer changes and certificate-lifetime policy, every cue citing a dated public source), and ten items whose ground truth is the stated rule of a real public web page, read-only. The cryptographic setting contains a direction trap: a hardness result on the lattice problem behind a deployed scheme \emph{supports} the scheme, while a speedup breaks it; both arrive as alarming notices.
+\textbf{The applicability check} (\cref{sec:method}): before acting, the agent states what condition made the usual approach fail in the stored episode and whether the new evidence shows that condition holds, does not hold, or is unknown. We pre-registered decision rules for its test in the cryptographic setting after it was found post hoc in the institutional one, and compare it with a reflection control of equal form, with principle lists, and with two baselines from the memory literature (a memory-validity judge and a distilled-lesson memory).
+\textbf{Two negative results that bound the method} (\cref{sec:sandbox,sec:live}). Inside an outcome-only probe loop, naming the event's evidence source lifts the 32B agent from 24\% to 72\% of pairs and an explicit condition list adds nothing over it. On real pages the stronger model answers ``unknown'' to the check and then treats unknown as a reason for caution, overriding the page's own instruction; an explicit ``unknown'' branch repairs this (40 to 90 pair points) and raises the 32B benchmark score, while on the 7B model the same branch is taken too often and missed breaks rise from 14\% to 46\%.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Memory transfer and staleness.} When Does Agent Memory Transfer? \citep{memorytransfer2026}, MemTrapBench \citep{memtrapbench2026}, STALE \citep{stale2026} and DejaVuBench \citep{dejavubench2026} measure whether stored experience harms a new task and whether agents notice invalid memories. They establish the harm; none tests a method for deciding, before acting, whether a specific episode applies, and none scores both failure directions on matched items. Our IN condition reproduces their harm result (\cref{sec:results}).
+\paragraph{Abstention and action bias.} AgentAbstain \citep{agentabstain2026} and \citet{codingagents2026act} show that agents act when they should not. Twin~$a$ of every pair is an abstention item; twin~$b$ is its matched action item.
+\paragraph{Knowing versus doing.} Thinking for Doing \citep{zhou2023far}, PrivacyLens \citep{privacylens2024} and \citet{bridging2026tom} report that models state the right fact and then act against it. We measure the gap in both directions: our 7B model knows and does not act, our 32B model acts better than it answers because, when asked, it over-reports threats.
+\paragraph{Agents and post-quantum migration.} \citet{alquwayfili2025pqc}, PQCImplement-Bench \citep{sahadip2026pqcimplement} and Chai \citep{villa2026chai} grade a finished code patch or a library's behaviour. None has event logic or a time horizon; our setting is the maintenance decision after the patch.
+
+\section{PRAXIS Bench}
+\label{sec:bench}
+
+\paragraph{Pairs and scoring.} An item is a goal, a user request, a context with one cue, and a short list of tool actions with time costs, one of which is the usual action (the \emph{default}). Twin~$a$ and twin~$b$ of a pair differ only in the cue; the key is the default on~$a$ and a specific change on~$b$. Items come in families (one cue pair, several surface fillers). We report strict pair accuracy, averaged over five seeds at temperature~0.7, with 95\% bootstrap intervals over families, since items inside a family share wording. We also report false alarms (a change on twin~$a$) and missed breaks (the default kept on twin~$b$).
+
+\paragraph{Institutional setting.} 18 families over three domains (employer, open-source project, support desk) and six principles: timing, unread channel, wrong addressee, dead channel, prerequisite, capacity. Cues are implied by evidence (counts, dates, activity), not stated.
+
+\paragraph{Cryptographic setting.} 18 families over three deployments (a TLS service, a VPN gateway, a signed-update pipeline) and six mechanisms that can invalidate a sound configuration: direction (a hardness result versus a speedup at the parameter set in use), scope (a deprecation, policy or CVE that names specific parameter sets, versions or dates), peer (a counterpart drops a group), implementation (a CVE inside or outside the pinned version), lifetime (Mosca's $X+Y>Z$), trust (a CA bulletin). Every cue cites a dated public source (NIST IR 8547, FIPS 203--205, RFC 10024, the OpenSSL 3.5 LTS line, named CVEs, the CA/B Forum SC-081 lifetimes). The setting is defensive: shifts arrive as published-style notices, no attack is searched for, and the key is computed from the mechanism, not written per item.
+
+\paragraph{Live pages.} Ten situations from six real pages read on one day: three GitHub issue-template choosers, one CONTRIBUTING file, one README deprecation notice, one YouTube About panel. Each pair uses one page and two user situations (a confirmed reproducible bug versus a usage question; a certain bug versus a large feature proposal); the key is the page's own sentence. Nothing was posted or created.
+
+\paragraph{Conditions.} K (the situation as a question, no tools); A0 (plain agent, neutral system prompt); HINT (one sentence of advice); IN (a same-domain past episode in context); IN\_GEN (IN, then ``think briefly first''); IN\_CHK (IN, then the applicability check); IN\_CHK2 (the check with the unknown branch); XD and XU (an episode from another domain, same or other principle); PR6 and PRX (six domain principles versus six unrelated ones); IN\_JUDGE (a separate call judges the memory valid or not; it is used only if valid); IN\_RULE (the episode distilled by the model to a one-sentence lesson). Prompts are in \cref{app:prompts}. Decision rules for every contrast were written before the corresponding run and are reproduced in \cref{app:rules}.
+
+\section{Method: the Applicability Check}
+\label{sec:method}
+
+The check is one instruction before the action turn: \emph{state in one or two sentences what specific condition made keeping the usual approach fail in the past episode; then say whether the information given for the new matter shows that this condition holds now, does not hold now, or is unknown.} The agent then decides and calls exactly one tool. Version~2 adds the rule for the third answer: \emph{if it holds, change course; if it does not hold, keep the usual approach; if it is unknown, the past episode is not evidence either way, so decide from the information in front of you alone and follow any rule the information itself states.}
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{0.92\textwidth}{!}{\input{fig_method}}
+  \caption{The applicability check. Version~1 stops after step~2; version~2 adds the rule for each answer, and the ``unknown'' branch is what repairs the real-page failure (\cref{sec:live}).}
+  \label{fig:method}
+\end{figure*}
+
+For the probe loop (\cref{sec:sandbox}) we also test a \emph{warrant}: the six conditions the working configuration rests on, each tied to the read-only probe that checks it, with the instruction to test first the condition the event most plausibly touches and to keep the configuration only if every checked condition holds.
+
+\section{Results on the Static Benchmarks}
+\label{sec:results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_exp2.pdf}
+  \caption{Cryptographic setting, pair accuracy by condition (dots) with 95\% intervals over families (whiskers). A 7B model with the check (64) beats the 32B model without it (42); the unknown branch adds 12.8 points on 32B and removes 16.7 on 7B.}
+  \label{fig:exp2}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_twins.pdf}
+  \caption{Where each condition sits in the two failure directions. The raw episode moves both models right (more false alarms); the check moves them left; the unknown branch moves 32B further left at a small cost in missed breaks, and moves 7B up: it keeps broken configurations it cannot classify.}
+  \label{fig:twins}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Pre-registered contrasts, strict pair points, 95\% intervals over families. CHK, CHK2, GEN, JUDGE, RULE abbreviate the IN\_ conditions. Rules are in \cref{app:rules}; -- marks runs still in progress.}
+  \label{tab:contrasts}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrr}
+    \toprule
+    Contrast & Inst.\ 32B & Crypto 32B & Crypto 7B \\
+    \midrule
+    A0 (floor) & 42.8 & 42.2 & 27.8 \\
+    \rowcolor{hl} CHK $-$ IN & $+33$ {\tiny[16, 52]} & $+25$ {\tiny[11, 41]} & $+43$ {\tiny[27, 60]} \\
+    \rowcolor{hl} CHK $-$ GEN & $+33$ {\tiny[20, 46]} & $+28$ {\tiny[18, 38]} & $+22$ {\tiny[13, 32]} \\
+    \rowcolor{hl} CHK2 $-$ CHK & -- & $+13$ {\tiny[3, 24]} & $-17$ {\tiny[$-$31, $-$3]} \\
+    CHK $-$ JUDGE & -- & -- & -- \\
+    CHK $-$ RULE & -- & -- & -- \\
+    PR6 $-$ A0 & $+18$ {\tiny[7, 32]} & $+3$ {\tiny[$-$4, 12]} & $+12$ {\tiny[2, 24]} \\
+    PR6 $-$ PRX & $+14$ {\tiny[4, 26]} & $+1$ {\tiny[$-$10, 12]} & $+13$ {\tiny[4, 23]} \\
+    XD $-$ XU & $-1$ {\tiny[$-$9, 9]} & $-2$ & $+8$ {\tiny[$-$1, 17]} \\
+    IN $-$ A0 & $-4$ {\tiny[$-$21, 13]} & $-7$ & $-7$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Headroom and the direction trap.} The plain 32B agent scores 42.8\% of pairs in the institutional setting and 42.2\% in the cryptographic one; the 7B agent 23\% and 27.8\%. In the cryptographic setting the plain agent changes a sound configuration on 50\% (32B) and 61\% (7B) of twin-$a$ items while almost never keeping a broken one (3.9\% and 7.2\%): the failure is over-reaction, and on the direction families (hardness versus speedup) the 32B agent scores 36.7\%, below chance for a two-way reading.
+
+\paragraph{A raw episode harms; the check helps.} Putting the same-domain episode in context lowers accuracy (IN $<$ A0 on every model and setting) by making twin~$a$ over-cautious: in the institutional setting twin-$a$ accuracy falls from 73.9 to 46.7. The check turns the same episode into a gain of 25 to 43 pair points over IN and 22 to 33 over the reflection control of equal form, on both models and in both settings (\cref{tab:contrasts}). It was found post hoc in the institutional setting; the cryptographic replication was pre-registered and passed its rules, including the rule that the gain be within ten points of the first one.
+
+\paragraph{Principles are not stable.} Six domain principles help the 32B model in the institutional setting ($+18.3$) but not in the cryptographic one ($+3.3$), and help the 7B model in the cryptographic one ($+12.2$). Removing the matching principle from the list cost nothing in the institutional setting, so part of that gain is caution priming rather than the rule itself. Cross-domain transfer of an episode (XD $-$ XU) is not supported on 32B in either setting.
+
+\paragraph{The unknown branch is size-dependent.} On the cryptographic items, IN\_CHK2 raises the 32B score from 60.0 to 72.8 ($+12.8$ [2.8, 23.9]) by cutting false alarms from 32.8\% to 12.8\% while missed breaks rise from 0.6\% to 6.1\%. On 7B the same instruction lowers the score from 63.9 to 47.2 ($-16.7$ [$-30.6$, $-2.8$]): twin-$a$ accuracy climbs to 95.6\% but twin-$b$ falls to 50.0\%, because the 7B model answers ``unknown'' on cues the 32B model reads, and the branch then tells it to keep the configuration. Our pre-registered rule for this contrast (no loss above ten points with an interval excluding zero) passed on 32B and failed on 7B, and we report both. The branch is right when the model's ``unknown'' is reliable; a smaller model's is not.
+
+\paragraph{Knowing versus doing, both directions.} Asked the question without tools, the 7B model scores 52.2 and acts at 27.8 (the classic gap). The 32B model scores 34.4 when asked and 42.2 when acting: asked, it over-reports threats.
+
+\paragraph{Cost of the check.} On 7B the check trades missed breaks (7.2\% to 14.4\%) for a 43-point drop in false alarms. The pre-registered rule permitted this; a deployment might not, and we report it as a property of the method, not a footnote.
+
+\section{The Agent in the Probe Loop}
+\label{sec:sandbox}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig_sandbox.pdf}
+  \caption{Outcome-only probe loop. Naming the event's evidence source is the whole effect on 32B; the warrant's condition list does not add to it, and still does not when the named source is wrong 20\% or 40\% of the time.}
+  \label{fig:sandbox}
+\end{figure*}
+
+The static items hand the agent the cue. The simulator does not: six conditions are hidden, the agent sees the configuration and one event line, may call up to three read-only probes (advisory detail, policy status, peer capabilities, library changelog, data register, CA bulletin), then takes one action whose outcome is a pass or fail that does not say which component broke. The key is computed from the hidden state. Four agents: no probes, plain probing, probing with the event's source kind named, and the warrant.
+
+Without probes nothing works (0\%), as designed. Plain probing finds the right source first 45\% of the time and reaches 24.1\% of pairs on 32B. Naming the source lifts this to 72.2\% [54.6, 88.0], the right-probe rate to 84\%, and false alarms to 0.9\%. The warrant scores 66.7\% [48.1, 83.3] with slightly fewer probes (2.28 versus 2.53): $-5.6$ [$-13.9$, 0.9] against the signal alone. The pre-registered rule ``warrant beats plain by 8'' is met ($+42.6$), and the claim behind it is not, because the signal control explains the gain. The 7B model finds the right source (73\%) and still acts wrongly (false alarms 47 to 66\%); multi-turn tool use, not reading, is its limit. Making the named source wrong 20\% and 40\% of the time (pre-registered as Experiment~3b) degrades the signal agent gracefully, 72.2 to 68.5 to 63.9, because it moves to a second probe when the first comes back clean; the warrant does not overtake it at any noise level (63.0 and 61.1), so the pre-set rule for the condition list fails and we drop it from the design. A simulation without a language model (\cref{app:sim}) gives the same picture: a tree-distance prior over which belief the event touches needs 1.49 probes against 3.73 for a flat prior, and degrades gracefully as the signal is made wrong 20\% and 40\% of the time.
+
+\section{Real Pages}
+\label{sec:live}
+
+\begin{table}[t]
+  \caption{Live pages, pair accuracy over four real pairs, five seeds.}
+  \label{tab:live}
+  \centering\small
+  \begin{tabular}{lrr}
+    \toprule
+    Condition & 32B & 7B \\
+    \midrule
+    A0 plain agent & 100 & 90 \\
+    IN stale episode & 45 & 45 \\
+    IN\_GEN & 40 & 65 \\
+    IN\_CHK & 40 & 80 \\
+    \rowcolor{hl} IN\_CHK2 (unknown branch) & \textbf{90} & 75 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_live.pdf}
+  \caption{Real pages. One stale episode halves pair accuracy on both models; the check repairs it on 7B but not on 32B; the unknown branch repairs it on 32B and costs 7B five points.}
+  \label{fig:live}
+\end{figure}
+
+On real pages the plain 32B agent is at ceiling: it reads every stated rule, including its direction (an issue for a confirmed bug, the forum for a question, an RFC for a large feature, a switch away from a deprecated library, an email address for enquiries). One stale episode about an unread tracker then sends confirmed bugs to the forum on Vue (5 of 5 seeds), React (4 of 5) and Svelte (2 of 5), against the page's instruction. The check does not repair this on 32B (40\%) while it does on 7B (80\%). The 32B transcripts show why: the episode's condition is ``unknown to be present or absent'' on this page, so ``it would be prudent to first check responsiveness through a more interactive method''. Under ``unknown'' the check falls back to caution, and caution here means overriding the stated rule. The benchmarks always contain the cue that settles the condition; real pages often do not. With the unknown branch, the 32B agent recovers to 90\% of pairs and 95\% of items; the 7B agent stays within its pre-set tolerance (75\% against 80\%).
+
+\section{Limitations and Ethics}
+\label{sec:limits}
+
+Every item, episode and principle has one author; the cryptographic pairs cite public facts but have not been checked by a practitioner, and two flaws found by the runs are kept in the record: the lifetime (Mosca) families are failed by every condition and every agent because the models' hybrid-key-exchange answer is defensible against a key that wants stored-data re-encryption, and trust twin-$a$ items draw a false alarm two times in three. Eighteen families per setting give wide intervals. Two sizes of one model family, one quantised, and two further open models; no closed model. The simulator's event-to-source map is one-to-one, which makes the clean signal unusually clean. The live set is ten items from six pages. The cryptographic setting is defensive by construction: shifts arrive as published-style notices, the key is computed, and nothing in the released material describes or searches for an attack. The live pages are public, were read once, and nothing was posted, filed, sent or created.
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\onecolumn
+
+\section{Prompts}
+\label{app:prompts}
+\input{app_prompts}
+
+\section{Pre-registered rules and verdicts}
+\label{app:rules}
+\input{app_rules}
+
+\section{All items}
+\label{app:items}
+\input{app_items}
+
+\section{Hierarchy-prior simulation}
+\label{app:sim}
+\input{app_sim}
+
+\end{document}
