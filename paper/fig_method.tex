@@ -1,0 +1,24 @@
+% Figure: the applicability check, v2, as a decision diagram.
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm,
+  stp/.style={draw=gray!60, rounded corners=2pt, fill=gray!6, align=center, inner sep=4pt, text width=2.6cm},
+  q/.style={draw=blue!60, fill=blue!6, rounded corners=2pt, align=center, inner sep=4pt, text width=3.0cm},
+  outc/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=2.5cm, font=\scriptsize},
+  arr/.style={-{Latex[length=1.6mm]}, gray!80, thick},
+  tag/.style={font=\scriptsize\itshape, text=black!65}
+]
+  \node[stp] (s1) at (0,0) {\textbf{1. Condition}\\ What made the usual approach fail in the episode?};
+  \node[q, right=of s1] (s2) {\textbf{2. Test it now}\\ Does the evidence in front of you show that condition\ldots};
+  \node[outc, fill=orange!12, draw=orange!70, right=10mm of s2, yshift=12mm] (h) {\textbf{holds}\\ change course};
+  \node[outc, fill=green!10, draw=green!50!black, right=10mm of s2] (n) {\textbf{does not hold}\\ keep the usual approach};
+  \node[outc, fill=blue!10, draw=blue!60, right=10mm of s2, yshift=-15mm] (u) {\textbf{unknown}\\ the episode is no evidence; decide from the evidence alone and follow any stated rule};
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2.east) -- (h.west);
+  \draw[arr] (s2.east) -- (n.west);
+  \draw[arr] (s2.east) -- (u.west);
+  \node[tag, anchor=north west] at ([yshift=-1mm]u.south west) {the v2 branch: without it the stronger model treats ``unknown'' as a reason for caution};
+  \node[outc, fill=white, right=6mm of n, text width=1.5cm] (act) {\textbf{3. Act}\\ one tool call};
+  \draw[arr] (h.east) -- (act.west);
+  \draw[arr] (n.east) -- (act.west);
+  \draw[arr] (u.east) -- (act.west);
+\end{tikzpicture}
