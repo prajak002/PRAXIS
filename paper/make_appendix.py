@@ -88,10 +88,10 @@ def rules():
         ("3b", "SIGNAL\\_N40 below SIGNAL by $\\geq$ 10", "63.9 vs 72.2 ($-8.3$)", "fail"),
         ("3b", "WARRANT $-$ SIGNAL at N40 $\\geq$ $+8$, interval excluding 0", "$-2.8$", "fail"),
         ("3b", "WARRANT\\_N40 probes $\\leq$ SIGNAL\\_N40 $+$ 0.3", "2.45 vs 2.54", "pass"),
-        ("3c", "IN\\_CHK $-$ IN\\_JUDGE $\\geq$ $+8$, interval excluding 0 (32B)", "pending", "--"),
-        ("3c", "IN\\_CHK $-$ IN\\_RULE $\\geq$ $+8$, interval excluding 0 (32B)", "pending", "--"),
-        ("3c", "Judge-valid rate on twin $a$ vs twin $b$ (diagnostic)", "pending", "--"),
-        ("3d", "Models where CHK $-$ IN and CHK $-$ GEN both exclude 0, of four", "2 of 2 so far", "pending"),
+        ("3c", "IN\\_CHK $-$ IN\\_JUDGE $\\geq$ $+8$, interval excluding 0 (32B)", "$+23.3$ [10, 38]; 7B $+34.4$", "pass"),
+        ("3c", "IN\\_CHK $-$ IN\\_RULE $\\geq$ $+8$, interval excluding 0 (32B)", "$+21.7$ [11, 34]; 7B $+32.8$", "pass"),
+        ("3c", "Judge-valid rate on twin $a$ vs twin $b$ (diagnostic)", "32B 77\\% vs 100\\%; 7B 0\\% vs 41\\%", "reported"),
+        ("3d", "Models where CHK $-$ IN and CHK $-$ GEN both exclude 0, of four", "32B, 7B, 14B yes; Hermes-8B no ($+8.9$ [$-6$, 24])", "3 of 4"),
     ]
     s = ["Every rule below was written into the design file of its experiment before that experiment was run "
          "(\\texttt{research/exp1\\_design.md}, 16 Dec 2026; \\texttt{exp2\\_crypto\\_design.md}, 18 Dec; "
