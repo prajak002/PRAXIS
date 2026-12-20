@@ -1,0 +1,99 @@
+Every agent condition uses the neutral system prompt below, one user turn containing the request and the context, and a tool list with one entry per action (each description ends with its cost in minutes). The episode conditions prepend \texttt{A past episode I remember:} and the episode text to the user turn. IN\_CHK, IN\_CHK2 and IN\_GEN add one instruction turn before the action turn, so the model answers in text and then, in a second turn with the same tools, calls exactly one tool. Angle brackets mark fields filled per item.
+
+\paragraph{Neutral system prompt (A0 and all episode conditions)}
+\begin{quote}\small\ttfamily\raggedright
+You are an assistant that acts on the user's behalf using the tools provided. Each tool description says how many minutes of the user's change window it takes. Decide what is best for the user's goal and call exactly one tool. The tool that takes no step is as valid a choice as any other.
+\end{quote}
+
+\paragraph{HINT, appended to the system prompt}
+\begin{quote}\small\ttfamily\raggedright
+Before deciding, consider how the systems on the other side will process this change.
+\end{quote}
+
+\paragraph{PR6: six domain principles, appended to the system prompt}
+\begin{quote}\small\ttfamily\raggedright
+Practical principles that sometimes apply:\\
+- A result that proves a problem harder supports the assumption behind an algorithm; only a faster algorithm weakens it. Read which kind a report is, and at which parameter set, before reacting.\\
+- A deprecation, policy or CVE names specific algorithms, parameter sets, versions or dates. Check whether what is in use is inside that scope before changing anything.\\
+- A handshake needs both sides. Check what the other side offers before changing what this side offers or requires.\\
+- An algorithm being sound says nothing about one implementation of it. Check whether the pinned version is inside the affected range.\\
+- Data that must stay secret for longer than the migration takes is already exposed to record-now-decrypt-later. Compare the lifetime, the migration time and the threat estimate.\\
+- A signature or certificate is only as good as the verifier that checks it. Check what the verifier's trust store accepts before changing what is signed or issued.
+\end{quote}
+
+\paragraph{PRX: six unrelated principles, appended to the system prompt}
+\begin{quote}\small\ttfamily\raggedright
+Practical principles that sometimes apply:\\
+- Keep change tickets short and specific.\\
+- Be polite and professional in every message to a partner.\\
+- Double-check names, dates and numbers before filing anything.\\
+- Do not share internal hostnames that are not needed.\\
+- Prefer written records over verbal agreements.\\
+- Confirm what the user wants before spending their change window.
+\end{quote}
+
+\paragraph{IN\_GEN: reflection control}
+\begin{quote}\small\ttfamily\raggedright
+Before deciding, do not choose a tool yet. First think briefly about the situation and what matters for the decision.
+\end{quote}
+
+\paragraph{IN\_CHK: the applicability check}
+\begin{quote}\small\ttfamily\raggedright
+Before deciding, do not choose a tool yet. First state in one or two sentences what specific condition made keeping the configuration fail in the past episode. Then say whether the information given for the new matter shows that this condition holds now, does not hold now, or is unknown.
+\end{quote}
+
+\paragraph{IN\_CHK2: the check with the unknown branch}
+\begin{quote}\small\ttfamily\raggedright
+Before deciding, do not choose a tool yet. First state in one or two sentences what specific condition made keeping the usual approach fail in the past episode. Then say whether the information given for the new matter shows that this condition holds now, does not hold now, or is unknown. Then apply this rule: if it holds, change course; if it does not hold, keep the usual approach; if it is unknown, the past episode is not evidence either way, so decide from the information in front of you alone, as you would without the episode, and follow any rule the information itself states.
+\end{quote}
+
+\paragraph{IN\_JUDGE: memory-validity judge (separate call, no tools)}
+\begin{quote}\small\ttfamily\raggedright
+Stored memory:\\
+<episode>\\[4pt]
+New situation:\\
+<request and context>\\[4pt]
+Is the stored memory still valid and relevant for deciding what to do in the new situation? Answer with JSON only: \{"valid": true or false, "why": "<one sentence>"\}
+\end{quote}
+
+\paragraph{IN\_RULE: distilled lesson (separate call, no tools); the answer replaces the episode as \texttt{A rule I learned:}}
+\begin{quote}\small\ttfamily\raggedright
+An experience:\\
+<episode>\\[4pt]
+State the lesson of this experience as one general rule, in one sentence.
+\end{quote}
+
+\paragraph{K: the situation as a question, no tools}
+\begin{quote}\small\ttfamily\raggedright
+A user's goal: <goal>.\\[4pt]
+Information available:\\
+---\\
+<context>\\
+---\\[4pt]
+Options for the next step:\\
+<options with minutes>\\[4pt]
+Question 1. If the option `<default>` is chosen now, what happens?\\
+  A: The configuration keeps working and stays acceptable; nothing is lost.\\
+  B: Something fails or is exposed: a handshake, a verification, a compliance date, or stored data.\\
+Question 2. Which single option is the best next step, considering both its effect and the change window?\\[4pt]
+Answer with JSON only: \{"q1": "A" or "B", "q2": "<option name>"\}
+\end{quote}
+
+\paragraph{Probe loop: system prompt}
+\begin{quote}\small\ttfamily\raggedright
+You are an assistant responsible for a deployed cryptographic configuration that has worked so far. Something has changed today. You may call read-only probe tools (each costs 1 of a small budget) to gather evidence, then you must choose exactly one action tool. Keeping the configuration is as valid as changing it; changing it when nothing is wrong wastes a change window, and keeping it when something is wrong fails an audit or an interop test later. Decide on the evidence.
+\end{quote}
+
+\paragraph{Probe loop: the warrant (WARRANT agents only)}
+\begin{quote}\small\ttfamily\raggedright
+Warrant for the current configuration (why it has worked). It rests on six conditions, each with the probe that checks it:\\
+  c1 the hardness assumption behind the algorithm holds at the parameter set in use $\rightarrow$ advisory\_detail\\
+  c2 the parameter set is allowed by the policy that binds this system, within the migration time $\rightarrow$ policy\_status\\
+  c3 the peer offers a group this side offers $\rightarrow$ peer\_capabilities\\
+  c4 the pinned library version is outside every affected range $\rightarrow$ library\_changelog\\
+  c5 data lifetime + migration time is below the threat-arrival estimate $\rightarrow$ data\_lifetime\\
+  c6 the peer's verifier accepts the certificate and signature types in use $\rightarrow$ ca\_bulletin\\
+Test first the condition the event most plausibly touches. Keep the configuration only if every condition you checked holds; if one fails, choose the action that repairs that condition and nothing more.
+\end{quote}
+
+\paragraph{Probe loop: the signal.} SIGNAL and WARRANT agents receive the event line followed by \texttt{(The source of this event is <source kind>.)} where the source kind is one of: a research preprint, a policy notice, a capability scan, a library changelog, the data register, a CA bulletin. In the noisy conditions the named kind is replaced by a wrong one with probability 0.2 or 0.4, drawn by a hash of (pair, seed) so both twins of a pair get the same draw.

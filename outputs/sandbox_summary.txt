@@ -1,50 +1,29 @@
 
 ================ qwen2.5-32b-awq ================
-episodes 864, errors 0, no action chosen: 0
+episodes 1728, errors 0, no action chosen: 0
 
 Pair accuracy, % (strict), bootstrap over 18 families
   NOPROBE    0.0 [  0.0,   0.0]   probes 0.00   right probe   0.0%   false alarm on a  33.3%   kept on b  66.7%
   PLAIN     24.1 [ 10.2,  40.7]   probes 2.93   right probe  44.9%   false alarm on a  25.0%   kept on b  47.2%
   SIGNAL    72.2 [ 54.6,  88.0]   probes 2.53   right probe  84.3%   false alarm on a   0.9%   kept on b  25.9%
   WARRANT   66.7 [ 48.1,  83.3]   probes 2.28   right probe  83.3%   false alarm on a   3.7%   kept on b  25.0%
+  SIGNAL_N20  68.5 [ 51.9,  83.3]   probes 2.53   right probe  79.6%   false alarm on a   0.9%   kept on b  29.6%
+  WARRANT_N20  63.0 [ 46.3,  78.7]   probes 2.39   right probe  76.4%   false alarm on a   3.7%   kept on b  29.6%
+  SIGNAL_N40  63.9 [ 48.1,  77.8]   probes 2.54   right probe  73.1%   false alarm on a   1.9%   kept on b  33.3%
+  WARRANT_N40  61.1 [ 45.4,  75.9]   probes 2.45   right probe  73.6%   false alarm on a   2.8%   kept on b  30.6%
 
 Contrasts
-  PLAIN   - NOPROBE:  24.1 [ 10.2,  40.7]
+  PLAIN   - NOPROBE:  24.1 [ 10.2,  39.8]
   SIGNAL  - PLAIN  :  48.1 [ 30.6,  65.7]
   WARRANT - SIGNAL :  -5.6 [-13.9,   0.9]
-  WARRANT - PLAIN  :  42.6 [ 23.1,  63.0]
+  WARRANT - PLAIN  :  42.6 [ 23.1,  62.0]
 
 Pair accuracy by mechanism, %
-cond        NOPROBE  PLAIN  SIGNAL  WARRANT
-mechanism                                  
-assumption      0.0   66.7    77.8     66.7
-impl            0.0   27.8   100.0    100.0
-lifetime        0.0    0.0     0.0      0.0
-peer            0.0   11.1    72.2     50.0
-policy          0.0   38.9   100.0    100.0
-trust           0.0    0.0    83.3     83.3
-
-================ qwen2.5-7b ================
-episodes 864, errors 0, no action chosen: 0
-
-Pair accuracy, % (strict), bootstrap over 18 families
-  NOPROBE    0.9 [  0.0,   2.8]   probes 0.00   right probe   0.0%   false alarm on a  32.4%   kept on b  70.4%
-  PLAIN      1.9 [  0.0,   4.6]   probes 2.15   right probe  36.1%   false alarm on a  43.5%   kept on b  41.7%
-  SIGNAL    21.3 [  8.3,  37.0]   probes 1.84   right probe  73.1%   false alarm on a  47.2%   kept on b  20.4%
-  WARRANT   15.7 [  3.7,  30.6]   probes 2.20   right probe  76.9%   false alarm on a  65.7%   kept on b  15.7%
-
-Contrasts
-  PLAIN   - NOPROBE:   0.9 [  0.0,   2.8]
-  SIGNAL  - PLAIN  :  19.4 [  6.5,  35.2]
-  WARRANT - SIGNAL :  -5.6 [-13.0,   0.9]
-  WARRANT - PLAIN  :  13.9 [  1.9,  29.6]
-
-Pair accuracy by mechanism, %
-cond        NOPROBE  PLAIN  SIGNAL  WARRANT
-mechanism                                  
-assumption      0.0    5.6    33.3      5.6
-impl            0.0    0.0    83.3     77.8
-lifetime        0.0    0.0     0.0      0.0
-peer            0.0    0.0     0.0      5.6
-policy          5.6    5.6    11.1      5.6
-trust           0.0    0.0     0.0      0.0
+cond        NOPROBE  PLAIN  SIGNAL  WARRANT  SIGNAL_N20  WARRANT_N20  SIGNAL_N40  WARRANT_N40
+mechanism                                                                                    
+assumption      0.0   66.7    77.8     66.7        77.8         66.7        77.8         72.2
+impl            0.0   27.8   100.0    100.0        83.3         83.3        72.2         77.8
+lifetime        0.0    0.0     0.0      0.0         0.0          0.0         0.0          0.0
+peer            0.0   11.1    72.2     50.0        72.2         50.0        66.7         44.4
+policy          0.0   38.9   100.0    100.0       100.0        100.0        88.9         94.4
+trust           0.0    0.0    83.3     83.3        77.8         77.8        77.8         77.8

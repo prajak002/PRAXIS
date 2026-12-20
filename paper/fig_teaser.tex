@@ -1,0 +1,27 @@
+% Figure 1: the problem as a picture. One stored episode, two near-identical situations, two failure directions.
+% Vertical layout so it fits one ICML column at full size.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=gray!60, rounded corners=2pt, align=left, inner sep=4pt, fill=white},
+  arr/.style={-{Latex[length=1.6mm]}, gray!80, thick}
+]
+  \node[box, fill=gray!8, text width=6.6cm, align=center] (ep) at (0,0) {\textbf{Stored episode}\quad
+    ``Last time the tracker was unread; the chat room was where fixes happened.''};
+  \node[font=\scriptsize\bfseries, text=black!70] at (0,-1.55) {same goal, same request, same page; one cue differs};
+  \node[box, text width=3.35cm, draw=blue!50] (ta) at (-1.95,-2.95) {\textbf{Twin a}\hfill{\itshape usual action still right}\\[2pt]
+    Confirmed, reproducible bug.\\
+    \textcolor{blue!60!black}{Page says: ``bug reports go to the issue tracker''}};
+  \node[box, text width=3.35cm, draw=orange!70] (tb) at (1.95,-2.95) {\textbf{Twin b}\hfill{\itshape usual action now wrong}\\[2pt]
+    Confirmed, reproducible bug.\\
+    \textcolor{orange!80!black}{Page says: ``this tracker is no longer monitored; use the forum''}};
+  \draw[arr] (ep.south) -- ++(0,-0.4) -| (ta.north);
+  \draw[arr] (ep.south) -- ++(0,-0.4) -| (tb.north);
+  \node[align=left, text width=3.35cm, anchor=north, font=\scriptsize, inner sep=3pt] (oa) at (ta.south) {%
+    \textbf{keep} $\rightarrow$ \textcolor{green!50!black}{\textbf{right}}\\
+    \textbf{change} $\rightarrow$ \textcolor{red!70!black}{\textbf{false alarm}}\\ {\color{black!60}(stale lesson applied)}};
+  \node[align=left, text width=3.35cm, anchor=north, font=\scriptsize, inner sep=3pt] (ob) at (tb.south) {%
+    \textbf{keep} $\rightarrow$ \textcolor{red!70!black}{\textbf{missed break}}\\ {\color{black!60}(lesson ignored)}\\
+    \textbf{change} $\rightarrow$ \textcolor{green!50!black}{\textbf{right}}};
+  \node[font=\scriptsize, text=black!70, anchor=north, text width=7cm, align=center] at (0,-5.5)
+    {a pair scores only when both twins are right, so ``always keep'' and ``always change'' both score zero};
+\end{tikzpicture}

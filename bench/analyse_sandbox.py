@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 RNG = np.random.default_rng(0)
-CONDS = ["NOPROBE", "PLAIN", "SIGNAL", "WARRANT"]
+CONDS = ["NOPROBE", "PLAIN", "SIGNAL", "WARRANT", "SIGNAL_N20", "WARRANT_N20", "SIGNAL_N40", "WARRANT_N40"]
 
 
 def boot(x, n=10000):

@@ -1,0 +1,33 @@
+Every rule below was written into the design file of its experiment before that experiment was run (\texttt{research/exp1\_design.md}, 16 Dec 2026; \texttt{exp2\_crypto\_design.md}, 18 Dec; \texttt{exp3\_design.md}, 20 Dec). The applicability check itself was found post hoc in Experiment 1 and is the pre-registered hypothesis of Experiment 2.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llp{4.2cm}l}
+\toprule
+Exp. & Rule & Observed & Verdict \\
+\midrule
+1 inst. & Headroom gate: A0 pair accuracy on 32B below 85\% & 42.8 & pass \\
+1 inst. & Transfer: XD $-$ XU $\geq$ 8, interval excluding 0 (32B) & $-0.6$ [$-9$, 9] & fail \\
+1 inst. & Principles: PR6 $-$ A0 $\geq$ 8, interval excluding 0 & $+18.3$ [7, 32] & pass \\
+1 inst. & Over-caution: report twin-$a$ accuracy for every condition & reported & -- \\
+2 crypto & Headroom gate: A0 pair accuracy on 32B below 85\% & 42.2 & pass \\
+2 crypto & Direction trap: A0 false alarms or missed breaks above 10\% & false alarms 50\% & pass \\
+2 crypto & Check: IN\_CHK $-$ IN $\geq$ 8 and IN\_CHK $-$ IN\_GEN $\geq$ 8, intervals excluding 0 & $+25.0$ [11, 41]; $+27.8$ [18, 38] & pass \\
+2 crypto & Principles: PR6 $-$ A0 $\geq$ 8 and PR6 $-$ PRX $\geq$ 8, intervals excluding 0 & $+3.3$; $+1.1$ & fail \\
+2 crypto & Transfer: XD $-$ XU $\geq$ 8, interval excluding 0 & $-1.7$ & fail \\
+2 crypto & Over-caution: gain on $b$ not paid by $>5$ points on $a$ & twin $a$ 50.0 $\rightarrow$ 67.2 & pass \\
+2 crypto & Direction families: A0 pair accuracy below 50\% means the trap is real & 36.7 & real \\
+2 crypto & Cross-setting: IN\_CHK gain within 10 points of Experiment 1 ($+33.3$) & $+25.0$ & carries over \\
+3a & Live 32B: IN\_CHK2 $-$ IN\_CHK $\geq$ $+30$ pair points & $+50$ (40 $\rightarrow$ 90) & pass \\
+3a & Live 7B: IN\_CHK2 $\geq$ IN\_CHK $-$ 10 & 75 vs 80 & pass \\
+3a & Crypto, both models: no loss $>10$ with interval excluding 0 & 32B $+12.8$ [3, 24]; 7B $-16.7$ [$-31$, $-3$] & pass 32B, fail 7B \\
+3a & Crypto 7B: missed breaks under IN\_CHK2 $\leq$ 14.4\% & 46.1\% & fail \\
+3b & SIGNAL\_N40 below SIGNAL by $\geq$ 10 & 63.9 vs 72.2 ($-8.3$) & fail \\
+3b & WARRANT $-$ SIGNAL at N40 $\geq$ $+8$, interval excluding 0 & $-2.8$ & fail \\
+3b & WARRANT\_N40 probes $\leq$ SIGNAL\_N40 $+$ 0.3 & 2.45 vs 2.54 & pass \\
+3c & IN\_CHK $-$ IN\_JUDGE $\geq$ $+8$, interval excluding 0 (32B) & pending & -- \\
+3c & IN\_CHK $-$ IN\_RULE $\geq$ $+8$, interval excluding 0 (32B) & pending & -- \\
+3c & Judge-valid rate on twin $a$ vs twin $b$ (diagnostic) & pending & -- \\
+3d & Models where CHK $-$ IN and CHK $-$ GEN both exclude 0, of four & 2 of 2 so far & pending \\
+\bottomrule
+\end{tabular}
+\end{center}

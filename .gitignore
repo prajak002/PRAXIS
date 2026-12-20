@@ -1,3 +1,14 @@
 __pycache__/
 CLAUDE.md
 .claude/
+
+# paper build
+paper/_kit/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

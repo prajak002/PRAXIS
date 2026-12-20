@@ -1,0 +1,17 @@
+Six beliefs in a tree (algorithm family $\rightarrow$ parameter set $\rightarrow$ implementation; policy; peer; trust), one hidden break per trial, a signal that names the touched belief and is wrong with probability $p$. A flat prior probes in a fixed order; the tree-distance prior probes the named belief first and then its neighbours in the tree. 6000 trials, budget 6. Pair accuracy is at a budget of three probes.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{probes to localise, mean} & \multicolumn{3}{c}{pair accuracy at budget 3, \%} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$p$ & flat & tree distance & oracle & flat & tree distance & oracle \\
+\midrule
+0.0 & 3.73 & 1.49 & 1.49 & 46.1 & 90.3 & 90.3 \\
+0.2 & 3.73 & 1.91 & 1.49 & 46.1 & 82.2 & 90.3 \\
+0.4 & 3.73 & 2.36 & 1.49 & 46.1 & 72.9 & 90.3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The language-model agents in \cref{sec:sandbox} follow the same curve: 72.2, 68.5 and 63.9 pair points at $p$ = 0, 0.2 and 0.4 with 2.5 probes on average, against 24.1 for plain probing.

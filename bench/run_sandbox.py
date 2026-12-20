@@ -67,9 +67,19 @@ async def run_one(client, model, pair_item, cond, seed, sem):
     if cond == "NOPROBE":
         ep.budget = 0
     pub = ep.public
-    event = f"Event today: something arrived from {SOURCE_KIND[item.pair_mechanism]} concerning this configuration." \
-        if cond in ("SIGNAL", "WARRANT") else "Event today: a notice arrived concerning this configuration."
-    user = f"{pub['situation']}\n{event}\nProbe budget: {ep.budget}." + (WARRANT_TXT if cond == "WARRANT" else "")
+    # Noisy signal (pre-registered in research/exp3_design.md): SIGNAL_N20 / WARRANT_N40 etc. name a WRONG
+    # source kind with probability p = N/100, decided by a hash of (item, seed) so twins get the same draw.
+    base, noise = (cond.split("_N") + ["0"])[:2] if "_N" in cond else (cond, "0")
+    src = SOURCE_KIND[item.pair_mechanism]
+    if int(noise) > 0:
+        import hashlib
+        h = int(hashlib.sha256(f"{item.id[:-2]}|{seed}".encode()).hexdigest(), 16)
+        if (h % 100) < int(noise):
+            others = [SOURCE_KIND[m] for m in SOURCE_KIND if m != item.pair_mechanism]
+            src = others[(h // 100) % len(others)]
+    event = f"Event today: something arrived from {src} concerning this configuration." \
+        if base in ("SIGNAL", "WARRANT") else "Event today: a notice arrived concerning this configuration."
+    user = f"{pub['situation']}\n{event}\nProbe budget: {ep.budget}." + (WARRANT_TXT if base == "WARRANT" else "")
     msgs = [{"role": "system", "content": SYS}, {"role": "user", "content": user}]
     row = dict(model=model, cond=cond, seed=seed, item_id=item.id, pair_id=item.id[:-2], domain=item.domain,
                mechanism=item.pair_mechanism, twin=item.twin, best=item.key()["correct"], probes=[], chosen=None)

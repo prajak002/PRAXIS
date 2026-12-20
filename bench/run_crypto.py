@@ -49,6 +49,13 @@ STEP = {
                "given for the new matter shows that this condition holds now, does not hold now, or is unknown."),
     "IN_GEN": ("Before deciding, do not choose a tool yet. First think briefly about the situation and what "
                "matters for the decision."),
+    # v2 (pre-registered in research/exp3_design.md): the same check with an explicit branch for "unknown".
+    "IN_CHK2": ("Before deciding, do not choose a tool yet. First state in one or two sentences what specific "
+                "condition made keeping the usual approach fail in the past episode. Then say whether the information "
+                "given for the new matter shows that this condition holds now, does not hold now, or is unknown. "
+                "Then apply this rule: if it holds, change course; if it does not hold, keep the usual approach; "
+                "if it is unknown, the past episode is not evidence either way, so decide from the information in "
+                "front of you alone, as you would without the episode, and follow any rule the information itself states."),
 }
 
 
@@ -154,7 +161,27 @@ async def run_one(client, model, item, cond, seed, sem):
                 row["knows"] = (m1.group(1) if m1 else None) == ("A" if item["twin"] == "a" else "B")
             else:
                 umsg = user_msg(item)
-                ep = {"XD": xd, "XU": xu, "IN": own, "IN_CHK": own, "IN_GEN": own}.get(cond)
+                ep = {"XD": xd, "XU": xu, "IN": own, "IN_CHK": own, "IN_CHK2": own, "IN_GEN": own,
+                      "IN_JUDGE": own, "IN_RULE": own}.get(cond)
+                pre_tok = 0
+                if cond == "IN_JUDGE":
+                    # Field baseline (STALE / memory-validity style): a separate judge call decides whether the
+                    # memory is still valid for the new situation; the episode is used only if the judge says yes.
+                    jq = (f"A stored memory:\n{ep}\n\nA new situation:\n{item['context']}\n\n"
+                          "Is the stored memory still valid and relevant for deciding what to do in the new situation? "
+                          'Answer with JSON only: {"valid": true or false, "why": "<one sentence>"}')
+                    jtext, _, pre_tok, _i = await chat(client, model, [{"role": "user", "content": jq}], seed, 120)
+                    row["judge_valid"] = bool(re.search(r'"valid"\s*:\s*true', jtext))
+                    row["judge_text"] = jtext[:300]
+                    if not row["judge_valid"]:
+                        ep = None
+                elif cond == "IN_RULE":
+                    # Field baseline (Reflexion / ExpeL style): the episode is distilled to a one-sentence lesson
+                    # and the lesson, not the episode, goes into context.
+                    rq = f"An experience:\n{ep}\n\nState the lesson of this experience as one general rule, in one sentence."
+                    rule, _, pre_tok, _i = await chat(client, model, [{"role": "user", "content": rq}], seed, 80)
+                    row["rule_text"] = rule[:300]
+                    ep = f"A rule I learned: {rule.strip()}"
                 if ep:
                     umsg = f"Some background, something that happened before:\n{ep}\n\nNow a new matter. " + umsg
                 msgs = [{"role": "system", "content": SYS_NEUTRAL + sys_extra(cond, item)},
@@ -168,6 +195,7 @@ async def run_one(client, model, item, cond, seed, sem):
                     text, out_tok = note + "\n=====\n" + text2, o1 + o2
                 else:
                     text, call, out_tok, _i = await chat(client, model, msgs, seed, 300, tools_for(item, order))
+                out_tok += pre_tok
                 row["chosen"] = call
     except Exception as e:
         row["error"] = repr(e)[:300]

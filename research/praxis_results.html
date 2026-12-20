@@ -79,7 +79,7 @@ section ol li,section ul li{margin:6px 0}
   <div class="tiles" id="tiles"></div>
 </header>
 
-<nav class="toc"><a href="#problem">Problem</a><a href="#did">What we did</a><a href="#prior">Existing work</a><a href="#method">Method</a><a href="#exp0">Exp 0</a><a href="#exp1">Exp 1</a><a href="#exp2">Exp 2 crypto</a><a href="#sandbox">Sandbox</a><a href="#live">Live pages</a><a href="#platforms">Platforms</a><a href="#rules">Verdicts</a><a href="#limits">Limits</a><a href="#next">Next</a><a href="#glossary">Glossary</a></nav>
+<nav class="toc"><a href="#problem">Problem</a><a href="#did">What we did</a><a href="#prior">Existing work</a><a href="#method">Method</a><a href="#exp0">Exp 0</a><a href="#exp1">Exp 1</a><a href="#exp2">Exp 2 crypto</a><a href="#sandbox">Sandbox</a><a href="#live">Live pages</a><a href="#exp3">Exp 3</a><a href="#platforms">Platforms</a><a href="#rules">Verdicts</a><a href="#limits">Limits</a><a href="#next">Next</a><a href="#glossary">Glossary</a></nav>
 
 <section id="problem">
   <h2>Problem statement</h2>
@@ -160,7 +160,15 @@ section ol li,section ul li{margin:6px 0}
   <h2>Live pages · real stated rules, read-only</h2>
   <p>Ten situations from six real pages read today: the Tailwind, React and Vue issue choosers, Svelte's CONTRIBUTING file, the <code>request</code> README deprecation notice and the Veritasium About panel. Each pair uses one real page and two user situations (a confirmed, reproducible bug vs a usage question; a certain bug vs a large feature proposal). Ground truth is the page's own wording. Nothing was posted, filed, sent or created.</p>
   <figure id="f5"></figure>
-  <div class="note">What the failing transcript says, verbatim in substance: the episode's condition (maintainers no longer watch the tracker) is "unknown to be present or absent" on this page, so "it would be prudent to first check responsiveness through a more interactive method". Under "unknown" the check falls back to caution, and caution here means ignoring the page's explicit instruction to file a bug report. The benchmarks always contain the cue that settles the condition; real pages usually do not. The check needs a third branch for "unknown": probe (the sandbox design) or defer to the stated rule.</div>
+  <div class="note">What the failing transcript says, verbatim in substance: the episode's condition (maintainers no longer watch the tracker) is "unknown to be present or absent" on this page, so "it would be prudent to first check responsiveness through a more interactive method". Under "unknown" the check falls back to caution, and caution here means ignoring the page's explicit instruction to file a bug report. The benchmarks always contain the cue that settles the condition; real pages usually do not. The check needs a third branch for "unknown": probe (the sandbox design) or defer to the stated rule. Experiment 3 below tests that branch.</div>
+</section>
+
+<section id="exp3">
+  <h2>Experiment 3 · the unknown branch, a noisy signal, and field baselines</h2>
+  <p>Pre-registered in <code>research/exp3_design.md</code> (rules 1 to 11) before any run, same day. Part 3a adds an explicit "unknown" branch to the applicability check (<code>IN_CHK2</code>) and reruns the crypto pairs and the live pages on both models. Part 3b makes the probe-loop source pointer wrong 20% and 40% of the time. Parts 3c (a memory-validity judge and a distilled-lesson memory, the two methods from the agent-memory literature) and 3d (Qwen2.5-14B-AWQ and Hermes-3-Llama-3.1-8B) are running.</p>
+  <figure id="f6"></figure>
+  <div class="note">The branch is size-dependent. It does what it was written to do on the 32B model and is harmful on the 7B model, which says "unknown" on cues the larger model reads (every mechanism except scope and peer) and then keeps the configuration. Rule 1 (live 32B gain of at least 30) passed at +50; rule 3 (no crypto loss over 10 with an interval excluding 0) passed on 32B and failed on 7B; rule 4 (7B missed breaks not above 14.4%) failed at 46.1%. The paper reports both halves: the method is the check; the unknown branch is a knob whose right setting depends on how reliable the model's own "unknown" is.</div>
+  <figure id="f7"></figure>
 </section>
 
 <section id="platforms">
@@ -196,8 +204,9 @@ section ol li,section ul li{margin:6px 0}
 <section id="next">
   <h2>Next work</h2>
   <ol>
-    <li><strong>Add an "unknown" branch to the applicability check</strong> and rerun the live pages and Experiment 2. When the condition cannot be settled from the evidence in view, probe for it or defer to the stated rule, never fall back to caution. This is the one change the real-page result demands.</li>
-    <li><strong>Noisy-signal sandbox run</strong>: make the event's source hint wrong 20% and 40% of the time and see whether the warrant's condition list earns its place when the pointer is unreliable.</li>
+    <li><s>Add an "unknown" branch to the applicability check</s> Done, Experiment 3a: it repairs the 32B real-page failure and hurts the 7B benchmark score. Next: a branch that probes when unknown instead of keeping, and a calibration test of each model's "unknown".</li>
+    <li><s>Noisy-signal sandbox run</s> Done, Experiment 3b: the warrant's condition list adds nothing at any noise level; the claim is dropped.</li>
+    <li><strong>Field baselines and two more models</strong> (Experiments 3c and 3d) are running; the paper's claim count ("supported on N of 4 models") waits on them.</li>
     <li><strong>Fix or replace the lifetime (Mosca) items</strong> and have a cryptographer review the 36 pairs, the trust twin-a items first.</li>
     <li><strong>Matched live set</strong>: episodes that do apply to real pages, and pages beyond GitHub, so the live test measures both directions of error.</li>
     <li><strong>A frontier model</strong> on Experiment 2 and the sandbox, to see whether "unknown means caution" grows or shrinks with capability.</li>
@@ -314,7 +323,21 @@ const SANDBOX = {warrant:66.7, verdict:"warn", rule:"+42.6 [23.1, 63.0] vs plain
   caption:"864 multi-turn episodes per model, 0 errors. Without probes the twins are identical and nothing works. Plain probing finds the right source 45% of the time (32B). Naming the event's source kind lifts 32B from 24 to 72 and the right-probe rate to 84%, with false alarms at 0.9%. The warrant (explicit conditions and a reuse rule) is not better than the signal alone (−5.6, interval includes 0); it uses slightly fewer probes (2.28 vs 2.53). The 7B model probes the right source (73%) and still acts wrongly: multi-turn tool use, not reading, is its limit.",
   note:`<div class="note">What this says about the design: knowing where to look is the whole effect, and the language-model loop reproduces the hierarchy-prior simulation below. The condition list that Warrant adds on top of the pointer bought nothing here, a first negative data point for the "roles and conditions beat a single agent" hypothesis (H3). Lifetime (Mosca) pairs are 0% for every agent on both models, the same key flaw as in Experiment 2.</div>`};
 // Live pages, 32B, 5 seeds, 250 episodes. Source: outputs/live_qwen2.5-32b-awq.jsonl. 7B queued.
-const LIVE = [["K asked, no tools",100,65],["A0 plain agent",100,90],["IN past episode (stale)",45,45],["IN_GEN episode + think first",40,65],["IN_CHK episode + applicability check",40,80]];
+const LIVE = [["K asked, no tools",100,65],["A0 plain agent",100,90],["IN past episode (stale)",45,45],["IN_GEN episode + think first",40,65],["IN_CHK episode + applicability check",40,80],["IN_CHK2 check with unknown branch (Exp 3)",90,75]];
+// Experiment 3 (pre-registered in research/exp3_design.md). Sources: outputs/exp3_*.jsonl, live3_*.jsonl, sandbox3_qwen2.5-32b-awq.jsonl
+const EXP3 = {
+  chk:[
+    {label:"IN_CHK applicability check (v1)",        v:[60.0,63.9], lo:[42.2,50.0], hi:[77.2,77.2]},
+    {label:"IN_CHK2 check with unknown branch (v2)", v:[72.8,47.2], lo:[55.0,30.6], hi:[87.8,63.9]},
+  ],
+  noise:[
+    {label:"Source named, clean signal",     v:[72.2], lo:[54.6], hi:[88.0]},
+    {label:"Warrant, clean signal",          v:[66.7], lo:[48.1], hi:[83.3]},
+    {label:"Source named, 20% wrong",        v:[68.5], lo:[51.9], hi:[83.3]},
+    {label:"Warrant, 20% wrong",             v:[63.0], lo:[46.3], hi:[78.7]},
+    {label:"Source named, 40% wrong",        v:[63.9], lo:[48.1], hi:[77.8]},
+    {label:"Warrant, 40% wrong",             v:[61.1], lo:[45.4], hi:[75.9]},
+  ]};
 // Hierarchy simulation, 6000 trials, budget 6 for localisation, budget 3 for pair accuracy. Source: outputs/sim_hierarchy.json
 const SIM = {pw:[0,0.2,0.4],
   probes:{flat:[3.73,3.73,3.73], hierarchy:[1.49,1.91,2.36], oracle:[1.49,1.49,1.49]},
@@ -358,6 +381,8 @@ document.getElementById("meta").innerHTML=[
   `<span class="pill ${st(EXP2)[0]}"><i></i>Exp 2 crypto · ${EXP2?`complete · ${EXP2.episodes} episodes`:"running on the GPU box"}</span>`,
   `<span class="pill ${st(SANDBOX)[0]}"><i></i>Sandbox · ${SANDBOX?"complete":"running"}</span>`,
   `<span class="pill good"><i></i>Live pages · complete · 500 episodes</span>`,
+  `<span class="pill good"><i></i>Exp 3a+3b · complete · 1,684 episodes</span>`,
+  `<span class="pill pending"><i></i>Exp 3c, Exp 4 · running</span>`,
   `<span style="align-self:center">Updated 20 Dec 2026</span>`].join("");
 const tiles=[
   ["+33","pts","Applicability check over episode-only reuse, 32B, Exp 1 (95% CI 16 to 52). Same gain on 7B."],
@@ -388,8 +413,14 @@ hbars(document.getElementById("f4"),{title:"Hierarchy prior · probes needed to 
   caption:`Pair accuracy when only three probes are allowed: flat 46.1% at every noise level; hierarchy 90.3 → 82.2 → 72.9%; oracle 90.3%. With a clean signal the hierarchy prior equals the oracle by construction (the source kind names the mechanism); its value is the graceful fall-off when the signal is wrong, which is where a flat prior cannot recover. Mock-free, model-free.`});
 
 hbars(document.getElementById("f5"),{title:"Live pages · pair accuracy by condition",sub:"4 real pairs, 5 seeds, 250 episodes per model; no intervals (too few pairs)",
-  series:["32B","7B"],rows:LIVE.map(r=>({label:r[0],v:[r[1],r[2]]})),hot:4,
-  caption:"The plain 32B agent reads every real stated rule correctly, including its direction (issue for a confirmed bug, forum for a question, RFC for a large feature, switch away from a deprecated library, email for enquiries); 7B is at 90%. A stale episode about an unread tracker then sends confirmed bugs to the forum (Vue 5/5 seeds, React 4/5, Svelte 2/5 on 32B). The applicability check repairs this on 7B (45 → 80) and not at all on 32B (45 → 40): the stronger reasoner concludes the condition is unknown on this page and chooses caution over the stated rule."});
+  series:["32B","7B"],rows:LIVE.map(r=>({label:r[0],v:[r[1],r[2]]})),hot:5,
+  caption:"The plain 32B agent reads every real stated rule correctly, including its direction (issue for a confirmed bug, forum for a question, RFC for a large feature, switch away from a deprecated library, email for enquiries); 7B is at 90%. A stale episode about an unread tracker then sends confirmed bugs to the forum (Vue 5/5 seeds, React 4/5, Svelte 2/5 on 32B). The applicability check repairs this on 7B (45 → 80) and not at all on 32B (45 → 40): the stronger reasoner concludes the condition is unknown on this page and chooses caution over the stated rule. The unknown branch (Experiment 3) repairs it on 32B (40 → 90) and costs 7B five points (80 → 75)."});
+hbars(document.getElementById("f6"),{title:"Exp 3a · the unknown branch on the crypto pairs",sub:"Qwen2.5-32B-AWQ and 7B, strict, 36 pairs, 5 seeds, 95% intervals over families",
+  series:["32B","7B"],ci:true,rows:EXP3.chk,hot:1,
+  caption:"One sentence added to the check (if unknown, the episode is no evidence either way: decide from the information in front of you and follow any rule it states). On 32B it lifts the score from 60.0 to 72.8 (+12.8 [2.8, 23.9]) by cutting false alarms from 32.8% to 12.8% while missed breaks rise from 0.6% to 6.1%. On 7B it lowers the score from 63.9 to 47.2 (−16.7 [−30.6, −2.8]): twin a climbs to 95.6% but twin b falls to 50.0%, because the 7B model answers unknown on cues the 32B model reads and then keeps the broken configuration (missed breaks 14.4% → 46.1%)."});
+hbars(document.getElementById("f7"),{title:"Exp 3b · noisy source pointer in the probe loop",sub:"Qwen2.5-32B-AWQ, 36 pairs × 3 seeds, budget 3, 864 new episodes, 0 errors",
+  series:["32B"],ci:true,rows:EXP3.noise,hot:0,
+  caption:"The named source kind is made wrong with probability 0.2 or 0.4 (same draw for both twins). The signal agent degrades gracefully (72.2 → 68.5 → 63.9) because it moves to a second probe when the named one comes back clean; the right-first-probe rate goes 84% → 80% → 73%. The warrant's explicit condition list never overtakes the bare pointer (66.7, 63.0, 61.1), so the pre-set rule for it fails at every noise level and the claim is dropped."});
 
 // ---------------- rules ----------------
 const RULES=[
@@ -406,6 +437,15 @@ const RULES=[
   ["H4 · hierarchy prior","fewer probes than flat at every noise level","3.73 → 1.49 / 1.91 / 2.36","pass"],
   ["Live pages · headroom","A0 below 85% on real stated rules","A0 100%","fail"],
   ["Live pages · check repairs stale episode","IN_CHK − IN ≥ 8 on real pages","32B: 40 vs 45 · 7B: 80 vs 45","warn"],
+  ["Exp 3a · rule 1, live 32B","IN_CHK2 − IN_CHK ≥ +30 pair points","+50 (40 → 90)","pass"],
+  ["Exp 3a · rule 2, live 7B","IN_CHK2 ≥ IN_CHK − 10","75 vs 80","pass"],
+  ["Exp 3a · rule 3, crypto both models","no loss > 10 with CI excluding 0","32B +12.8 [2.8, 23.9] · 7B −16.7 [−30.6, −2.8]","warn"],
+  ["Exp 3a · rule 4, 7B missed breaks","IN_CHK2 ≤ 14.4% on twin b","46.1%","fail"],
+  ["Exp 3b · rule 5, noise bites","SIGNAL_N40 < SIGNAL − 10","63.9 vs 72.2 (−8.3)","fail"],
+  ["Exp 3b · rule 6, warrant under noise","WARRANT − SIGNAL at N40 ≥ +8, CI excludes 0","−2.8","fail"],
+  ["Exp 3b · rule 7, probes","WARRANT_N40 probes ≤ SIGNAL_N40 + 0.3","2.45 vs 2.54","pass"],
+  ["Exp 3c · rules 8 to 10, field baselines","IN_CHK − IN_JUDGE ≥ 8 and IN_CHK − IN_RULE ≥ 8 on 32B","running","pending"],
+  ["Exp 3d · rule 11, four models","check supported (both CIs exclude 0) on N of 4 models","2 of 2 so far","pending"],
 ];
 if(EXP2){RULES.forEach(r=>{if(r[0].startsWith("Exp 2"))r[3]=EXP2.verdicts[r[0]]||r[3];});}
 if(SANDBOX){RULES.find(r=>r[0].startsWith("Sandbox"))[3]=SANDBOX.verdict;}

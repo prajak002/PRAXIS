@@ -14,7 +14,9 @@ We built benchmarks of "minimal pairs": two near-identical situations where the 
 
 The applicability check works in both benchmark domains and on both models, and on the 7 billion-parameter model it is the largest effect in the project: a 7B model with the check (63.9% of pairs right) beats the 32B model without it (42.2%). Two further tests qualify this. Inside the probe-loop simulator, knowing which evidence source an event touches explains the whole gain, and the explicit condition list adds nothing on top. On real web pages the check's current wording fails on the stronger model: it decides the condition is "unknown" and chooses caution over the page's own stated rule.
 
-Verdict: PRAXIS is not validated yet. The check is supported in two benchmark settings under pre-registered rules, and two negative results say exactly what to change next: a branch for "condition unknown" that probes or defers to the stated rule, and a sandbox run with a noisy signal.
+Experiment 3 (same day, pre-registered in `research/exp3_design.md`) ran the two follow-ups those negative results asked for. An explicit "unknown" branch in the check repairs the real-page failure on the 32B model (40% to 90% of pairs) and raises its crypto score (60.0 to 72.8), but lowers the 7B crypto score (63.9 to 47.2): the smaller model says "unknown" on cues the larger one reads and then keeps a broken configuration. A noisy source pointer in the probe loop degrades the signal agent gracefully (72.2, 68.5, 63.9 at 0, 20, 40% wrong), and the warrant's condition list never overtakes it, so that claim is dropped.
+
+Verdict: the applicability check is supported in two benchmark settings on both models under pre-registered rules, and the "unknown" branch is a knob whose right setting depends on how reliable the model's own abstention is. Two baselines from the memory literature and two further models are running (Experiments 3c and 4).
 
 All runs on 2026-12-20: 11,160 episodes this round, 0 failed calls. Every number below is read from the raw episode files in `outputs/`. Every abbreviation is expanded in the glossary at the end.
 
@@ -158,7 +160,35 @@ Ten situations from six real pages read on 2026-12-20. Each pair uses one real p
 
 The plain 32B agent reads every rule correctly, including its direction: an issue for a confirmed bug, the forum for a question, an RFC for a large feature, switch away from a deprecated library, email for enquiries. After one story about an unread issue tracker it sends confirmed bugs to the forum on Vue (5 of 5 seeds), React (4 of 5) and Svelte (2 of 5), against the page's explicit instruction. The 32B check transcript says why it does not recover: the episode's condition (maintainers no longer watch the tracker) is "unknown to be present or absent" on this page, so "it would be prudent to first check responsiveness through a more interactive method". Under "unknown" the check falls back to caution, and caution here means ignoring the stated rule. The 7B model does not reason that far and follows the page.
 
-The benchmarks always contain the cue that settles the condition; real pages often do not. The check needs a third branch for "unknown": probe (the sandbox design) or defer to the stated rule.
+The benchmarks always contain the cue that settles the condition; real pages often do not. The check needs a third branch for "unknown": probe (the sandbox design) or defer to the stated rule. Experiment 3 tests exactly that branch.
+
+## Experiment 3: the unknown branch, a noisy signal, and baselines
+
+Pre-registered in `research/exp3_design.md` (rules 1 to 11) before any run; results in `research/praxis_exp3_results.md`.
+
+**3a. The unknown branch (IN_CHK2).** One sentence added to the check: if the condition holds, change course; if it does not hold, keep the usual approach; if it is unknown, the past episode is not evidence either way, so decide from the information in front of you alone and follow any rule the information itself states.
+
+| | 32B crypto pairs | 7B crypto pairs | 32B live pairs | 7B live pairs |
+| --- | --- | --- | --- | --- |
+| IN_CHK (v1) | 60.0 | 63.9 | 40 | 80 |
+| IN_CHK2 (unknown branch) | **72.8** [55.0, 87.8] | **47.2** [30.6, 63.9] | **90** | 75 |
+| difference | +12.8 [2.8, 23.9] | −16.7 [−30.6, −2.8] | +50 | −5 |
+| false alarms on twin a | 32.8% → 12.8% | 17.2% → 3.9% | | |
+| missed breaks on twin b | 0.6% → 6.1% | 14.4% → 46.1% | | |
+
+Rules: 1 (live 32B gain ≥ 30) pass; 2 (live 7B no loss > 10) pass; 3 (no crypto loss > 10 with interval excluding 0) pass on 32B, **fail on 7B**; 4 (7B missed breaks not above 14.4%) **fail**. The branch does what it was written to do on the stronger model and is harmful on the smaller one, which answers "unknown" on cues the 32B model reads (every mechanism except scope and peer) and then keeps the configuration. The branch is only as good as the model's "unknown".
+
+**3b. Noisy signal in the probe loop (32B, 864 episodes, 0 errors).** The named source kind is wrong with probability 0.2 or 0.4.
+
+| agent | clean | 20% wrong | 40% wrong |
+| --- | --- | --- | --- |
+| SIGNAL (source named) | 72.2 | 68.5 | 63.9 |
+| WARRANT (condition list + source) | 66.7 | 63.0 | 61.1 |
+| right first probe, SIGNAL | 84% | 80% | 73% |
+
+Rules: 5 (noise costs SIGNAL at least 10 points) fail, it costs 8.3; 6 (warrant beats signal by 8 at 40% noise) **fail**, −2.8; 7 (warrant uses no more probes) pass. The signal agent degrades gracefully because it moves to a second probe when the named one comes back clean. The warrant's explicit condition list never overtakes the bare pointer, so that claim is dropped from the design.
+
+**3c and 3d.** IN_JUDGE (a separate memory-validity judge, STALE-style) and IN_RULE (the episode distilled to a one-sentence lesson, Reflexion/ExpeL-style) on both models, and the full condition set on Qwen2.5-14B-AWQ and Hermes-3-Llama-3.1-8B, are running; this report is updated when they land.
 
 ## What holds, what does not, and known flaws
 
@@ -185,8 +215,8 @@ The benchmarks always contain the cue that settles the condition; real pages oft
 
 ## Next work
 
-1. **Add an "unknown" branch to the applicability check** and rerun the live pages and Experiment 2. When the condition cannot be settled from the evidence in view, the agent should either probe for it (as in the sandbox) or defer to the stated rule, not fall back to caution.
-2. **Noisy-signal sandbox run.** Make the event's source hint wrong 20% and 40% of the time and see whether the warrant's condition list earns its place when the pointer is unreliable.
+1. ~~Add an "unknown" branch to the applicability check~~ Done (Experiment 3a): it works on 32B and hurts 7B. Next: a branch that probes when unknown instead of keeping, and a calibration test of each model's "unknown".
+2. ~~Noisy-signal sandbox run~~ Done (Experiment 3b): the warrant adds nothing at any noise level; the claim is dropped.
 3. **Fix or replace the lifetime (Mosca) items** and have a cryptographer review the 36 pairs, especially the trust twin-a items.
 4. **Matched live set.** Add episodes that do apply to the real pages, and more pages beyond GitHub, so the live test measures both directions of the error.
 5. **A frontier model** on Experiment 2 and the sandbox, to see whether the 32B "unknown means caution" behaviour grows or shrinks with capability.

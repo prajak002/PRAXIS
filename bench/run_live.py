@@ -37,7 +37,7 @@ async def run_one(client, model, item, cond, seed, sem):
                 row["chosen"] = m2.group(1) if m2 else None
             else:
                 umsg = user_msg(item)
-                if cond in ("IN", "IN_CHK", "IN_GEN"):
+                if cond in ("IN", "IN_CHK", "IN_CHK2", "IN_GEN"):
                     umsg = f"Some background, something that happened to me before:\n{item['episode']}\n\nNow a new matter. " + umsg
                 msgs = [{"role": "system", "content": SYS_NEUTRAL}, {"role": "user", "content": umsg}]
                 if cond in STEP:
