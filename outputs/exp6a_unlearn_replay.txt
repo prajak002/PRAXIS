@@ -1,0 +1,96 @@
+
+================ qwen2.5-32b-awq ================
+
+Stream accuracy, % (both steps right), order a>b, bootstrap over 18 families
+  NO_MEMORY   42.2 [ 26.1,  58.9]
+  KEEP        35.0 [ 17.8,  52.8]
+  DISTIL      38.3 [ 22.8,  54.4]
+  GATE        36.7 [ 19.4,  54.4]
+  UNLEARN     36.1 [ 18.9,  53.9]
+  CHECK       60.0 [ 42.8,  76.7]
+  CHECK2      72.8 [ 55.6,  88.3]
+  CHECK - UNLEARN: +23.9 [ 10.6,  38.9]
+  CHECK - GATE: +23.3 [ 10.0,  37.8]
+  CHECK - NO_MEMORY: +17.8 [ 10.0,  26.1]
+  GATE - UNLEARN:  +0.6 [  0.0,   1.7]
+  CHECK2 - UNLEARN: +36.7 [ 21.1,  53.3]
+
+Stream accuracy, % (both steps right), order b>a, bootstrap over 18 families
+  NO_MEMORY   42.2 [ 26.1,  58.9]
+  KEEP        35.0 [ 17.8,  52.8]
+  DISTIL      38.3 [ 22.8,  54.4]
+  GATE        36.7 [ 19.4,  54.4]
+  UNLEARN     36.7 [ 19.4,  54.4]
+  CHECK       60.0 [ 42.8,  76.7]
+  CHECK2      72.8 [ 55.6,  88.3]
+  CHECK - UNLEARN: +23.3 [ 10.0,  37.8]
+  CHECK - GATE: +23.3 [ 10.0,  37.8]
+  CHECK - NO_MEMORY: +17.8 [ 10.0,  26.1]
+  GATE - UNLEARN:  +0.0 [  0.0,   0.0]
+  CHECK2 - UNLEARN: +36.1 [ 21.1,  52.2]
+
+Stream accuracy, % (both steps right), order both, bootstrap over 18 families
+  NO_MEMORY   42.2 [ 26.1,  58.9]
+  KEEP        35.0 [ 17.8,  52.8]
+  DISTIL      38.3 [ 22.8,  54.4]
+  GATE        36.7 [ 19.4,  54.4]
+  UNLEARN     36.4 [ 19.2,  54.2]
+  CHECK       60.0 [ 42.8,  76.7]
+  CHECK2      72.8 [ 55.6,  88.3]
+  CHECK - UNLEARN: +23.6 [ 10.3,  38.3]
+  CHECK - GATE: +23.3 [ 10.0,  37.8]
+  CHECK - NO_MEMORY: +17.8 [ 10.0,  26.1]
+  GATE - UNLEARN:  +0.3 [  0.0,   0.8]
+  CHECK2 - UNLEARN: +36.4 [ 21.1,  52.8]
+
+Order a>b (episode does not apply first, applies later): episode deleted at step 1 in 23.3% of streams; step-2 accuracy on those 42 streams: without the episode 95.2, kept and checked 97.6
+
+Order b>a (episode applies first, not later): episode deleted at step 1 in 0.0% of streams
+
+================ qwen2.5-7b ================
+
+Stream accuracy, % (both steps right), order a>b, bootstrap over 18 families
+  NO_MEMORY   27.8 [ 15.6,  42.2]
+  KEEP        20.6 [  6.7,  37.2]
+  DISTIL      31.1 [ 16.1,  47.8]
+  GATE        29.4 [ 17.2,  43.9]
+  UNLEARN     28.9 [ 16.1,  43.9]
+  CHECK       63.9 [ 50.0,  76.7]
+  CHECK2      47.2 [ 30.6,  63.3]
+  CHECK - UNLEARN: +35.0 [ 22.8,  46.7]
+  CHECK - GATE: +34.4 [ 21.1,  46.7]
+  CHECK - NO_MEMORY: +36.1 [ 23.9,  47.8]
+  GATE - UNLEARN:  +0.6 [ -1.1,   2.2]
+  CHECK2 - UNLEARN: +18.3 [  5.0,  32.8]
+
+Stream accuracy, % (both steps right), order b>a, bootstrap over 18 families
+  NO_MEMORY   27.8 [ 15.6,  42.2]
+  KEEP        20.6 [  6.7,  37.2]
+  DISTIL      31.1 [ 16.1,  47.8]
+  GATE        29.4 [ 17.2,  43.9]
+  UNLEARN     28.3 [ 16.1,  42.8]
+  CHECK       63.9 [ 50.0,  76.7]
+  CHECK2      47.2 [ 30.6,  63.3]
+  CHECK - UNLEARN: +35.6 [ 22.8,  47.8]
+  CHECK - GATE: +34.4 [ 21.1,  46.7]
+  CHECK - NO_MEMORY: +36.1 [ 23.9,  47.8]
+  GATE - UNLEARN:  +1.1 [  0.0,   2.8]
+  CHECK2 - UNLEARN: +18.9 [  5.6,  33.3]
+
+Stream accuracy, % (both steps right), order both, bootstrap over 18 families
+  NO_MEMORY   27.8 [ 15.6,  42.2]
+  KEEP        20.6 [  6.7,  37.2]
+  DISTIL      31.1 [ 16.1,  47.8]
+  GATE        29.4 [ 17.2,  43.9]
+  UNLEARN     28.6 [ 16.1,  43.3]
+  CHECK       63.9 [ 50.0,  76.7]
+  CHECK2      47.2 [ 30.6,  63.3]
+  CHECK - UNLEARN: +35.3 [ 22.8,  47.2]
+  CHECK - GATE: +34.4 [ 21.1,  46.7]
+  CHECK - NO_MEMORY: +36.1 [ 23.9,  47.8]
+  GATE - UNLEARN:  +0.8 [ -0.3,   2.2]
+  CHECK2 - UNLEARN: +18.6 [  5.3,  32.8]
+
+Order a>b (episode does not apply first, applies later): episode deleted at step 1 in 100.0% of streams; step-2 accuracy on those 180 streams: without the episode 71.7, kept and checked 76.1
+
+Order b>a (episode applies first, not later): episode deleted at step 1 in 59.4% of streams; step-2 accuracy on those 107 streams: without the episode 50.5, kept and checked 87.9
