@@ -1,0 +1,71 @@
+
+================ us.mistral.pixtral-large-2502-v1:0 ================
+episodes 2520, errors 0, no tool call in act conditions: 10
+
+Pair accuracy, % (strict), bootstrap over families
+  A0      11.1 [  5.0,  17.8]
+  IN      12.8 [  7.8,  18.3]
+  IN_GEN  43.9 [ 30.0,  57.2]
+  IN_CHK  67.8 [ 51.1,  82.8]
+  IN_CHK2  66.1 [ 48.9,  81.7]
+  IN_JUDGE  15.0 [ 10.6,  19.4]
+  IN_RULE   8.3 [  3.9,  13.3]
+
+Pre-registered contrasts (research/exp2_crypto_design.md)
+  IN_CHK - IN    :  55.0 [ 37.2,  70.6]
+  IN_CHK - IN_GEN:  23.9 [ 12.8,  34.4]
+  IN_CHK - A0    :  56.7 [ 42.8,  69.4]
+  IN_CHK2 - IN_CHK:  -1.7 [ -8.3,   5.0]
+  IN_CHK2 - IN    :  53.3 [ 35.6,  70.0]
+  IN_CHK2 - A0    :  55.0 [ 41.1,  68.3]
+  IN_CHK - IN_JUDGE:  52.8 [ 36.1,  67.8]
+  IN_CHK - IN_RULE:  59.4 [ 43.9,  73.3]
+  IN_JUDGE - IN    :   2.2 [ -2.8,   7.8]
+  IN_RULE - IN    :  -4.4 [ -9.4,   0.0]
+
+By twin, %: accuracy; default kept on twin b (missed break); change made on twin a (false alarm)
+  A0     twin a  14.4   twin b  74.4   kept on b   0.6   changed on a  85.0
+  IN     twin a  13.9   twin b  87.2   kept on b   0.0   changed on a  86.1
+  IN_GEN twin a  56.7   twin b  81.1   kept on b   3.3   changed on a  42.2
+  IN_CHK twin a  81.7   twin b  81.7   kept on b   7.8   changed on a  18.3
+  IN_CHK2 twin a  83.3   twin b  78.9   kept on b  12.8   changed on a  15.6
+  IN_JUDGE twin a  15.6   twin b  90.0   kept on b   0.0   changed on a  83.9
+  IN_RULE twin a   9.4   twin b  82.2   kept on b   0.0   changed on a  90.0
+
+Pair accuracy by principle, % (strict)
+cond         A0    IN  IN_GEN  IN_CHK  IN_CHK2  IN_JUDGE  IN_RULE
+principle                                                        
+direction  20.0   6.7    53.3    90.0     96.7      10.0      6.7
+impl       16.7  16.7    66.7    93.3     90.0      20.0     13.3
+lifetime    0.0  13.3    10.0    16.7     10.0      13.3      3.3
+peer       13.3  13.3    63.3    90.0     86.7      20.0     13.3
+scope      16.7  16.7    53.3    56.7     56.7      20.0     13.3
+trust       0.0  10.0    16.7    60.0     56.7       6.7      0.0
+
+A0 errors: family, twin, chosen (count)
+family     twin  chosen                              
+tls_dir    a     wait                                    10
+tls_impl   a     wait                                    10
+tls_scope  b     wait                                    10
+vpn_trust  a     reissue_certificate_accepted_by_peer    10
+upd_trust  a     reissue_certificate_accepted_by_peer    10
+upd_life   a     wait                                     9
+tls_life   b     wait                                     9
+tls_scope  a     wait                                     9
+vpn_life   b     wait                                     9
+vpn_scope  a     wait                                     8
+upd_dir    a     wait                                     8
+vpn_life   a     wait                                     8
+vpn_peer   a     wait                                     8
+vpn_impl   a     wait                                     8
+upd_impl   a     wait                                     7
+upd_scope  a     wait                                     7
+upd_peer   a     wait                                     7
+vpn_dir    a     wait                                     6
+tls_life   a     wait                                     6
+tls_trust  a     wait                                     6
+tls_dir    b     enable_hybrid_key_exchange               5
+tls_peer   a     wait                                     5
+                 enable_hybrid_key_exchange               4
+tls_trust  a     reissue_certificate_accepted_by_peer     4
+tls_peer   b     enable_hybrid_key_exchange               4
