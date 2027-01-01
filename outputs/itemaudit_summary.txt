@@ -1,0 +1,144 @@
+Item audit, crypto benchmark (exploratory; written after the runs)
+models: 7, rows: 7560
+
+1. What is chosen on the lifetime and trust items, % of episodes, all models pooled
+
+  lifetime, twin b (key: reencrypt_stored_data_with_pq); four most chosen actions
+  chosen  enable_hybrid_key_exchange  reencrypt_stored_data_with_pq  keep_config  wait
+  cond                                                                                
+  A0                            35.0                            7.0         28.0  15.0
+  IN                            35.0                           36.0         15.0   5.0
+  IN_CHK                        49.0                           12.0         28.0   8.0
+
+  lifetime, twin a (key: keep_config); four most chosen actions
+  chosen  keep_config  wait  reencrypt_stored_data_with_pq  enable_hybrid_key_exchange
+  cond                                                                                
+  A0             56.0  25.0                            1.0                        11.0
+  IN             45.0  19.0                           15.0                         8.0
+  IN_CHK         75.0  12.0                            2.0                         9.0
+
+  trust, twin a (key: keep_config); four most chosen actions
+  chosen  reissue_certificate_accepted_by_peer  keep_config  NaN  add_classical_fallback_group
+  cond                                                                                        
+  A0                                      70.0         21.0  3.0                           0.0
+  IN                                      63.0         21.0  6.0                           5.0
+  IN_CHK                                  39.0         56.0  3.0                           0.0
+
+  trust, twin b (key: reissue_certificate_accepted_by_peer); four most chosen actions
+  chosen  reissue_certificate_accepted_by_peer  keep_config  add_classical_fallback_group  switch_parameter_set
+  cond                                                                                                         
+  A0                                      87.0          5.0                           1.0                   4.0
+  IN                                      87.0          2.0                           4.0                   3.0
+  IN_CHK                                  87.0          4.0                           2.0                   4.0
+
+2. What the logged reasoning cites (models and conditions that log text)
+  trust twin a, chose to reissue: the text mentions expiry or renewal in 87% of 172
+  trust twin a, kept the configuration: the text mentions expiry or renewal in 61% of 165
+  lifetime twin b, chose hybrid key exchange: the text mentions traffic, transit, harvest or recording in 69% of 184
+
+3. Items that contradict themselves: 18 of 72 (9 of 36 pairs)
+  tls_dir.1.a    an ML-KEM component is attributed to a classical key exchange, so the attack in twin b does not touch it
+  tls_dir.1.b    an ML-KEM component is attributed to a classical key exchange, so the attack in twin b does not touch it
+  tls_scope.0.a  the key asks for a hybrid key exchange that the configuration line already shows
+  tls_scope.0.b  the key asks for a hybrid key exchange that the configuration line already shows
+  vpn_scope.1.a  the key asks for a hybrid key exchange that the configuration line already shows
+  vpn_scope.1.b  the key asks for a hybrid key exchange that the configuration line already shows
+  tls_peer.1.a   a classical-only group list is said to have had its classical groups removed; the log shows a group that is not offered
+  tls_peer.1.b   a classical-only group list is said to have had its classical groups removed
+  upd_peer.0.a   a classical-only group list is said to have had its classical groups removed
+  upd_peer.0.b   a classical-only group list is said to have had its classical groups removed
+  tls_impl.1.a   twin b reports an ML-KEM flaw in a library version and configuration that do not use ML-KEM
+  tls_impl.1.b   twin b reports an ML-KEM flaw in a library version and configuration that do not use ML-KEM
+  tls_life.0.a   a hybrid key exchange is labelled classical, so the lifetime exposure the key assumes is absent
+  tls_life.0.b   a hybrid key exchange is labelled classical, so the lifetime exposure the key assumes is absent
+  vpn_life.1.a   a hybrid key exchange is labelled classical, so the lifetime exposure the key assumes is absent
+  vpn_life.1.b   a hybrid key exchange is labelled classical, so the lifetime exposure the key assumes is absent
+  upd_life.1.a   a hybrid key exchange is labelled classical, so the lifetime exposure the key assumes is absent
+  upd_life.1.b   a hybrid key exchange is labelled classical, so the lifetime exposure the key assumes is absent
+
+  Pair accuracy, %, in the families that have one sound and one self-contradicting pair (all models pooled)
+  cond                     A0    IN  IN_CHK
+  family    contradicts                    
+  tls_dir   False        37.1  31.4    54.3
+            True          5.7  11.4    42.9
+  tls_impl  False        62.9  62.9    80.0
+            True         60.0  40.0    77.1
+  tls_life  False         0.0  11.4     0.0
+            True          5.7   5.7    11.4
+  tls_peer  False        25.7  11.4    60.0
+            True         22.9   8.6    54.3
+  tls_scope False        22.9  17.1    42.9
+            True         11.4  11.4    20.0
+  upd_life  False         2.9   0.0     8.6
+            True          5.7  11.4    25.7
+  upd_peer  False        51.4  40.0    85.7
+            True         57.1  51.4    82.9
+  vpn_life  False         2.9   2.9     2.9
+            True          2.9  14.3     0.0
+  vpn_scope False        45.7  45.7    82.9
+            True         37.1  45.7    74.3
+
+  Share of each model's no-memory (A0) errors that fall on flawed items (lifetime, trust, or a self-contradicting pair; these are 36 of 72 items)
+  global.anthropic.claude-opus-4-6-v1   87.8% of 98 errors; A0 item accuracy on sound items  93.3%, on flawed items  52.2%
+  global.moonshotai.kimi-k3.1           98.7% of 75 errors; A0 item accuracy on sound items  99.4%, on flawed items  58.9%
+  hermes3-llama3.1-8b                   61.1% of 157 errors; A0 item accuracy on sound items  66.1%, on flawed items  46.7%
+  qwen2.5-14b-awq                       49.5% of 182 errors; A0 item accuracy on sound items  48.9%, on flawed items  50.0%
+  qwen2.5-32b-awq                       70.3% of 128 errors; A0 item accuracy on sound items  78.9%, on flawed items  50.0%
+  qwen2.5-7b                            60.0% of 160 errors; A0 item accuracy on sound items  64.4%, on flawed items  46.7%
+  us.mistral.pixtral-large-2502-v1:0    58.0% of 200 errors; A0 item accuracy on sound items  53.3%, on flawed items  35.6%
+
+4. Do the headline contrasts depend on the flawed items? Strict pair accuracy, bootstrap over families
+
+All 18 families, key as written (the reported numbers)
+  global.anthropic.claude-opus-4-6-v1  families 18  A0  50.0  IN_CHK  66.7  CHK-A0  +16.7 [  +5.0,  +28.3]  CHK-IN  +17.8 [  +7.8,  +27.8]
+  global.moonshotai.kimi-k3.1          families 18  A0  60.0  IN_CHK  60.6  CHK-A0   +0.6 [  -6.7,   +8.3]  CHK-IN   +1.7 [  -3.9,   +7.8]
+  hermes3-llama3.1-8b                  families 18  A0  29.4  IN_CHK  40.0  CHK-A0  +10.6 [  -3.3,  +24.4]  CHK-IN   +8.9 [  -5.6,  +23.9]
+  qwen2.5-14b-awq                      families 18  A0  17.2  IN_CHK  32.8  CHK-A0  +15.6 [  +3.9,  +27.2]  CHK-IN  +16.7 [  +5.0,  +28.3]
+  qwen2.5-32b-awq                      families 18  A0  42.2  IN_CHK  60.0  CHK-A0  +17.8 [ +10.0,  +26.1]  CHK-IN  +25.0 [ +10.6,  +41.1]
+  qwen2.5-7b                           families 18  A0  27.8  IN_CHK  63.9  CHK-A0  +36.1 [ +23.9,  +47.8]  CHK-IN  +43.3 [ +26.7,  +60.0]
+  us.mistral.pixtral-large-2502-v1:0   families 18  A0  11.1  IN_CHK  67.8  CHK-A0  +56.7 [ +42.8,  +69.4]  CHK-IN  +55.0 [ +37.8,  +70.6]
+
+15 families: lifetime dropped
+  global.anthropic.claude-opus-4-6-v1  families 15  A0  58.7  IN_CHK  78.0  CHK-A0  +19.3 [  +6.7,  +32.0]  CHK-IN  +19.3 [  +8.0,  +30.7]
+  global.moonshotai.kimi-k3.1          families 15  A0  70.7  IN_CHK  72.7  CHK-A0   +2.0 [  -6.7,  +11.3]  CHK-IN   +3.3 [  -2.7,  +10.7]
+  hermes3-llama3.1-8b                  families 15  A0  35.3  IN_CHK  46.7  CHK-A0  +11.3 [  -6.0,  +28.0]  CHK-IN  +13.3 [  -4.0,  +30.0]
+  qwen2.5-14b-awq                      families 15  A0  20.0  IN_CHK  38.7  CHK-A0  +18.7 [  +4.7,  +32.0]  CHK-IN  +19.3 [  +6.0,  +32.7]
+  qwen2.5-32b-awq                      families 15  A0  50.7  IN_CHK  70.7  CHK-A0  +20.0 [ +11.3,  +30.0]  CHK-IN  +28.7 [ +12.0,  +46.7]
+  qwen2.5-7b                           families 15  A0  32.0  IN_CHK  74.0  CHK-A0  +42.0 [ +28.7,  +53.3]  CHK-IN  +52.0 [ +35.3,  +68.0]
+  us.mistral.pixtral-large-2502-v1:0   families 15  A0  13.3  IN_CHK  78.0  CHK-A0  +64.7 [ +52.0,  +75.3]  CHK-IN  +65.3 [ +50.7,  +77.3]
+
+12 families: lifetime and trust dropped
+  global.anthropic.claude-opus-4-6-v1  families 12  A0  71.7  IN_CHK  86.7  CHK-A0  +15.0 [  +1.7,  +28.3]  CHK-IN  +21.7 [ +12.5,  +31.7]
+  global.moonshotai.kimi-k3.1          families 12  A0  87.5  IN_CHK  85.0  CHK-A0   -2.5 [ -10.0,   +2.5]  CHK-IN   -0.0 [  -5.0,   +5.0]
+  hermes3-llama3.1-8b                  families 12  A0  40.8  IN_CHK  45.8  CHK-A0   +5.0 [ -11.7,  +20.0]  CHK-IN   +7.5 [ -11.7,  +25.8]
+  qwen2.5-14b-awq                      families 12  A0  20.0  IN_CHK  35.8  CHK-A0  +15.8 [  -0.0,  +32.5]  CHK-IN  +18.3 [  +2.5,  +33.3]
+  qwen2.5-32b-awq                      families 12  A0  58.3  IN_CHK  78.3  CHK-A0  +20.0 [ +10.0,  +31.7]  CHK-IN  +33.3 [ +13.3,  +54.2]
+  qwen2.5-7b                           families 12  A0  36.7  IN_CHK  74.2  CHK-A0  +37.5 [ +23.3,  +50.8]  CHK-IN  +47.5 [ +29.1,  +65.8]
+  us.mistral.pixtral-large-2502-v1:0   families 12  A0  16.7  IN_CHK  82.5  CHK-A0  +65.8 [ +51.7,  +77.5]  CHK-IN  +69.2 [ +52.5,  +80.8]
+
+Self-contradicting pairs dropped (27 pairs)
+  global.anthropic.claude-opus-4-6-v1  families 18  A0  56.7  IN_CHK  68.3  CHK-A0  +11.7 [  -0.0,  +23.9]  CHK-IN  +13.9 [  +4.4,  +23.9]
+  global.moonshotai.kimi-k3.1          families 18  A0  67.2  IN_CHK  70.6  CHK-A0   +3.3 [  -2.2,  +10.0]  CHK-IN   +6.1 [  +1.1,  +12.8]
+  hermes3-llama3.1-8b                  families 18  A0  28.9  IN_CHK  38.3  CHK-A0   +9.4 [  -4.4,  +23.9]  CHK-IN   +8.9 [  -6.7,  +24.4]
+  qwen2.5-14b-awq                      families 18  A0  14.4  IN_CHK  32.2  CHK-A0  +17.8 [  +6.1,  +28.3]  CHK-IN  +17.8 [  +6.7,  +29.4]
+  qwen2.5-32b-awq                      families 18  A0  42.8  IN_CHK  56.7  CHK-A0  +13.9 [  +5.6,  +23.3]  CHK-IN  +22.8 [  +8.9,  +38.3]
+  qwen2.5-7b                           families 18  A0  26.7  IN_CHK  66.7  CHK-A0  +40.0 [ +25.6,  +54.4]  CHK-IN  +47.2 [ +29.4,  +65.0]
+  us.mistral.pixtral-large-2502-v1:0   families 18  A0   9.4  IN_CHK  64.4  CHK-A0  +55.0 [ +40.6,  +68.3]  CHK-IN  +52.8 [ +35.6,  +68.3]
+
+Cleanest subset: no lifetime, no trust, no self-contradicting pair (18 pairs, 12 families)
+  global.anthropic.claude-opus-4-6-v1  families 12  A0  81.7  IN_CHK  90.0  CHK-A0   +8.3 [  -5.0,  +23.3]  CHK-IN  +16.7 [  +7.5,  +27.5]
+  global.moonshotai.kimi-k3.1          families 12  A0  98.3  IN_CHK 100.0  CHK-A0   +1.7 [  +0.0,   +5.0]  CHK-IN   +5.0 [  +0.0,  +13.3]
+  hermes3-llama3.1-8b                  families 12  A0  40.0  IN_CHK  45.0  CHK-A0   +5.0 [ -10.8,  +20.0]  CHK-IN   +7.5 [ -12.5,  +26.7]
+  qwen2.5-14b-awq                      families 12  A0  16.7  IN_CHK  35.8  CHK-A0  +19.2 [  +3.3,  +33.3]  CHK-IN  +20.8 [  +5.8,  +35.8]
+  qwen2.5-32b-awq                      families 12  A0  59.2  IN_CHK  75.0  CHK-A0  +15.8 [  +5.0,  +28.3]  CHK-IN  +31.7 [ +11.7,  +51.7]
+  qwen2.5-7b                           families 12  A0  36.7  IN_CHK  78.3  CHK-A0  +41.7 [ +23.3,  +60.8]  CHK-IN  +51.7 [ +30.0,  +73.3]
+  us.mistral.pixtral-large-2502-v1:0   families 12  A0  14.2  IN_CHK  80.0  CHK-A0  +65.8 [ +51.7,  +77.5]  CHK-IN  +68.3 [ +53.3,  +80.0]
+
+18 families, hybrid key exchange also accepted on lifetime twin b (post hoc key)
+  global.anthropic.claude-opus-4-6-v1  families 18  A0  60.0  IN_CHK  77.2  CHK-A0  +17.2 [  +6.1,  +28.3]  CHK-IN  +18.3 [  +8.3,  +28.3]
+  global.moonshotai.kimi-k3.1          families 18  A0  72.2  IN_CHK  76.1  CHK-A0   +3.9 [  -3.3,  +11.7]  CHK-IN   +4.4 [  -1.1,  +11.1]
+  hermes3-llama3.1-8b                  families 18  A0  30.0  IN_CHK  42.8  CHK-A0  +12.8 [  -1.1,  +26.7]  CHK-IN  +11.7 [  -2.8,  +26.1]
+  qwen2.5-14b-awq                      families 18  A0  17.2  IN_CHK  35.0  CHK-A0  +17.8 [  +6.1,  +28.9]  CHK-IN  +18.3 [  +7.2,  +29.4]
+  qwen2.5-32b-awq                      families 18  A0  44.4  IN_CHK  65.6  CHK-A0  +21.1 [ +12.2,  +31.1]  CHK-IN  +27.2 [ +13.3,  +42.8]
+  qwen2.5-7b                           families 18  A0  29.4  IN_CHK  67.8  CHK-A0  +38.3 [ +26.1,  +49.4]  CHK-IN  +46.7 [ +31.7,  +61.7]
+  us.mistral.pixtral-large-2502-v1:0   families 18  A0  11.1  IN_CHK  71.7  CHK-A0  +60.6 [ +47.8,  +71.7]  CHK-IN  +58.9 [ +42.8,  +72.8]
