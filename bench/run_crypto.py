@@ -217,7 +217,11 @@ async def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--concurrency", type=int, default=48)
     ap.add_argument("--mock", action="store_true", help="local stand-in for the model; pipeline check only")
+    ap.add_argument("--items", default="v1", choices=["v1", "v2"], help="v2: repaired items of research/exp8_design.md")
     a = ap.parse_args()
+    if a.items == "v2":
+        import items_crypto_v2
+        items_crypto_v2.install()
     items = build_items2()
     if a.limit:
         items = items[: a.limit]
