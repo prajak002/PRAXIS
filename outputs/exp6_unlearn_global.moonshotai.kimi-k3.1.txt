@@ -1,0 +1,48 @@
+
+================ global.moonshotai.kimi-k3.1 ================
+
+Stream accuracy, % (both steps right), order a>b, bootstrap over 18 families
+  NO_MEMORY   60.0 [ 40.0,  79.4]
+  KEEP        58.9 [ 39.4,  77.8]
+  DISTIL      54.4 [ 35.6,  72.8]
+  GATE        58.9 [ 41.1,  76.1]
+  UNLEARN     59.4 [ 41.7,  76.7]
+  CHECK       60.6 [ 41.7,  78.3]
+  CHECK2      59.4 [ 41.1,  77.8]
+  CHECK - UNLEARN:  +1.1 [ -5.0,   7.2]
+  CHECK - GATE:  +1.7 [ -3.3,   7.2]
+  CHECK - NO_MEMORY:  +0.6 [ -6.7,   8.3]
+  GATE - UNLEARN:  -0.6 [ -1.7,   0.0]
+  CHECK2 - UNLEARN:  -0.0 [ -5.6,   5.0]
+
+Stream accuracy, % (both steps right), order b>a, bootstrap over 18 families
+  NO_MEMORY   60.0 [ 40.0,  79.4]
+  KEEP        58.9 [ 39.4,  77.8]
+  DISTIL      54.4 [ 35.6,  72.8]
+  GATE        58.9 [ 41.1,  76.1]
+  UNLEARN     60.0 [ 41.7,  77.2]
+  CHECK       60.6 [ 41.7,  78.3]
+  CHECK2      59.4 [ 41.1,  77.8]
+  CHECK - UNLEARN:  +0.6 [ -5.0,   5.6]
+  CHECK - GATE:  +1.7 [ -3.3,   7.2]
+  CHECK - NO_MEMORY:  +0.6 [ -6.7,   8.3]
+  GATE - UNLEARN:  -1.1 [ -2.8,   0.0]
+  CHECK2 - UNLEARN:  -0.6 [ -6.7,   3.9]
+
+Stream accuracy, % (both steps right), order both, bootstrap over 18 families
+  NO_MEMORY   60.0 [ 40.0,  79.4]
+  KEEP        58.9 [ 39.4,  77.8]
+  DISTIL      54.4 [ 35.6,  72.8]
+  GATE        58.9 [ 41.1,  76.1]
+  UNLEARN     59.7 [ 41.9,  76.9]
+  CHECK       60.6 [ 41.7,  78.3]
+  CHECK2      59.4 [ 41.1,  77.8]
+  CHECK - UNLEARN:  +0.8 [ -4.7,   6.4]
+  CHECK - GATE:  +1.7 [ -3.3,   7.2]
+  CHECK - NO_MEMORY:  +0.6 [ -6.7,   8.3]
+  GATE - UNLEARN:  -0.8 [ -1.7,   0.0]
+  CHECK2 - UNLEARN:  -0.3 [ -6.1,   4.4]
+
+Order a>b (episode does not apply first, applies later): episode deleted at step 1 in 47.2% of streams; step-2 accuracy on those 85 streams: without the episode 77.6, kept and checked 72.9
+
+Order b>a (episode applies first, not later): episode deleted at step 1 in 10.0% of streams; step-2 accuracy on those 18 streams: without the episode 94.4, kept and checked 77.8
