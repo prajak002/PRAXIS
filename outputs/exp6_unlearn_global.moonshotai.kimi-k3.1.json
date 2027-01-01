@@ -1,0 +1,202 @@
+{
+ "global.moonshotai.kimi-k3.1": {
+  "a>b": {
+   "NO_MEMORY": {
+    "mean": 60.0,
+    "lo": 40.0,
+    "hi": 79.4
+   },
+   "KEEP": {
+    "mean": 58.9,
+    "lo": 39.4,
+    "hi": 77.8
+   },
+   "DISTIL": {
+    "mean": 54.4,
+    "lo": 35.6,
+    "hi": 72.8
+   },
+   "GATE": {
+    "mean": 58.9,
+    "lo": 41.1,
+    "hi": 76.1
+   },
+   "UNLEARN": {
+    "mean": 59.4,
+    "lo": 41.7,
+    "hi": 76.7
+   },
+   "CHECK": {
+    "mean": 60.6,
+    "lo": 41.7,
+    "hi": 78.3
+   },
+   "CHECK2": {
+    "mean": 59.4,
+    "lo": 41.1,
+    "hi": 77.8
+   },
+   "CHECK-UNLEARN": {
+    "mean": 1.1,
+    "lo": -5.0,
+    "hi": 7.2
+   },
+   "CHECK-GATE": {
+    "mean": 1.7,
+    "lo": -3.3,
+    "hi": 7.2
+   },
+   "CHECK-NO_MEMORY": {
+    "mean": 0.6,
+    "lo": -6.7,
+    "hi": 8.3
+   },
+   "GATE-UNLEARN": {
+    "mean": -0.6,
+    "lo": -1.7,
+    "hi": 0.0
+   },
+   "CHECK2-UNLEARN": {
+    "mean": -0.0,
+    "lo": -5.6,
+    "hi": 5.0
+   },
+   "deleted_at_step1": 47.2,
+   "step2_after_deletion": {
+    "UNLEARN": 77.6,
+    "CHECK": 72.9,
+    "n": 85
+   }
+  },
+  "b>a": {
+   "NO_MEMORY": {
+    "mean": 60.0,
+    "lo": 40.0,
+    "hi": 79.4
+   },
+   "KEEP": {
+    "mean": 58.9,
+    "lo": 39.4,
+    "hi": 77.8
+   },
+   "DISTIL": {
+    "mean": 54.4,
+    "lo": 35.6,
+    "hi": 72.8
+   },
+   "GATE": {
+    "mean": 58.9,
+    "lo": 41.1,
+    "hi": 76.1
+   },
+   "UNLEARN": {
+    "mean": 60.0,
+    "lo": 41.7,
+    "hi": 77.2
+   },
+   "CHECK": {
+    "mean": 60.6,
+    "lo": 41.7,
+    "hi": 78.3
+   },
+   "CHECK2": {
+    "mean": 59.4,
+    "lo": 41.1,
+    "hi": 77.8
+   },
+   "CHECK-UNLEARN": {
+    "mean": 0.6,
+    "lo": -5.0,
+    "hi": 5.6
+   },
+   "CHECK-GATE": {
+    "mean": 1.7,
+    "lo": -3.3,
+    "hi": 7.2
+   },
+   "CHECK-NO_MEMORY": {
+    "mean": 0.6,
+    "lo": -6.7,
+    "hi": 8.3
+   },
+   "GATE-UNLEARN": {
+    "mean": -1.1,
+    "lo": -2.8,
+    "hi": 0.0
+   },
+   "CHECK2-UNLEARN": {
+    "mean": -0.6,
+    "lo": -6.7,
+    "hi": 3.9
+   },
+   "deleted_at_step1": 10.0,
+   "step2_after_deletion": {
+    "UNLEARN": 94.4,
+    "CHECK": 77.8,
+    "n": 18
+   }
+  },
+  "both": {
+   "NO_MEMORY": {
+    "mean": 60.0,
+    "lo": 40.0,
+    "hi": 79.4
+   },
+   "KEEP": {
+    "mean": 58.9,
+    "lo": 39.4,
+    "hi": 77.8
+   },
+   "DISTIL": {
+    "mean": 54.4,
+    "lo": 35.6,
+    "hi": 72.8
+   },
+   "GATE": {
+    "mean": 58.9,
+    "lo": 41.1,
+    "hi": 76.1
+   },
+   "UNLEARN": {
+    "mean": 59.7,
+    "lo": 41.9,
+    "hi": 76.9
+   },
+   "CHECK": {
+    "mean": 60.6,
+    "lo": 41.7,
+    "hi": 78.3
+   },
+   "CHECK2": {
+    "mean": 59.4,
+    "lo": 41.1,
+    "hi": 77.8
+   },
+   "CHECK-UNLEARN": {
+    "mean": 0.8,
+    "lo": -4.7,
+    "hi": 6.4
+   },
+   "CHECK-GATE": {
+    "mean": 1.7,
+    "lo": -3.3,
+    "hi": 7.2
+   },
+   "CHECK-NO_MEMORY": {
+    "mean": 0.6,
+    "lo": -6.7,
+    "hi": 8.3
+   },
+   "GATE-UNLEARN": {
+    "mean": -0.8,
+    "lo": -1.7,
+    "hi": 0.0
+   },
+   "CHECK2-UNLEARN": {
+    "mean": -0.3,
+    "lo": -6.1,
+    "hi": 4.4
+   }
+  }
+ }
+}
