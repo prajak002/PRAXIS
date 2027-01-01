@@ -1,0 +1,4 @@
+%% Local Tectonic build only (XeTeX has no \pdfinfo). The submitted PDF should be built with pdflatex (build.sh or Overleaf).
+\RequirePackage[T1]{fontenc}
+\providecommand\pdfinfo[1]{\AtBeginDocument{\special{pdf:docinfo << #1 >>}}}
+\input{main}
