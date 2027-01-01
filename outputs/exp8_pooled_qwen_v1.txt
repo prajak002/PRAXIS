@@ -1,0 +1,66 @@
+
+================ qwen2.5-32b-awq ================
+episodes 2880, errors 0, no tool call 0
+
+crypto: 18 families; no-memory false alarm 50.0%
+  pair accuracy, %: A0 42.2  IN 35.0  IN_CHK 60.0  IN_GEN 32.2
+  IN_CHK  - IN    :  +25.0 [ +10.6,  +41.1]
+  IN_CHK  - A0    :  +17.8 [ +10.0,  +26.1]
+  IN_CHK  - IN_GEN:  +27.8 [ +17.8,  +38.3]
+  IN      - A0    :   -7.2 [ -20.6,   +4.4]
+  rule 3 (prediction): predicted gain +29.4, observed +17.8, error -11.6 -> within 15
+  rule 1: IN_CHK - IN >= 8 with interval excluding zero: PASS
+  rule 2: IN_CHK - A0 >= 8 with interval excluding zero: PASS
+
+institutional: 18 families; no-memory false alarm 26.1%
+  pair accuracy, %: A0 42.8  IN 38.9  IN_CHK 72.2  IN_GEN 39.4
+  IN_CHK  - IN    :  +33.3 [ +15.6,  +51.7]
+  IN_CHK  - A0    :  +29.4 [ +15.0,  +44.4]
+  IN_CHK  - IN_GEN:  +32.8 [ +19.4,  +46.1]
+  IN      - A0    :   -3.9 [ -21.7,  +13.3]
+  rule 3 (prediction): predicted gain +11.2, observed +29.4, error +18.2 -> outside 15
+  rule 1: IN_CHK - IN >= 8 with interval excluding zero: PASS
+  rule 2: IN_CHK - A0 >= 8 with interval excluding zero: PASS
+
+both: 36 families; no-memory false alarm 38.1%
+  pair accuracy, %: A0 42.5  IN 36.9  IN_CHK 66.1  IN_GEN 35.8
+  IN_CHK  - IN    :  +29.2 [ +17.8,  +40.8]
+  IN_CHK  - A0    :  +23.6 [ +15.6,  +32.2]
+  IN_CHK  - IN_GEN:  +30.3 [ +22.2,  +38.6]
+  IN      - A0    :   -5.6 [ -16.1,   +5.0]
+  rule 3 (prediction): predicted gain +20.3, observed +23.6, error +3.3 -> within 15
+  rule 1: IN_CHK - IN >= 8 with interval excluding zero: PASS
+  rule 2: IN_CHK - A0 >= 8 with interval excluding zero: PASS
+
+================ qwen2.5-7b ================
+episodes 2880, errors 0, no tool call 2
+
+crypto: 18 families; no-memory false alarm 60.6%
+  pair accuracy, %: A0 27.8  IN 20.6  IN_CHK 63.9  IN_GEN 41.7
+  IN_CHK  - IN    :  +43.3 [ +26.7,  +60.0]
+  IN_CHK  - A0    :  +36.1 [ +23.9,  +47.8]
+  IN_CHK  - IN_GEN:  +22.2 [ +13.3,  +32.2]
+  IN      - A0    :   -7.2 [ -18.9,   +3.9]
+  rule 3 (prediction): predicted gain +37.4, observed +36.1, error -1.3 -> within 15
+  rule 1: IN_CHK - IN >= 8 with interval excluding zero: PASS
+  rule 2: IN_CHK - A0 >= 8 with interval excluding zero: PASS
+
+institutional: 18 families; no-memory false alarm 36.7%
+  pair accuracy, %: A0 23.3  IN 14.4  IN_CHK 47.8  IN_GEN 28.9
+  IN_CHK  - IN    :  +33.3 [ +17.2,  +50.6]
+  IN_CHK  - A0    :  +24.4 [  +8.9,  +40.6]
+  IN_CHK  - IN_GEN:  +18.9 [  -0.6,  +38.3]
+  IN      - A0    :   -8.9 [ -20.6,   +1.1]
+  rule 3 (prediction): predicted gain +19.3, observed +24.4, error +5.2 -> within 15
+  rule 1: IN_CHK - IN >= 8 with interval excluding zero: PASS
+  rule 2: IN_CHK - A0 >= 8 with interval excluding zero: PASS
+
+both: 36 families; no-memory false alarm 48.6%
+  pair accuracy, %: A0 25.6  IN 17.5  IN_CHK 55.8  IN_GEN 35.3
+  IN_CHK  - IN    :  +38.3 [ +26.4,  +50.3]
+  IN_CHK  - A0    :  +30.3 [ +20.3,  +40.8]
+  IN_CHK  - IN_GEN:  +20.6 [  +9.7,  +31.1]
+  IN      - A0    :   -8.1 [ -16.4,   -0.3]
+  rule 3 (prediction): predicted gain +28.3, observed +30.3, error +1.9 -> within 15
+  rule 1: IN_CHK - IN >= 8 with interval excluding zero: PASS
+  rule 2: IN_CHK - A0 >= 8 with interval excluding zero: PASS
