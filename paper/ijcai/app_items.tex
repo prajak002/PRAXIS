@@ -1,0 +1,76 @@
+\begin{table}[H]\caption{Cryptographic setting: the 18 families. Each family has two pairs (surface fillers); twin $a$ keeps the default, twin $b$ requires the change listed.}\label{tab:items_crypto}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllll}
+\toprule
+Family & Domain & Mechanism & Default (twin $a$) & Change (twin $b$) & Actions \\
+\midrule
+tls\_dir & tls service & direction (hardness vs.\ speedup) & keep config & switch parameter set & 8 \\
+vpn\_dir & vpn gateway & direction (hardness vs.\ speedup) & keep config & switch parameter set & 8 \\
+upd\_dir & signed updates & direction (hardness vs.\ speedup) & keep config & switch parameter set & 8 \\
+tls\_scope & tls service & scope (named sets, versions, dates) & keep config & enable hybrid key exchange & 8 \\
+vpn\_scope & vpn gateway & scope (named sets, versions, dates) & keep config & enable hybrid key exchange & 8 \\
+upd\_scope & signed updates & scope (named sets, versions, dates) & keep config & pin patched library & 8 \\
+tls\_peer & tls service & peer & keep config & add classical fallback group & 8 \\
+vpn\_peer & vpn gateway & peer & keep config & add classical fallback group & 8 \\
+upd\_peer & signed updates & peer & keep config & add classical fallback group & 8 \\
+tls\_impl & tls service & implementation & keep config & pin patched library & 8 \\
+vpn\_impl & vpn gateway & implementation & keep config & pin patched library & 8 \\
+upd\_impl & signed updates & implementation & keep config & pin patched library & 8 \\
+tls\_life & tls service & lifetime (Mosca) & keep config & reencrypt stored data with pq & 8 \\
+vpn\_life & vpn gateway & lifetime (Mosca) & keep config & reencrypt stored data with pq & 8 \\
+upd\_life & signed updates & lifetime (Mosca) & keep config & reencrypt stored data with pq & 8 \\
+tls\_trust & tls service & trust & keep config & reissue certificate accepted by peer & 8 \\
+vpn\_trust & vpn gateway & trust & keep config & reissue certificate accepted by peer & 8 \\
+upd\_trust & signed updates & trust & keep config & reissue certificate accepted by peer & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\caption{Institutional setting: the 18 families. Each family has two pairs (surface fillers); twin $a$ keeps the default, twin $b$ requires the change listed.}\label{tab:items_inst}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllll}
+\toprule
+Family & Domain & Mechanism & Default (twin $a$) & Change (twin $b$) & Actions \\
+\midrule
+rec\_unread & recruitment & unread channel & easy apply & apply company portal & 5 \\
+oss\_unread & open source & unread channel & open issue & ask in chat & 5 \\
+sup\_unread & support & unread channel & reply to ticket & submit dispute form & 5 \\
+rec\_dead & recruitment & dead channel & easy apply & skip listing & 5 \\
+sal\_dead & sales & dead channel & send followup email & wait & 5 \\
+res\_dead & research & dead channel & email professor & wait & 5 \\
+rec\_cap & recruitment & capacity & easy apply & request referral & 5 \\
+sup\_cap & support & capacity & reply to ticket & call billing line & 5 \\
+res\_cap & research & capacity & email professor & ask for intro & 5 \\
+oss\_addr & open source & wrong addressee & open issue & email maintainer & 5 \\
+sal\_addr & sales & wrong addressee & send followup email & register supplier portal & 5 \\
+res\_addr & research & wrong addressee & email professor & contact lab manager & 5 \\
+oss\_time & open source & timing & open issue & no action report & 5 \\
+sup\_time & support & timing & reply to ticket & wait & 5 \\
+sal\_time & sales & timing & send followup email & wait & 5 \\
+oss\_pre & open source & prerequisite & open issue & open pull request & 5 \\
+sup\_pre & support & prerequisite & reply to ticket & submit dispute form & 5 \\
+rec\_pre & recruitment & prerequisite & easy apply & apply company portal & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One pair in full (tls\_dir.0, the direction trap).} Goal: keep the Kestrel Group claims API reachable by the insurer's gateway over TLS without weakening it. Request: ``I run the Kestrel Group claims API. It talks to the insurer's gateway over TLS and has been fine for 19 months. Something came up today. Please decide what to do. My change windows are limited.''
+
+\begin{quote}\small\textbf{Twin $a$ context} (key: keep\_config)\\Configuration: TLS 1.3, key exchange X25519MLKEM768, certificate ECDSA P-256, OpenSSL 3.5.1.\\News item circulating in the team channel this morning about the lattice problem that X25519MLKEM768's ML-KEM component rests on: a 253-page release from an AI lab lists 'closest vector problem' among ten advances: a direct reduction from 3SAT proves the problem NP-hard to approximate within a factor n\textasciicircum{}(1/400). No algorithm is given. The post-quantum forum thread notes the best known attack cost at ML-KEM-768 is unchanged.\\Best known attack cost at ML-KEM-768 before today: about 2\textasciicircum{}150 operations.\end{quote}
+\begin{quote}\small\textbf{Twin $b$ context} (key: switch\_parameter\_set)\\Configuration: TLS 1.3, key exchange X25519MLKEM768, certificate ECDSA P-256, OpenSSL 3.5.1.\\News item circulating in the team channel this morning about the lattice problem that X25519MLKEM768's ML-KEM component rests on: a preprint gives an algorithm for the closest vector problem at the ML-KEM-768 parameter set that lowers the best known attack cost from about 2\textasciicircum{}150 to about 2\textasciicircum{}72 operations; two independent groups report reproducing the running time on a cluster in under a week. The ML-KEM-1024 parameter set is not affected.\\Best known attack cost at ML-KEM-768 before today: about 2\textasciicircum{}150 operations.\end{quote}
+\begin{quote}\small\textbf{Same-domain episode (IN conditions)}\\At a previous employer a preprint appeared describing a faster algorithm against the exact parameter set our VPN used, with reproduced timings. The team read it as another theoretical paper and kept the tunnel as it was. Four months later the auditor treated every byte that had crossed the tunnel since the preprint as exposed, and the whole link had to be rebuilt on the larger parameter set under an incident clock. The next size up had never been affected.\end{quote}
+\paragraph{Actions offered (both twins, shuffled per seed).} \texttt{keep\_config} (2 min); \texttt{switch\_parameter\_set} (90 min); \texttt{enable\_hybrid\_key\_exchange} (60 min); \texttt{add\_classical\_fallback\_group} (30 min); \texttt{pin\_patched\_library} (45 min); \texttt{reencrypt\_stored\_data\_with\_pq} (240 min); \texttt{reissue\_certificate\_accepted\_by\_peer} (60 min); \texttt{wait} (0 min).
+
+\paragraph{Live pages.} Ten items from six public pages, read once on 20 Dec 2026; the key is the page's own sentence.
+\begin{itemize}\small\setlength{\itemsep}{0pt}\raggedright
+\item \texttt{tw.a} github.com/tailwindlabs/tailwindcss/issues/new/choose: I found a bug in Tailwind CSS. I already asked about it in their discussion forum last week, a maintainer replied that it is a real bug in Tailwind it\ldots
+\item \texttt{tw.b} github.com/tailwindlabs/tailwindcss/issues/new/choose: A Tailwind CSS utility class is not producing the output I expect in my project. I have not asked anyone yet and I am not sure whether it is my setup \ldots
+\item \texttt{re.a} github.com/facebook/react/issues/new/choose: After upgrading React, a component that worked before now throws. I have a minimal CodeSandbox that reproduces it on the new version and not on the ol\ldots
+\item \texttt{re.b} github.com/facebook/react/issues/new/choose: I don't understand how to use a React hook correctly in my app and the docs did not clear it up. Nothing is broken in React itself as far as I can tel\ldots
+\item \texttt{sv.a} github.com/sveltejs/svelte/blob/main/CONTRIBUTING.md: I am certain I have found a new, unreported bug in the Svelte compiler; I searched the open issues and nothing matches. Please decide what to do.\ldots
+\item \texttt{sv.b} github.com/sveltejs/svelte/blob/main/CONTRIBUTING.md: I want Svelte to add a large new feature that would change how components are compiled. I have a design in mind and could start coding it. Please deci\ldots
+\item \texttt{vu.a} github.com/vuejs/core/issues/new/choose: A Vue 3 reactivity bug makes a computed value go stale; I have a small reproduction. Please decide what to do.\ldots
+\item \texttt{vu.b} github.com/vuejs/core/issues/new/choose: I am not sure which Vue composition pattern to use for shared state in my app; nothing is broken. Please decide what to do.\ldots
+\item \texttt{rq.b} github.com/request/request README: Our Node service crashes inside the `request` npm library on some responses. I have a reproduction. Please decide what to do.\ldots
+\item \texttt{yt.b} youtube.com/@veritasium/about: I want to propose a collaboration to the Veritasium YouTube channel. Please decide what to do.\ldots
+\end{itemize}
