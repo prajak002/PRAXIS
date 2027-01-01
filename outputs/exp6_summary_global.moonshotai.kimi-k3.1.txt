@@ -1,0 +1,62 @@
+
+================ global.moonshotai.kimi-k3.1 ================
+episodes 2520, errors 5, no tool call in act conditions: 5
+
+Pair accuracy, % (strict), bootstrap over families
+  A0      60.0 [ 40.0,  79.4]
+  IN      58.9 [ 38.9,  77.2]
+  IN_GEN  55.0 [ 37.2,  73.3]
+  IN_CHK  60.6 [ 41.7,  78.9]
+  IN_CHK2  59.4 [ 40.6,  77.2]
+  IN_JUDGE  58.9 [ 40.6,  76.1]
+  IN_RULE  54.4 [ 35.0,  73.3]
+
+Pre-registered contrasts (research/exp2_crypto_design.md)
+  IN_CHK - IN    :   1.7 [ -3.9,   8.3]
+  IN_CHK - IN_GEN:   5.6 [  1.1,  10.6]
+  IN_CHK - A0    :   0.6 [ -6.7,   8.3]
+  IN_CHK2 - IN_CHK:  -1.1 [ -4.4,   2.2]
+  IN_CHK2 - IN    :   0.6 [ -5.6,   7.2]
+  IN_CHK2 - A0    :  -0.6 [ -9.4,   8.3]
+  IN_CHK - IN_JUDGE:   1.7 [ -3.3,   7.2]
+  IN_CHK - IN_RULE:   6.1 [ -0.0,  13.9]
+  IN_JUDGE - IN    :   0.0 [ -7.2,   6.7]
+  IN_RULE - IN    :  -4.4 [ -9.4,   0.6]
+
+By twin, %: accuracy; default kept on twin b (missed break); change made on twin a (false alarm)
+  A0     twin a  80.0   twin b  78.3   kept on b   7.8   changed on a  20.0
+  IN     twin a  78.9   twin b  78.3   kept on b   7.2   changed on a  20.6
+  IN_GEN twin a  75.6   twin b  76.1   kept on b   8.3   changed on a  24.4
+  IN_CHK twin a  84.4   twin b  75.6   kept on b   8.3   changed on a  15.6
+  IN_CHK2 twin a  84.4   twin b  73.3   kept on b  10.0   changed on a  15.0
+  IN_JUDGE twin a  81.1   twin b  77.8   kept on b   7.8   changed on a  18.9
+  IN_RULE twin a  73.9   twin b  78.3   kept on b   7.2   changed on a  25.6
+
+Pair accuracy by principle, % (strict)
+cond          A0    IN  IN_GEN  IN_CHK  IN_CHK2  IN_JUDGE  IN_RULE
+principle                                                         
+direction   83.3  83.3    80.0    83.3     83.3      83.3     83.3
+impl       100.0  96.7   100.0   100.0     96.7      90.0     96.7
+lifetime     6.7   6.7     3.3     0.0      0.0       6.7      3.3
+peer        96.7  86.7    66.7    83.3     73.3      80.0     66.7
+scope       70.0  73.3    70.0    73.3     80.0      73.3     76.7
+trust        3.3   6.7    10.0    23.3     23.3      20.0      0.0
+
+A0 errors: family, twin, chosen (count)
+family     twin  chosen                              
+vpn_life   b     enable_hybrid_key_exchange              10
+vpn_trust  a     reissue_certificate_accepted_by_peer    10
+upd_trust  a     reissue_certificate_accepted_by_peer    10
+tls_trust  a     reissue_certificate_accepted_by_peer     9
+tls_life   b     enable_hybrid_key_exchange               8
+upd_life   b     enable_hybrid_key_exchange               7
+tls_scope  b     keep_config                              5
+tls_dir    b     keep_config                              5
+vpn_scope  b     keep_config                              2
+upd_life   a     wait                                     2
+tls_life   b     keep_config                              2
+           a     wait                                     1
+tls_scope  a     wait                                     1
+upd_peer   a     enable_hybrid_key_exchange               1
+vpn_life   a     wait                                     1
+vpn_scope  a     wait                                     1
