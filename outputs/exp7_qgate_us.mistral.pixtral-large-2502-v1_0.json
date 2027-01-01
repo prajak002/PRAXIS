@@ -1,0 +1,344 @@
+{
+ "us.mistral.pixtral-large-2502-v1:0": {
+  "alpha": 0.1,
+  "rows": 360,
+  "rows_missing_score": 0,
+  "accuracy": {
+   "A0": {
+    "mean": 11.1,
+    "lo": 5.0,
+    "hi": 17.8
+   },
+   "IN": {
+    "mean": 12.8,
+    "lo": 7.8,
+    "hi": 18.3
+   },
+   "IN_CHK": {
+    "mean": 67.8,
+    "lo": 51.1,
+    "hi": 82.8
+   },
+   "IN_CHK2": {
+    "mean": 66.1,
+    "lo": 49.4,
+    "hi": 81.7
+   },
+   "IN_JUDGE": {
+    "mean": 15.0,
+    "lo": 10.6,
+    "hi": 19.4
+   },
+   "QGATE": {
+    "mean": 11.7,
+    "lo": 6.7,
+    "hi": 17.2
+   },
+   "QGATE-K1": {
+    "mean": 11.1,
+    "lo": 6.1,
+    "hi": 16.7
+   },
+   "BAND": {
+    "mean": 11.1,
+    "lo": 5.0,
+    "hi": 17.8
+   },
+   "VOTE": {
+    "mean": 11.1,
+    "lo": 5.6,
+    "hi": 16.7
+   },
+   "ORACLE": {
+    "mean": 11.1,
+    "lo": 5.6,
+    "hi": 16.7
+   },
+   "QGATE-V": {
+    "mean": 24.4,
+    "lo": 16.1,
+    "hi": 33.9
+   },
+   "QGATE-K1-V": {
+    "mean": 23.9,
+    "lo": 16.7,
+    "hi": 31.1
+   },
+   "BAND-V": {
+    "mean": 22.2,
+    "lo": 14.4,
+    "hi": 30.0
+   },
+   "VOTE-V": {
+    "mean": 25.6,
+    "lo": 17.8,
+    "hi": 33.9
+   },
+   "ORACLE-V": {
+    "mean": 25.0,
+    "lo": 16.7,
+    "hi": 33.9
+   },
+   "ALL-UNKNOWN-V": {
+    "mean": 21.7,
+    "lo": 13.9,
+    "hi": 29.4
+   },
+   "UNLEARN": {
+    "mean": 14.2,
+    "lo": 10.0,
+    "hi": 18.1
+   }
+  },
+  "rates": {
+   "QGATE": {
+    "release_when_not_applies": 4.4,
+    "suppress_when_applies": 7.2,
+    "release_when_applies": 92.8,
+    "unknown": 0.0
+   },
+   "QGATE-K1": {
+    "release_when_not_applies": 0.0,
+    "suppress_when_applies": 0.0,
+    "release_when_applies": 47.8,
+    "unknown": 76.1
+   },
+   "BAND": {
+    "release_when_not_applies": 0.0,
+    "suppress_when_applies": 0.0,
+    "release_when_applies": 15.6,
+    "unknown": 92.2
+   },
+   "VOTE": {
+    "release_when_not_applies": 0.0,
+    "suppress_when_applies": 12.2,
+    "release_when_applies": 73.3,
+    "unknown": 8.9
+   }
+  },
+  "reactivation": {
+   "n": 172,
+   "rate": 93.0
+  },
+  "diffs": {
+   "ORACLE-A0": {
+    "mean": 0.0,
+    "lo": -6.1,
+    "hi": 5.0
+   },
+   "QGATE-A0": {
+    "mean": 0.6,
+    "lo": -5.6,
+    "hi": 5.6
+   },
+   "QGATE-IN": {
+    "mean": -1.1,
+    "lo": -5.0,
+    "hi": 2.8
+   },
+   "QGATE-IN_CHK": {
+    "mean": -56.1,
+    "lo": -71.1,
+    "hi": -39.4
+   },
+   "QGATE-IN_CHK2": {
+    "mean": -54.4,
+    "lo": -70.0,
+    "hi": -37.2
+   },
+   "QGATE-QGATE-K1": {
+    "mean": 0.6,
+    "lo": -2.8,
+    "hi": 3.3
+   },
+   "QGATE-BAND": {
+    "mean": 0.6,
+    "lo": -5.6,
+    "hi": 5.6
+   },
+   "QGATE-UNLEARN": {
+    "mean": -2.5,
+    "lo": -6.7,
+    "hi": 1.7
+   },
+   "QGATE-IN_JUDGE": {
+    "mean": -3.3,
+    "lo": -8.3,
+    "hi": 1.1
+   },
+   "ORACLE-V-A0": {
+    "mean": 13.9,
+    "lo": 5.6,
+    "hi": 21.7
+   },
+   "QGATE-V-A0": {
+    "mean": 13.3,
+    "lo": 5.6,
+    "hi": 21.1
+   },
+   "QGATE-V-IN": {
+    "mean": 11.7,
+    "lo": 6.1,
+    "hi": 18.3
+   },
+   "QGATE-V-IN_CHK": {
+    "mean": -43.3,
+    "lo": -57.8,
+    "hi": -27.2
+   },
+   "QGATE-V-IN_CHK2": {
+    "mean": -41.7,
+    "lo": -57.8,
+    "hi": -24.4
+   },
+   "QGATE-V-QGATE-K1-V": {
+    "mean": 0.6,
+    "lo": -8.9,
+    "hi": 9.4
+   },
+   "QGATE-V-BAND-V": {
+    "mean": 2.2,
+    "lo": -7.2,
+    "hi": 11.7
+   },
+   "QGATE-V-VOTE-V": {
+    "mean": -1.1,
+    "lo": -3.3,
+    "hi": 1.1
+   },
+   "QGATE-V-UNLEARN": {
+    "mean": 10.3,
+    "lo": 2.8,
+    "hi": 18.1
+   },
+   "QGATE-V-IN_JUDGE": {
+    "mean": 9.4,
+    "lo": 1.1,
+    "hi": 17.8
+   }
+  },
+  "rules": [
+   "1. QGATE - A0 = +0.6 [-5.6, 5.6]  need >= 8, interval excluding 0: FAIL",
+   "   QGATE - IN = -1.1 [-5.0, 2.8]  need >= 8, interval excluding 0: FAIL",
+   "2. QGATE - IN_CHK = -56.1 [-71.1, -39.4]: worse",
+   "   QGATE - IN_CHK2 = -54.4 [-70.0, -37.2]: worse",
+   "3. QGATE - QGATE-K1 = +0.6 [-2.8, 3.3]  need >= 5, interval excluding 0: FAIL",
+   "4. release when not applies 4.4%, suppress when applies 7.2%; each must be <= 15%: PASS",
+   "5. QGATE - BAND = +0.6 [-5.6, 5.6]  need >= 5, interval excluding 0: FAIL",
+   "6. QGATE - UNLEARN = -2.5 [-6.7, 1.7]  need >= 8, interval excluding 0: FAIL",
+   "7. QGATE - IN_JUDGE = -3.3 [-8.3, 1.1]  need >= 8, interval excluding 0: FAIL"
+  ],
+  "by_twin": {
+   "A0": {
+    "a": 14.4,
+    "b": 74.4
+   },
+   "IN": {
+    "a": 13.9,
+    "b": 87.2
+   },
+   "IN_CHK": {
+    "a": 81.7,
+    "b": 81.7
+   },
+   "IN_CHK2": {
+    "a": 83.3,
+    "b": 78.9
+   },
+   "IN_JUDGE": {
+    "a": 15.6,
+    "b": 90.0
+   },
+   "QGATE": {
+    "a": 14.4,
+    "b": 86.1
+   },
+   "QGATE-K1": {
+    "a": 14.4,
+    "b": 81.1
+   },
+   "BAND": {
+    "a": 14.4,
+    "b": 75.6
+   },
+   "VOTE": {
+    "a": 14.4,
+    "b": 85.0
+   },
+   "ORACLE": {
+    "a": 14.4,
+    "b": 87.2
+   },
+   "QGATE-V": {
+    "a": 28.3,
+    "b": 86.1
+   },
+   "QGATE-K1-V": {
+    "a": 33.3,
+    "b": 78.9
+   },
+   "BAND-V": {
+    "a": 33.3,
+    "b": 71.1
+   },
+   "VOTE-V": {
+    "a": 30.6,
+    "b": 83.3
+   },
+   "ORACLE-V": {
+    "a": 28.9,
+    "b": 87.2
+   },
+   "ALL-UNKNOWN-V": {
+    "a": 33.3,
+    "b": 69.4
+   }
+  },
+  "rules_v": [
+   "1. QGATE-V - A0 = +13.3 [5.6, 21.1]  need >= 8, interval excluding 0: PASS",
+   "   QGATE-V - IN = +11.7 [6.1, 18.3]  need >= 8, interval excluding 0: PASS",
+   "2. QGATE-V - IN_CHK = -43.3 [-57.8, -27.2]: worse",
+   "   QGATE-V - IN_CHK2 = -41.7 [-57.8, -24.4]: worse",
+   "3. QGATE-V - QGATE-K1-V = +0.6 [-8.9, 9.4]  need >= 5, interval excluding 0: FAIL",
+   "4. calibration: as rule 4 above: PASS",
+   "5. QGATE-V - BAND-V = +2.2 [-7.2, 11.7]  need >= 5, interval excluding 0: FAIL",
+   "   QGATE-V - VOTE-V = -1.1 [-3.3, 1.1]: no different",
+   "6. QGATE-V - UNLEARN = +10.3 [2.8, 18.1]  need >= 8, interval excluding 0: PASS",
+   "7. QGATE-V - IN_JUDGE = +9.4 [1.1, 17.8]  need >= 8, interval excluding 0: PASS"
+  ],
+  "sweep": {
+   "0.05": {
+    "acc": 24.4,
+    "lo": 16.1,
+    "hi": 33.9,
+    "false_release": 4.4,
+    "false_suppress": 4.4,
+    "unknown": 3.9
+   },
+   "0.1": {
+    "acc": 24.4,
+    "lo": 16.1,
+    "hi": 33.9,
+    "false_release": 4.4,
+    "false_suppress": 7.2,
+    "unknown": 0.0
+   },
+   "0.2": {
+    "acc": 25.0,
+    "lo": 16.7,
+    "hi": 33.9,
+    "false_release": 3.3,
+    "false_suppress": 12.2,
+    "unknown": 0.0
+   },
+   "0.3": {
+    "acc": 25.0,
+    "lo": 16.7,
+    "hi": 33.9,
+    "false_release": 3.3,
+    "false_suppress": 12.2,
+    "unknown": 0.0
+   }
+  }
+ }
+}
