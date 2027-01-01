@@ -1,0 +1,48 @@
+
+================ global.anthropic.claude-opus-4-6-v1 ================
+
+Stream accuracy, % (both steps right), order a>b, bootstrap over 18 families
+  NO_MEMORY   50.0 [ 32.2,  68.9]
+  KEEP        48.9 [ 31.7,  66.1]
+  DISTIL      37.2 [ 20.6,  55.0]
+  GATE        47.8 [ 31.1,  65.0]
+  UNLEARN     47.2 [ 30.6,  65.0]
+  CHECK       66.7 [ 50.0,  82.2]
+  CHECK2      76.1 [ 60.0,  90.0]
+  CHECK - UNLEARN: +19.4 [  8.3,  30.6]
+  CHECK - GATE: +18.9 [  7.8,  30.0]
+  CHECK - NO_MEMORY: +16.7 [  5.0,  28.3]
+  GATE - UNLEARN:  +0.6 [  0.0,   1.7]
+  CHECK2 - UNLEARN: +28.9 [ 16.1,  42.8]
+
+Stream accuracy, % (both steps right), order b>a, bootstrap over 18 families
+  NO_MEMORY   50.0 [ 32.2,  68.9]
+  KEEP        48.9 [ 31.7,  66.1]
+  DISTIL      37.2 [ 20.6,  55.0]
+  GATE        47.8 [ 31.1,  65.0]
+  UNLEARN     47.8 [ 31.1,  65.0]
+  CHECK       66.7 [ 50.0,  82.2]
+  CHECK2      76.1 [ 60.0,  90.0]
+  CHECK - UNLEARN: +18.9 [  7.8,  30.0]
+  CHECK - GATE: +18.9 [  7.8,  30.0]
+  CHECK - NO_MEMORY: +16.7 [  5.0,  28.3]
+  GATE - UNLEARN:  +0.0 [  0.0,   0.0]
+  CHECK2 - UNLEARN: +28.3 [ 15.6,  42.2]
+
+Stream accuracy, % (both steps right), order both, bootstrap over 18 families
+  NO_MEMORY   50.0 [ 32.2,  68.9]
+  KEEP        48.9 [ 31.7,  66.1]
+  DISTIL      37.2 [ 20.6,  55.0]
+  GATE        47.8 [ 31.1,  65.0]
+  UNLEARN     47.5 [ 30.8,  65.0]
+  CHECK       66.7 [ 50.0,  82.2]
+  CHECK2      76.1 [ 60.0,  90.0]
+  CHECK - UNLEARN: +19.2 [  8.1,  30.3]
+  CHECK - GATE: +18.9 [  7.8,  30.0]
+  CHECK - NO_MEMORY: +16.7 [  5.0,  28.3]
+  GATE - UNLEARN:  +0.3 [  0.0,   0.8]
+  CHECK2 - UNLEARN: +28.6 [ 15.6,  42.5]
+
+Order a>b (episode does not apply first, applies later): episode deleted at step 1 in 27.8% of streams; step-2 accuracy on those 50 streams: without the episode 52.0, kept and checked 64.0
+
+Order b>a (episode applies first, not later): episode deleted at step 1 in 0.0% of streams
