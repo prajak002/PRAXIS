@@ -1,0 +1,1093 @@
+{
+ "5d": {
+  "qwen2.5-32b-awq|NOPROBE": {
+   "llm": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "reader+rule": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "reader+dam4": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "rule-llm": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "no lifetime": {
+    "llm": 0.0,
+    "reader+rule": 0.0
+   }
+  },
+  "qwen2.5-32b-awq|PLAIN": {
+   "llm": {
+    "mean": 24.1,
+    "lo": 10.2,
+    "hi": 40.7
+   },
+   "reader+rule": {
+    "mean": 37.0,
+    "lo": 18.5,
+    "hi": 56.5
+   },
+   "reader+dam4": {
+    "mean": 14.8,
+    "lo": 5.6,
+    "hi": 25.9
+   },
+   "rule-llm": {
+    "mean": 13.0,
+    "lo": 5.6,
+    "hi": 23.1
+   },
+   "no lifetime": {
+    "llm": 28.9,
+    "reader+rule": 44.4
+   }
+  },
+  "qwen2.5-32b-awq|SIGNAL": {
+   "llm": {
+    "mean": 72.2,
+    "lo": 54.6,
+    "hi": 88.0
+   },
+   "reader+rule": {
+    "mean": 75.9,
+    "lo": 59.3,
+    "hi": 90.7
+   },
+   "reader+dam4": {
+    "mean": 20.4,
+    "lo": 9.3,
+    "hi": 33.3
+   },
+   "rule-llm": {
+    "mean": 3.7,
+    "lo": 0.0,
+    "hi": 8.3
+   },
+   "no lifetime": {
+    "llm": 86.7,
+    "reader+rule": 88.9
+   }
+  },
+  "qwen2.5-32b-awq|WARRANT": {
+   "llm": {
+    "mean": 66.7,
+    "lo": 49.1,
+    "hi": 83.3
+   },
+   "reader+rule": {
+    "mean": 75.0,
+    "lo": 55.6,
+    "hi": 91.7
+   },
+   "reader+dam4": {
+    "mean": 37.0,
+    "lo": 18.5,
+    "hi": 56.5
+   },
+   "rule-llm": {
+    "mean": 8.3,
+    "lo": 0.0,
+    "hi": 18.5
+   },
+   "no lifetime": {
+    "llm": 80.0,
+    "reader+rule": 90.0
+   }
+  },
+  "qwen2.5-32b-awq|SIGNAL_N20": {
+   "llm": {
+    "mean": 68.5,
+    "lo": 51.9,
+    "hi": 83.3
+   },
+   "reader+rule": {
+    "mean": 72.2,
+    "lo": 56.5,
+    "hi": 86.1
+   },
+   "reader+dam4": {
+    "mean": 18.5,
+    "lo": 8.3,
+    "hi": 29.6
+   },
+   "rule-llm": {
+    "mean": 3.7,
+    "lo": 0.0,
+    "hi": 8.3
+   },
+   "no lifetime": {
+    "llm": 82.2,
+    "reader+rule": 84.4
+   }
+  },
+  "qwen2.5-32b-awq|SIGNAL_N40": {
+   "llm": {
+    "mean": 63.9,
+    "lo": 49.1,
+    "hi": 77.8
+   },
+   "reader+rule": {
+    "mean": 67.6,
+    "lo": 52.8,
+    "hi": 80.6
+   },
+   "reader+dam4": {
+    "mean": 16.7,
+    "lo": 7.4,
+    "hi": 26.9
+   },
+   "rule-llm": {
+    "mean": 3.7,
+    "lo": 0.0,
+    "hi": 8.3
+   },
+   "no lifetime": {
+    "llm": 76.7,
+    "reader+rule": 78.9
+   }
+  },
+  "qwen2.5-32b-awq|WARRANT_N20": {
+   "llm": {
+    "mean": 63.0,
+    "lo": 46.3,
+    "hi": 78.7
+   },
+   "reader+rule": {
+    "mean": 70.4,
+    "lo": 52.8,
+    "hi": 85.2
+   },
+   "reader+dam4": {
+    "mean": 33.3,
+    "lo": 18.5,
+    "hi": 49.1
+   },
+   "rule-llm": {
+    "mean": 7.4,
+    "lo": 0.0,
+    "hi": 15.7
+   },
+   "no lifetime": {
+    "llm": 75.6,
+    "reader+rule": 84.4
+   }
+  },
+  "qwen2.5-32b-awq|WARRANT_N40": {
+   "llm": {
+    "mean": 61.1,
+    "lo": 45.4,
+    "hi": 75.9
+   },
+   "reader+rule": {
+    "mean": 68.5,
+    "lo": 51.9,
+    "hi": 83.3
+   },
+   "reader+dam4": {
+    "mean": 28.7,
+    "lo": 15.7,
+    "hi": 42.6
+   },
+   "rule-llm": {
+    "mean": 7.4,
+    "lo": 0.0,
+    "hi": 15.7
+   },
+   "no lifetime": {
+    "llm": 73.3,
+    "reader+rule": 82.2
+   }
+  },
+  "qwen2.5-7b|NOPROBE": {
+   "llm": {
+    "mean": 0.9,
+    "lo": 0.0,
+    "hi": 2.8
+   },
+   "reader+rule": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "reader+dam4": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "rule-llm": {
+    "mean": -0.9,
+    "lo": -2.8,
+    "hi": 0.0
+   },
+   "no lifetime": {
+    "llm": 1.1,
+    "reader+rule": 0.0
+   }
+  },
+  "qwen2.5-7b|PLAIN": {
+   "llm": {
+    "mean": 1.9,
+    "lo": 0.0,
+    "hi": 4.6
+   },
+   "reader+rule": {
+    "mean": 34.3,
+    "lo": 20.4,
+    "hi": 50.0
+   },
+   "reader+dam4": {
+    "mean": 4.6,
+    "lo": 1.9,
+    "hi": 8.3
+   },
+   "rule-llm": {
+    "mean": 32.4,
+    "lo": 18.5,
+    "hi": 49.1
+   },
+   "no lifetime": {
+    "llm": 2.2,
+    "reader+rule": 41.1
+   }
+  },
+  "qwen2.5-7b|SIGNAL": {
+   "llm": {
+    "mean": 21.3,
+    "lo": 8.3,
+    "hi": 37.0
+   },
+   "reader+rule": {
+    "mean": 64.8,
+    "lo": 46.3,
+    "hi": 82.4
+   },
+   "reader+dam4": {
+    "mean": 19.4,
+    "lo": 5.6,
+    "hi": 37.0
+   },
+   "rule-llm": {
+    "mean": 43.5,
+    "lo": 26.9,
+    "hi": 61.1
+   },
+   "no lifetime": {
+    "llm": 25.6,
+    "reader+rule": 77.8
+   }
+  },
+  "qwen2.5-7b|WARRANT": {
+   "llm": {
+    "mean": 15.7,
+    "lo": 3.7,
+    "hi": 30.6
+   },
+   "reader+rule": {
+    "mean": 70.4,
+    "lo": 51.9,
+    "hi": 88.0
+   },
+   "reader+dam4": {
+    "mean": 25.9,
+    "lo": 10.2,
+    "hi": 44.4
+   },
+   "rule-llm": {
+    "mean": 54.6,
+    "lo": 36.1,
+    "hi": 71.3
+   },
+   "no lifetime": {
+    "llm": 18.9,
+    "reader+rule": 84.4
+   }
+  }
+ },
+ "5e": {
+  "memoryless": {
+   "params": [],
+   "accuracy": {
+    "mean": 80.0,
+    "lo": 75.8,
+    "hi": 83.5,
+    "se": 0.1
+   },
+   "state changes per true flip": 11.2
+  },
+  "hmm": {
+   "params": [],
+   "accuracy": {
+    "mean": 90.7,
+    "lo": 85.5,
+    "hi": 95.0,
+    "se": 0.13
+   },
+   "state changes per true flip": 2.31
+  },
+  "average": {
+   "params": [
+    0.2
+   ],
+   "accuracy": {
+    "mean": 90.4,
+    "lo": 85.0,
+    "hi": 95.0,
+    "se": 0.13
+   },
+   "state changes per true flip": 2.54
+  },
+  "average+hysteresis": {
+   "params": [
+    0.3,
+    0.1
+   ],
+   "accuracy": {
+    "mean": 90.2,
+    "lo": 85.0,
+    "hi": 94.5,
+    "se": 0.13
+   },
+   "state changes per true flip": 2.77
+  },
+  "double well": {
+   "params": [
+    1.0,
+    4
+   ],
+   "accuracy": {
+    "mean": 89.9,
+    "lo": 84.7,
+    "hi": 94.5,
+    "se": 0.13
+   },
+   "state changes per true flip": 3.14
+  },
+  "diff double well-memoryless": {
+   "mean": 9.96,
+   "se": 0.11
+  },
+  "diff double well-average+hysteresis": {
+   "mean": -0.27,
+   "se": 0.06
+  },
+  "diff double well-hmm": {
+   "mean": -0.77,
+   "se": 0.07
+  }
+ },
+ "5f": {
+  "dam4|fixed|30": {
+   "pair": {
+    "mean": 0.2,
+    "lo": 0.0,
+    "hi": 0.5
+   },
+   "false_alarm": {
+    "mean": 45.2,
+    "lo": 13.2,
+    "hi": 90.6
+   },
+   "missed_break": {
+    "mean": 49.2,
+    "lo": 5.2,
+    "hi": 84.3
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-bm|fixed|30": {
+   "pair": {
+    "mean": 51.2,
+    "lo": 6.4,
+    "hi": 64.6
+   },
+   "false_alarm": {
+    "mean": 28.4,
+    "lo": 9.5,
+    "hi": 91.2
+   },
+   "missed_break": {
+    "mean": 21.4,
+    "lo": 2.6,
+    "hi": 27.2
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-rbm|fixed|30": {
+   "pair": {
+    "mean": 36.9,
+    "lo": 0.6,
+    "hi": 63.7
+   },
+   "false_alarm": {
+    "mean": 40.8,
+    "lo": 10.5,
+    "hi": 95.4
+   },
+   "missed_break": {
+    "mean": 30.4,
+    "lo": 2.3,
+    "hi": 70.5
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|fixed|30": {
+   "pair": {
+    "mean": 19.5,
+    "lo": 0.1,
+    "hi": 59.9
+   },
+   "false_alarm": {
+    "mean": 65.2,
+    "lo": 15.5,
+    "hi": 99.0
+   },
+   "missed_break": {
+    "mean": 12.7,
+    "lo": 0.6,
+    "hi": 26.0
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|energy|30": {
+   "pair": {
+    "mean": 29.0,
+    "lo": 1.6,
+    "hi": 64.5
+   },
+   "false_alarm": {
+    "mean": 43.9,
+    "lo": 8.0,
+    "hi": 96.8
+   },
+   "missed_break": {
+    "mean": 20.7,
+    "lo": 2.6,
+    "hi": 39.1
+   },
+   "probes": {
+    "mean": 1.6,
+    "lo": 1.1,
+    "hi": 2.8
+   }
+  },
+  "dam4|fixed|100": {
+   "pair": {
+    "mean": 9.3,
+    "lo": 0.4,
+    "hi": 23.2
+   },
+   "false_alarm": {
+    "mean": 34.9,
+    "lo": 17.6,
+    "hi": 48.2
+   },
+   "missed_break": {
+    "mean": 44.0,
+    "lo": 13.9,
+    "hi": 74.8
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-bm|fixed|100": {
+   "pair": {
+    "mean": 62.7,
+    "lo": 57.7,
+    "hi": 64.9
+   },
+   "false_alarm": {
+    "mean": 13.7,
+    "lo": 9.3,
+    "hi": 24.2
+   },
+   "missed_break": {
+    "mean": 24.3,
+    "lo": 18.2,
+    "hi": 27.2
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-rbm|fixed|100": {
+   "pair": {
+    "mean": 49.5,
+    "lo": 24.8,
+    "hi": 63.6
+   },
+   "false_alarm": {
+    "mean": 32.2,
+    "lo": 11.9,
+    "hi": 67.6
+   },
+   "missed_break": {
+    "mean": 19.3,
+    "lo": 8.1,
+    "hi": 26.2
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|fixed|100": {
+   "pair": {
+    "mean": 19.9,
+    "lo": 0.9,
+    "hi": 47.1
+   },
+   "false_alarm": {
+    "mean": 48.4,
+    "lo": 6.6,
+    "hi": 98.8
+   },
+   "missed_break": {
+    "mean": 20.8,
+    "lo": 0.6,
+    "hi": 58.6
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|energy|100": {
+   "pair": {
+    "mean": 26.2,
+    "lo": 0.0,
+    "hi": 46.9
+   },
+   "false_alarm": {
+    "mean": 50.5,
+    "lo": 8.7,
+    "hi": 99.9
+   },
+   "missed_break": {
+    "mean": 19.8,
+    "lo": 0.1,
+    "hi": 51.9
+   },
+   "probes": {
+    "mean": 2.5,
+    "lo": 1.4,
+    "hi": 3.0
+   }
+  },
+  "dam4|fixed|300": {
+   "pair": {
+    "mean": 18.8,
+    "lo": 3.1,
+    "hi": 39.9
+   },
+   "false_alarm": {
+    "mean": 44.3,
+    "lo": 22.4,
+    "hi": 75.8
+   },
+   "missed_break": {
+    "mean": 24.4,
+    "lo": 11.2,
+    "hi": 32.6
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-bm|fixed|300": {
+   "pair": {
+    "mean": 49.6,
+    "lo": 5.7,
+    "hi": 64.9
+   },
+   "false_alarm": {
+    "mean": 32.9,
+    "lo": 9.5,
+    "hi": 92.5
+   },
+   "missed_break": {
+    "mean": 18.1,
+    "lo": 1.8,
+    "hi": 26.4
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-rbm|fixed|300": {
+   "pair": {
+    "mean": 37.7,
+    "lo": 0.1,
+    "hi": 63.9
+   },
+   "false_alarm": {
+    "mean": 48.3,
+    "lo": 11.7,
+    "hi": 99.9
+   },
+   "missed_break": {
+    "mean": 14.3,
+    "lo": 0.0,
+    "hi": 26.3
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|fixed|300": {
+   "pair": {
+    "mean": 43.2,
+    "lo": 11.0,
+    "hi": 63.5
+   },
+   "false_alarm": {
+    "mean": 41.8,
+    "lo": 12.2,
+    "hi": 85.8
+   },
+   "missed_break": {
+    "mean": 15.3,
+    "lo": 3.7,
+    "hi": 25.9
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|energy|300": {
+   "pair": {
+    "mean": 41.4,
+    "lo": 7.3,
+    "hi": 63.7
+   },
+   "false_alarm": {
+    "mean": 43.3,
+    "lo": 11.6,
+    "hi": 89.0
+   },
+   "missed_break": {
+    "mean": 15.2,
+    "lo": 2.5,
+    "hi": 26.3
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 1.2,
+    "hi": 3.0
+   }
+  },
+  "dam4|fixed|1000": {
+   "pair": {
+    "mean": 19.4,
+    "lo": 13.0,
+    "hi": 28.0
+   },
+   "false_alarm": {
+    "mean": 72.5,
+    "lo": 62.3,
+    "hi": 80.0
+   },
+   "missed_break": {
+    "mean": 6.9,
+    "lo": 4.9,
+    "hi": 9.0
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-bm|fixed|1000": {
+   "pair": {
+    "mean": 54.3,
+    "lo": 44.6,
+    "hi": 59.8
+   },
+   "false_alarm": {
+    "mean": 28.2,
+    "lo": 19.0,
+    "hi": 40.8
+   },
+   "missed_break": {
+    "mean": 18.0,
+    "lo": 15.0,
+    "hi": 21.9
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-rbm|fixed|1000": {
+   "pair": {
+    "mean": 57.4,
+    "lo": 49.4,
+    "hi": 61.1
+   },
+   "false_alarm": {
+    "mean": 24.4,
+    "lo": 17.0,
+    "hi": 35.5
+   },
+   "missed_break": {
+    "mean": 18.5,
+    "lo": 14.8,
+    "hi": 22.9
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|fixed|1000": {
+   "pair": {
+    "mean": 36.2,
+    "lo": 7.3,
+    "hi": 58.8
+   },
+   "false_alarm": {
+    "mean": 52.7,
+    "lo": 22.1,
+    "hi": 91.1
+   },
+   "missed_break": {
+    "mean": 11.7,
+    "lo": 2.3,
+    "hi": 19.8
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|energy|1000": {
+   "pair": {
+    "mean": 39.7,
+    "lo": 12.1,
+    "hi": 58.1
+   },
+   "false_alarm": {
+    "mean": 48.2,
+    "lo": 24.8,
+    "hi": 85.0
+   },
+   "missed_break": {
+    "mean": 13.1,
+    "lo": 4.4,
+    "hi": 19.5
+   },
+   "probes": {
+    "mean": 2.2,
+    "lo": 2.2,
+    "hi": 2.2
+   }
+  },
+  "dam4|fixed|3000": {
+   "pair": {
+    "mean": 26.3,
+    "lo": 20.6,
+    "hi": 36.9
+   },
+   "false_alarm": {
+    "mean": 64.3,
+    "lo": 50.5,
+    "hi": 70.8
+   },
+   "missed_break": {
+    "mean": 9.9,
+    "lo": 8.3,
+    "hi": 13.7
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-bm|fixed|3000": {
+   "pair": {
+    "mean": 55.6,
+    "lo": 45.4,
+    "hi": 63.8
+   },
+   "false_alarm": {
+    "mean": 25.0,
+    "lo": 11.6,
+    "hi": 38.0
+   },
+   "missed_break": {
+    "mean": 19.9,
+    "lo": 14.9,
+    "hi": 24.8
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-rbm|fixed|3000": {
+   "pair": {
+    "mean": 61.6,
+    "lo": 60.1,
+    "hi": 64.7
+   },
+   "false_alarm": {
+    "mean": 16.5,
+    "lo": 9.8,
+    "hi": 21.7
+   },
+   "missed_break": {
+    "mean": 22.5,
+    "lo": 18.7,
+    "hi": 25.7
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|fixed|3000": {
+   "pair": {
+    "mean": 56.6,
+    "lo": 43.2,
+    "hi": 64.0
+   },
+   "false_alarm": {
+    "mean": 23.0,
+    "lo": 9.6,
+    "hi": 42.3
+   },
+   "missed_break": {
+    "mean": 20.4,
+    "lo": 13.0,
+    "hi": 27.1
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "kg-dam4|energy|3000": {
+   "pair": {
+    "mean": 53.8,
+    "lo": 31.3,
+    "hi": 64.0
+   },
+   "false_alarm": {
+    "mean": 26.4,
+    "lo": 9.6,
+    "hi": 58.6
+   },
+   "missed_break": {
+    "mean": 20.2,
+    "lo": 10.0,
+    "hi": 27.1
+   },
+   "probes": {
+    "mean": 1.5,
+    "lo": 1.1,
+    "hi": 2.0
+   }
+  },
+  "diff kg-dam4-dam4": {
+   "mean": 16.8,
+   "lo": -9.9,
+   "hi": 37.6
+  },
+  "diff kg-dam4-kg-bm": {
+   "mean": -18.2,
+   "lo": -50.9,
+   "hi": 13.3
+  },
+  "diff kg-dam4-kg-rbm": {
+   "mean": -21.3,
+   "lo": -51.8,
+   "hi": 3.8
+  },
+  "rule_keep": {
+   "pair": {
+    "mean": 57.9,
+    "lo": 57.0,
+    "hi": 58.9
+   },
+   "false_alarm": {
+    "mean": 24.8,
+    "lo": 23.8,
+    "hi": 25.4
+   },
+   "missed_break": {
+    "mean": 17.6,
+    "lo": 16.8,
+    "hi": 18.8
+   },
+   "probes": {
+    "mean": 2.1,
+    "lo": 2.1,
+    "hi": 2.2
+   }
+  },
+  "zero-shot dam4": {
+   "held-out": {
+    "mean": 0.2,
+    "lo": 0.0,
+    "hi": 0.8
+   },
+   "seen": {
+    "mean": 21.4,
+    "lo": 6.9,
+    "hi": 39.5
+   },
+   "by mechanism": [
+    0.0,
+    0.0,
+    0.8,
+    0.6,
+    0.0,
+    0.0
+   ]
+  },
+  "zero-shot kg-bm": {
+   "held-out": {
+    "mean": 37.8,
+    "lo": 0.4,
+    "hi": 64.5
+   },
+   "seen": {
+    "mean": 43.7,
+    "lo": 12.6,
+    "hi": 66.0
+   },
+   "by mechanism": [
+    57.2,
+    0.0,
+    2.8,
+    60.6,
+    41.4,
+    65.0
+   ]
+  },
+  "zero-shot kg-dam4": {
+   "held-out": {
+    "mean": 36.8,
+    "lo": 6.8,
+    "hi": 58.8
+   },
+   "seen": {
+    "mean": 38.3,
+    "lo": 6.7,
+    "hi": 62.0
+   },
+   "by mechanism": [
+    4.8,
+    59.4,
+    50.0,
+    54.6,
+    21.0,
+    31.2
+   ]
+  }
+ },
+ "5g": {
+  "kg-dam4": {
+   "alone": {
+    "mean": 42.9,
+    "lo": 23.7,
+    "hi": 50.6
+   },
+   "federated": {
+    "mean": 49.0,
+    "lo": 5.8,
+    "hi": 64.4
+   },
+   "pooled": {
+    "mean": 38.5,
+    "lo": 11.0,
+    "hi": 53.2
+   },
+   "federated-alone": {
+    "mean": 6.2,
+    "lo": -18.0,
+    "hi": 17.6
+   },
+   "federated-pooled": {
+    "mean": 10.5,
+    "lo": -7.2,
+    "hi": 28.8
+   }
+  },
+  "dam4": {
+   "alone": {
+    "mean": 14.1,
+    "lo": 10.7,
+    "hi": 17.5
+   },
+   "federated": {
+    "mean": 12.8,
+    "lo": 1.2,
+    "hi": 26.3
+   },
+   "pooled": {
+    "mean": 21.4,
+    "lo": 15.7,
+    "hi": 29.5
+   },
+   "federated-alone": {
+    "mean": -1.3,
+    "lo": -12.1,
+    "hi": 11.5
+   },
+   "federated-pooled": {
+    "mean": -8.5,
+    "lo": -15.4,
+    "hi": 3.7
+   }
+  }
+ }
+}
