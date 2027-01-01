@@ -12,3 +12,9 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+paper/ijcai/*.build.log
+paper/ijcai/*.aux
+paper/ijcai/*.bbl
+paper/ijcai/*.blg
+paper/ijcai/*.log
+paper/ijcai/*.out
