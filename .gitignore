@@ -18,3 +18,6 @@ paper/ijcai/*.bbl
 paper/ijcai/*.blg
 paper/ijcai/*.log
 paper/ijcai/*.out
+
+# public STALE dataset (305 MB, over the GitHub file limit); see data/stale_raw/README.md and bench/prep_stale.py
+data/stale_raw/T1_T2_400_FULL.json
