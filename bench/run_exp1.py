@@ -127,15 +127,19 @@ async def main():
     items = build_items1()
     if a.limit:
         items = items[: a.limit]
-    client = AsyncOpenAI(base_url=a.base_url, api_key="none", timeout=600)
+    if a.base_url == "bedrock":
+        from bedrock_client import BedrockClient
+        client = BedrockClient()
+    else:
+        import os
+        client = AsyncOpenAI(base_url=a.base_url, api_key=os.environ.get("PRAXIS_API_KEY", "none"), timeout=600)
     sem = asyncio.Semaphore(a.concurrency)
     t0 = time.time()
-    rows = await asyncio.gather(*[run_one(client, a.model, it, c, int(s), sem)
-                                  for c in a.conds.split(",") for s in a.seeds.split(",") for it in items])
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    from checkpoint import run_checkpointed
+    jobs = [(dict(cond=c, seed=int(s), item_id=it["item_id"]),
+             (lambda it=it, c=c, s=s: run_one(client, a.model, it, c, int(s), sem)))
+            for c in a.conds.split(",") for s in a.seeds.split(",") for it in items]
+    rows = await run_checkpointed(jobs, a.out)
     print(f"{len(rows)} episodes, {sum(1 for r in rows if 'error' in r)} errors, {time.time() - t0:.0f}s -> {a.out}")
 
 
