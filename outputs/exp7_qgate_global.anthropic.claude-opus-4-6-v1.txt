@@ -1,0 +1,80 @@
+
+================ global.anthropic.claude-opus-4-6-v1 ================
+360 scored situations (0 without a score), alpha = 0.1
+score distribution (share of situations at each value):
+  episode does not apply   0.0:96%  0.1:1%  0.2:1%  0.3:1%  0.4:1%  0.5:1%
+  episode applies          0.0:7%  0.2:2%  0.4:1%  0.8:1%  1.0:88%
+unparsed verdicts: 0 of 1800
+
+Strict pair accuracy, %, bootstrap over 18 families (UNLEARN: two-step streams)
+  A0         50.0 [ 32.2,  68.9]
+  IN         48.9 [ 31.7,  66.1]
+  IN_CHK     66.7 [ 50.0,  82.2]
+  IN_CHK2    76.1 [ 60.0,  90.0]
+  IN_JUDGE   47.8 [ 31.1,  65.0]
+  QGATE      51.1 [ 32.8,  70.6]
+  QGATE-K1   50.0 [ 31.1,  69.4]
+  BAND       50.0 [ 32.2,  68.9]
+  VOTE       51.7 [ 32.8,  71.7]
+  ORACLE     51.1 [ 31.7,  71.7]
+  QGATE-V    60.6 [ 43.3,  77.8]
+  QGATE-K1-V  61.1 [ 43.9,  77.8]
+  BAND-V     62.2 [ 43.9,  79.4]
+  VOTE-V     61.7 [ 44.4,  78.3]
+  ORACLE-V   62.2 [ 45.6,  78.9]
+  ALL-UNKNOWN-V  62.2 [ 43.9,  79.4]
+  UNLEARN    47.5 [ 30.8,  65.0]
+
+Gate outcomes, % of situations
+  QGATE     released though it does not apply   2.8   suppressed though it applies  10.0   released when it applies  90.0   unknown   0.0
+  QGATE-K1  released though it does not apply   2.8   suppressed though it applies   8.9   released when it applies  91.1   unknown   0.0
+  BAND      released though it does not apply   0.0   suppressed though it applies   0.0   released when it applies   0.0   unknown 100.0
+  VOTE      released though it does not apply   0.0   suppressed though it applies  10.6   released when it applies  89.4   unknown   0.6
+Reactivation: episode hidden at step 1 (twin a) in 175 streams, released at step 2 (twin b) in 89.7% of them
+
+Rules (research/exp7_design.md). Room for any gate: ORACLE - A0 = +1.1 [-3.9, 7.8]  -> below 8: rules not testable on this model
+1. QGATE - A0 = +1.1 [-3.9, 7.8]  need >= 8, interval excluding 0: FAIL
+   QGATE - IN = +2.2 [-8.9, 11.7]  need >= 8, interval excluding 0: FAIL
+2. QGATE - IN_CHK = -15.6 [-26.7, -5.0]: worse
+   QGATE - IN_CHK2 = -25.0 [-40.0, -11.1]: worse
+3. QGATE - QGATE-K1 = +1.1 [0.0, 2.8]  need >= 5, interval excluding 0: FAIL
+4. release when not applies 2.8%, suppress when applies 10.0%; each must be <= 15%: PASS
+5. QGATE - BAND = +1.1 [-3.9, 7.8]  need >= 5, interval excluding 0: FAIL
+6. QGATE - UNLEARN = +3.6 [-8.1, 14.2]  need >= 8, interval excluding 0: FAIL
+7. QGATE - IN_JUDGE = +3.3 [-8.3, 13.9]  need >= 8, interval excluding 0: FAIL
+
+Accuracy by twin, % (a: episode does not apply, b: applies)
+  A0             a  71.7   b  73.9
+  IN             a  70.6   b  75.6
+  IN_CHK         a  85.6   b  81.1
+  IN_CHK2        a  95.6   b  80.0
+  IN_JUDGE       a  68.9   b  76.1
+  QGATE          a  71.1   b  76.1
+  QGATE-K1       a  70.6   b  75.6
+  BAND           a  71.7   b  73.9
+  VOTE           a  71.7   b  76.1
+  ORACLE         a  71.7   b  75.6
+  QGATE-V        a  78.9   b  79.4
+  QGATE-K1-V     a  78.3   b  80.0
+  BAND-V         a  82.8   b  76.1
+  VOTE-V         a  81.1   b  80.0
+  ORACLE-V       a  81.1   b  80.6
+  ALL-UNKNOWN-V  a  82.8   b  76.1
+
+Rules for 7b (verdict passed). Room: ORACLE-V - A0 = +12.2 [-1.7, 24.4]
+1. QGATE-V - A0 = +10.6 [-2.8, 22.8]  need >= 8, interval excluding 0: FAIL
+   QGATE-V - IN = +11.7 [2.2, 21.7]  need >= 8, interval excluding 0: PASS
+2. QGATE-V - IN_CHK = -6.1 [-16.1, 2.2]: no different
+   QGATE-V - IN_CHK2 = -15.6 [-29.4, -2.8]: worse
+3. QGATE-V - QGATE-K1-V = -0.6 [-1.7, 0.0]  need >= 5, interval excluding 0: FAIL
+4. calibration: as rule 4 above: PASS
+5. QGATE-V - BAND-V = -1.7 [-14.4, 10.6]  need >= 5, interval excluding 0: FAIL
+   QGATE-V - VOTE-V = -1.1 [-3.3, 0.0]: no different
+6. QGATE-V - UNLEARN = +13.1 [3.3, 23.3]  need >= 8, interval excluding 0: PASS
+7. QGATE-V - IN_JUDGE = +12.8 [2.8, 23.3]  need >= 8, interval excluding 0: PASS
+
+Alpha sweep (not tested; verdict passed if 7b rows are present): pair accuracy, release when not applies, suppress when applies, unknown
+  alpha 0.05:  62.8 [ 45.6,  79.4]     3.9     3.3    47.2
+  alpha 0.10:  60.6 [ 43.3,  77.8]     2.8    10.0     0.0
+  alpha 0.20:  61.1 [ 43.9,  77.8]     1.1    10.6     0.0
+  alpha 0.30:  61.1 [ 43.9,  77.8]     1.1    10.6     0.0
