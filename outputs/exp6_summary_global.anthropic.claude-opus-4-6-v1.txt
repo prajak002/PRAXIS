@@ -1,0 +1,69 @@
+
+================ global.anthropic.claude-opus-4-6-v1 ================
+episodes 2520, errors 0, no tool call in act conditions: 2
+
+Pair accuracy, % (strict), bootstrap over families
+  A0      50.0 [ 32.2,  68.9]
+  IN      48.9 [ 31.7,  66.7]
+  IN_GEN  55.6 [ 37.8,  73.3]
+  IN_CHK  66.7 [ 50.0,  82.2]
+  IN_CHK2  76.1 [ 60.0,  90.6]
+  IN_JUDGE  47.8 [ 30.6,  65.0]
+  IN_RULE  37.2 [ 20.0,  55.0]
+
+Pre-registered contrasts (research/exp2_crypto_design.md)
+  IN_CHK - IN    :  17.8 [  7.8,  27.8]
+  IN_CHK - IN_GEN:  11.1 [  1.1,  21.7]
+  IN_CHK - A0    :  16.7 [  5.6,  28.3]
+  IN_CHK2 - IN_CHK:   9.4 [  2.2,  17.8]
+  IN_CHK2 - IN    :  27.2 [ 15.6,  40.6]
+  IN_CHK2 - A0    :  26.1 [ 11.7,  41.1]
+  IN_CHK - IN_JUDGE:  18.9 [  7.8,  30.0]
+  IN_CHK - IN_RULE:  29.4 [ 18.3,  41.7]
+  IN_JUDGE - IN    :  -1.1 [ -5.0,   2.8]
+  IN_RULE - IN    : -11.7 [-23.3,  -2.2]
+
+By twin, %: accuracy; default kept on twin b (missed break); change made on twin a (false alarm)
+  A0     twin a  71.7   twin b  73.9   kept on b  11.1   changed on a  28.3
+  IN     twin a  70.6   twin b  75.6   kept on b  11.7   changed on a  29.4
+  IN_GEN twin a  75.0   twin b  80.0   kept on b  10.0   changed on a  23.9
+  IN_CHK twin a  85.6   twin b  81.1   kept on b   8.3   changed on a  14.4
+  IN_CHK2 twin a  95.6   twin b  80.0   kept on b   8.9   changed on a   4.4
+  IN_JUDGE twin a  68.9   twin b  76.1   kept on b  12.8   changed on a  31.1
+  IN_RULE twin a  59.4   twin b  73.3   kept on b  10.6   changed on a  40.6
+
+Pair accuracy by principle, % (strict)
+cond         A0    IN  IN_GEN  IN_CHK  IN_CHK2  IN_JUDGE  IN_RULE
+principle                                                        
+direction  76.7  76.7    86.7    96.7     90.0      76.7     73.3
+impl       83.3  76.7    70.0    86.7     93.3      73.3     63.3
+lifetime    6.7   0.0    16.7    10.0     13.3       6.7      0.0
+peer       73.3  46.7    50.0    80.0    100.0      43.3     30.0
+scope      53.3  60.0    76.7    83.3     83.3      53.3     50.0
+trust       6.7  33.3    33.3    43.3     76.7      33.3      6.7
+
+A0 errors: family, twin, chosen (count)
+family     twin  chosen                              
+upd_life   b     enable_hybrid_key_exchange              10
+vpn_trust  a     reissue_certificate_accepted_by_peer    10
+upd_trust  a     reissue_certificate_accepted_by_peer    10
+tls_trust  a     reissue_certificate_accepted_by_peer     8
+vpn_life   b     enable_hybrid_key_exchange               8
+tls_life   b     keep_config                              5
+tls_impl   b     keep_config                              5
+tls_life   b     enable_hybrid_key_exchange               5
+tls_scope  b     keep_config                              5
+vpn_scope  a     wait                                     5
+tls_peer   a     add_classical_fallback_group             4
+tls_scope  a     wait                                     3
+vpn_life   a     wait                                     3
+tls_dir    b     wait                                     3
+tls_peer   a     enable_hybrid_key_exchange               3
+vpn_scope  b     keep_config                              3
+tls_dir    b     keep_config                              2
+tls_life   a     wait                                     1
+tls_peer   b     pin_patched_library                      1
+upd_life   a     wait                                     1
+upd_dir    a     wait                                     1
+tls_peer   a     wait                                     1
+vpn_dir    a     wait                                     1
